@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
 import { GscFileParser, GscData, GroupType } from './GscFileParser';
-import { GscCachedFilesPerWorkspace, GscWorkspaceFileData } from './GscFileCache';
+import { GscCachedFilesPerWorkspace, GscFileCache, GscWorkspaceFileData } from './GscFileCache';
 import { GscFile } from './GscFile';
 import { GscConfig, GscGameRootFolder } from './GscConfig';
 import { LoggerOutput } from './LoggerOutput';
@@ -74,22 +74,48 @@ export class GscFiles {
      * @param doParseNotify
      * @returns 
      */
+    /*
+     * Check whether a URI is excluded by gsc.excludePaths.
+     * Tests the folder-relative path as well as paths prefixed with the workspace
+     * folder's name and directory basename so workspace-level rules still match
+     * files inside multi-root folders.
+     */
+    public static isUriExcluded(fileUri: vscode.Uri, workspaceFolder?: vscode.WorkspaceFolder): boolean {
+        const ws = workspaceFolder ?? vscode.workspace.getWorkspaceFolder(fileUri);
+        if (!ws) {
+            return false;
+        }
+        const excludePaths = GscConfig.getExcludePaths(ws.uri);
+        if (excludePaths.length === 0) {
+            return false;
+        }
+
+        const relFromFolder = path.relative(ws.uri.fsPath, fileUri.fsPath).replace(/\\/g, '/');
+        const relativePath = relFromFolder && !relFromFolder.startsWith('..')
+            ? relFromFolder
+            : vscode.workspace.asRelativePath(fileUri, false).replace(/\\/g, '/');
+
+        if (GscWorkspaceFileData.isFileExcluded(relativePath, excludePaths)) {
+            return true;
+        }
+        if (GscWorkspaceFileData.isFileExcluded(`${ws.name}/${relativePath}`, excludePaths)) {
+            return true;
+        }
+        const folderBase = path.basename(ws.uri.fsPath);
+        if (folderBase && folderBase !== ws.name && GscWorkspaceFileData.isFileExcluded(`${folderBase}/${relativePath}`, excludePaths)) {
+            return true;
+        }
+        return false;
+    }
+
     public static async getFileData(fileUri: vscode.Uri, forceParsing: boolean = false, reason: string): Promise<GscFile>  {
         
-        // Get workspace folder where the file is located
         const workspaceFolder = vscode.workspace.getWorkspaceFolder(fileUri);
 
-        // Check if the file is excluded by excludePaths before doing any work
-        if (workspaceFolder) {
-            const excludePaths = GscConfig.getExcludePaths(workspaceFolder.uri);
-            if (excludePaths.length > 0) {
-                const relativePath = vscode.workspace.asRelativePath(fileUri, false);
-                if (GscWorkspaceFileData.isFileExcluded(relativePath, excludePaths)) {
-                    LoggerOutput.log("[GscFiles] File excluded via excludePaths, skipping", vscode.workspace.asRelativePath(fileUri));
-                    const gsc = GscFileParser.parse("");
-                    return new GscFile(gsc, fileUri, workspaceFolder, -1);
-                }
-            }
+        if (workspaceFolder && this.isUriExcluded(fileUri, workspaceFolder)) {
+            LoggerOutput.log("[GscFiles] File excluded via excludePaths, skipping", vscode.workspace.asRelativePath(fileUri));
+            const gsc = GscFileParser.parse("");
+            return new GscFile(gsc, fileUri, workspaceFolder, -1);
         }
 
         LoggerOutput.log("[GscFiles] Getting parsed data of file... (" + reason + ")", vscode.workspace.asRelativePath(fileUri));
@@ -185,23 +211,41 @@ export class GscFiles {
         
         const start = performance.now();
 
-        // Determine the search pattern based on the workspace folder
-        const searchPattern = workspaceFolder ? new vscode.RelativePattern(workspaceFolder, "**/*.gsc") : "**/*.gsc";
+        const allFolders = workspaceFolder ? [workspaceFolder] : (vscode.workspace.workspaceFolders ?? []);
+        const includedFolders = allFolders.filter(folder => {
+            const probeUri = vscode.Uri.joinPath(folder.uri, '__gsc_exclude_probe__.gsc');
+            if (this.isUriExcluded(probeUri, folder)) {
+                LoggerOutput.log("[GscFiles] Skipping excluded workspace folder: " + folder.name);
+                return false;
+            }
+            return true;
+        });
 
-        // Find all GSC files in the specified workspace folder or in the entire repository
-        var files = await vscode.workspace.findFiles(searchPattern);
+        let discoveredFiles: vscode.Uri[];
+        if (!workspaceFolder && includedFolders.length === allFolders.length) {
+            discoveredFiles = await vscode.workspace.findFiles("**/*.gsc");
+        } else {
+            const perFolder = await Promise.all(
+                includedFolders.map(folder => vscode.workspace.findFiles(new vscode.RelativePattern(folder, "**/*.gsc")))
+            );
+            const seenUriIds = new Set<string>();
+            discoveredFiles = [];
+            for (const folderFiles of perFolder) {
+                for (const file of folderFiles) {
+                    const id = GscFileCache.getUriId(file);
+                    if (!seenUriIds.has(id)) {
+                        seenUriIds.add(id);
+                        discoveredFiles.push(file);
+                    }
+                }
+            }
+        }
 
-        // Filter out files matching excludePaths glob patterns
-        const totalBeforeExclude = files.length;
-        files = files.filter(file => {
-            const ws = vscode.workspace.getWorkspaceFolder(file);
-            if (!ws) { return true; }
-            const excludePaths = GscConfig.getExcludePaths(ws.uri);
-            if (excludePaths.length === 0) { return true; }
-            const relativePath = vscode.workspace.asRelativePath(file, false);
-            const excluded = GscWorkspaceFileData.isFileExcluded(relativePath, excludePaths);
+        const totalBeforeExclude = discoveredFiles.length;
+        const files = discoveredFiles.filter(file => {
+            const excluded = this.isUriExcluded(file);
             if (excluded) {
-                LoggerOutput.log("[GscFiles] Excluded by excludePaths: " + relativePath);
+                LoggerOutput.log("[GscFiles] Excluded by excludePaths: " + vscode.workspace.asRelativePath(file, true));
             }
             return !excluded;
         });
@@ -788,19 +832,10 @@ export class GscFiles {
                 return;
             }
 
-            // Skip excluded files early (but allow deletes so cache stays clean)
-            if (type !== "delete") {
-                const ws = vscode.workspace.getWorkspaceFolder(uri);
-                if (ws) {
-                    const excludePaths = GscConfig.getExcludePaths(ws.uri);
-                    if (excludePaths.length > 0) {
-                        const relativePath = vscode.workspace.asRelativePath(uri, false);
-                        if (GscWorkspaceFileData.isFileExcluded(relativePath, excludePaths)) {
-                            LoggerOutput.logFile("[GscFiles] File excluded via excludePaths, ignoring " + type, vscode.workspace.asRelativePath(uri));
-                            return;
-                        }
-                    }
-                }
+            // Skip excluded files early (allow deletes so cache stays clean)
+            if (type !== "delete" && this.isUriExcluded(uri)) {
+                LoggerOutput.logFile("[GscFiles] File excluded via excludePaths, ignoring " + type, vscode.workspace.asRelativePath(uri));
+                return;
             }
 
             // Delete of file / directory
@@ -891,13 +926,16 @@ export class GscFiles {
                                 // Get all files in the new directory
                                 const gscFileUris: vscode.Uri[] = [];
                                 async function readDirectoryRecursive(directoryUri: vscode.Uri) {
+                                    if (GscFiles.isUriExcluded(vscode.Uri.joinPath(directoryUri, '__gsc_exclude_probe__.gsc'))) {
+                                        return;
+                                    }
                                     const files = await vscode.workspace.fs.readDirectory(directoryUri);
                                     for (const [file, fileType] of files) {
                                         const fileUri = vscode.Uri.joinPath(directoryUri, file);
-                                        if (fileType === vscode.FileType.File && GscFiles.isValidGscFile(fileUri.fsPath)) {
+                                        if (fileType === vscode.FileType.File && GscFiles.isValidGscFile(fileUri.fsPath) && !GscFiles.isUriExcluded(fileUri)) {
                                             gscFileUris.push(fileUri);
                                         } else if (fileType === vscode.FileType.Directory) {
-                                            await readDirectoryRecursive(fileUri); // Recursive call
+                                            await readDirectoryRecursive(fileUri);
                                         }
                                     }
                                 }
@@ -961,16 +999,8 @@ export class GscFiles {
             return;
         }
 
-        // Check if the file is excluded via excludePaths
-        const ws = vscode.workspace.getWorkspaceFolder(uri);
-        if (ws) {
-            const excludePaths = GscConfig.getExcludePaths(ws.uri);
-            if (excludePaths.length > 0) {
-                const relativePath = vscode.workspace.asRelativePath(uri, false);
-                if (GscWorkspaceFileData.isFileExcluded(relativePath, excludePaths)) {
-                    return;
-                }
-            }
+        if (this.isUriExcluded(uri)) {
+            return;
         }
 
         LoggerOutput.log("[GscFiles] Document changed", vscode.workspace.asRelativePath(uri));

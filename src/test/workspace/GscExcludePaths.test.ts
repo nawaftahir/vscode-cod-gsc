@@ -56,6 +56,16 @@ suite('GscExcludePaths', () => {
         assert.strictEqual(GscWorkspaceFileData.isFileExcluded('some/file.gsc', patterns), false);
     });
 
+    test('isFileExcluded - backslash patterns, bare folder names, and leading slashes', () => {
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('raw/animtrees/a.gsc', ['**\\animtrees\\**']), true);
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('Refrences/mod/a.gsc', ['Refrences']), true);
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('sub/Refrences/a.gsc', ['Refrences']), true);
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('Refrences/mod/a.gsc', ['Refrences/']), true);
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('Dev/mod/a.gsc', ['./Dev/**', '/other/**']), true);
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('other/mod/a.gsc', ['./Dev/**', '/other/**']), true);
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('scripts/main.gsc', ['Refrences', 'Dev/']), false);
+    });
+
 
     // ---------------------------------------------------------------
     // Integration tests - verify excluded files are not in the cache

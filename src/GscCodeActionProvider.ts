@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { ConfigErrorDiagnostics, GscConfig } from './GscConfig';
+import { GscFiles } from './GscFiles';
 import * as path from 'path';
 import { Issues } from './Issues';
 import { LoggerOutput } from './LoggerOutput';
@@ -211,7 +212,8 @@ export class GscCodeActionProvider implements vscode.CodeActionProvider {
 
                 // Check if this file is deeper in the folder structure or is in another workspace folder
                 const filePathWithExtension = (filePath.replace(/\\/g, '/') + ".gsc").toLowerCase();
-                const files = await vscode.workspace.findFiles("**/*.gsc");
+                const files = (await vscode.workspace.findFiles("**/*.gsc"))
+                    .filter(f => !GscFiles.isUriExcluded(f));
 
                 // For some reason vscode.workspace.findFiles has different sort every time, so sort it
                 files.sort((a, b) => {

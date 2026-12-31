@@ -397,7 +397,8 @@ export class GscCompletionItemProvider implements vscode.CompletionItemProvider 
 
         // Find any files in workspace that contains this path.
         // Since this function does not return folders, search also for files in subfolder
-        const files = await vscode.workspace.findFiles(`**/${fileSubPath}/{*.gsc,*/*.gsc}`);
+        const files = (await vscode.workspace.findFiles(`**/${fileSubPath}/{*.gsc,*/*.gsc}`))
+            .filter(f => !GscFiles.isUriExcluded(f));
 
         // Debug files
         //files.forEach(f => console.log(f.path));
