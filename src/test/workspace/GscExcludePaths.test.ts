@@ -61,9 +61,33 @@ suite('GscExcludePaths', () => {
         assert.strictEqual(GscWorkspaceFileData.isFileExcluded('Refrences/mod/a.gsc', ['Refrences']), true);
         assert.strictEqual(GscWorkspaceFileData.isFileExcluded('sub/Refrences/a.gsc', ['Refrences']), true);
         assert.strictEqual(GscWorkspaceFileData.isFileExcluded('Refrences/mod/a.gsc', ['Refrences/']), true);
+        assert.strictEqual(GscWorkspaceFileData.isFileExcluded('sub/Refrences/a.gsc', ['Refrences/']), true);
         assert.strictEqual(GscWorkspaceFileData.isFileExcluded('Dev/mod/a.gsc', ['./Dev/**', '/other/**']), true);
         assert.strictEqual(GscWorkspaceFileData.isFileExcluded('other/mod/a.gsc', ['./Dev/**', '/other/**']), true);
         assert.strictEqual(GscWorkspaceFileData.isFileExcluded('scripts/main.gsc', ['Refrences', 'Dev/']), false);
+    });
+
+    test('isDirectoryExcluded - recursive excludes skip directory, single-level file globs do not', async () => {
+        const wsUri = tests.filePathToUri('GscExcludePaths');
+        const wsFolder = vscode.workspace.getWorkspaceFolder(wsUri);
+        assert.ok(wsFolder, 'Expected GscExcludePaths workspace folder');
+
+        const excludedDir = vscode.Uri.joinPath(wsFolder.uri, 'excluded_folder');
+        const scriptsDir = vscode.Uri.joinPath(wsFolder.uri, 'scripts');
+        assert.strictEqual(GscFiles.isDirectoryExcluded(excludedDir, wsFolder), true);
+        assert.strictEqual(GscFiles.isDirectoryExcluded(scriptsDir, wsFolder), false);
+
+        const origGetExcludePaths = GscConfig.getExcludePaths;
+        try {
+            GscConfig.getExcludePaths = () => ['*.gsc', 'scripts/*.gsc'];
+            assert.strictEqual(GscFiles.isDirectoryExcluded(wsFolder.uri, wsFolder), false);
+            assert.strictEqual(GscFiles.isDirectoryExcluded(scriptsDir, wsFolder), false);
+
+            GscConfig.getExcludePaths = () => ['scripts/**'];
+            assert.strictEqual(GscFiles.isDirectoryExcluded(scriptsDir, wsFolder), true);
+        } finally {
+            GscConfig.getExcludePaths = origGetExcludePaths;
+        }
     });
 
 

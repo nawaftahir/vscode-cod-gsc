@@ -57,9 +57,24 @@ export class GscFiles {
 
 
     static deactivate() {
-        //console.log("Deactivating GscFiles");
         this.closeDebugWindow();
-        this.fileWatcher.dispose();
+        this.fileWatcher?.dispose();
+        for (const timer of this.debounceTimersDiagnostics.values()) {
+            clearTimeout(timer);
+        }
+        this.debounceTimersDiagnostics.clear();
+        for (const timer of this.debounceTimersIncrementalDiagnostics.values()) {
+            clearTimeout(timer);
+        }
+        this.debounceTimersIncrementalDiagnostics.clear();
+        for (const timer of this.debounceTimersParse.values()) {
+            clearTimeout(timer);
+        }
+        this.debounceTimersParse.clear();
+        for (const timer of this.foldersWaitingForFileNotifications.values()) {
+            clearTimeout(timer);
+        }
+        this.foldersWaitingForFileNotifications.clear();
     }
 
 
@@ -91,7 +106,7 @@ export class GscFiles {
         }
 
         const relFromFolder = path.relative(ws.uri.fsPath, fileUri.fsPath).replace(/\\/g, '/');
-        const relativePath = relFromFolder && !relFromFolder.startsWith('..')
+        const relativePath = relFromFolder && relFromFolder !== '..' && !relFromFolder.startsWith('../') && !path.isAbsolute(relFromFolder)
             ? relFromFolder
             : vscode.workspace.asRelativePath(fileUri, false).replace(/\\/g, '/');
 
@@ -106,6 +121,13 @@ export class GscFiles {
             return true;
         }
         return false;
+    }
+
+    // Only skip a whole directory when files at multiple nesting depths are all excluded
+    public static isDirectoryExcluded(dirUri: vscode.Uri, workspaceFolder?: vscode.WorkspaceFolder): boolean {
+        return this.isUriExcluded(vscode.Uri.joinPath(dirUri, '__gsc_exclude_probe__.gsc'), workspaceFolder) &&
+            this.isUriExcluded(vscode.Uri.joinPath(dirUri, '__gsc_probe_a__', '__gsc_exclude_probe__.gsc'), workspaceFolder) &&
+            this.isUriExcluded(vscode.Uri.joinPath(dirUri, '__gsc_probe_a__', '__gsc_probe_b__', '__gsc_exclude_probe__.gsc'), workspaceFolder);
     }
 
     public static async getFileData(fileUri: vscode.Uri, forceParsing: boolean = false, reason: string): Promise<GscFile>  {
@@ -154,7 +176,7 @@ export class GscFiles {
             const preloaded = await this.loadFileContent(fileUri);
             const newHash = GscFileParser.computeContentHash(preloaded.content);
 
-            if (newHash === fileData.contentHash) {
+            if (newHash === fileData.contentHash && preloaded.content === fileData.data.content) {
                 // Keep document version in sync so semantic tokens do not stall after undo/redo
                 fileData.version = preloaded.version;
                 bParsed = true;
@@ -213,8 +235,7 @@ export class GscFiles {
 
         const allFolders = workspaceFolder ? [workspaceFolder] : (vscode.workspace.workspaceFolders ?? []);
         const includedFolders = allFolders.filter(folder => {
-            const probeUri = vscode.Uri.joinPath(folder.uri, '__gsc_exclude_probe__.gsc');
-            if (this.isUriExcluded(probeUri, folder)) {
+            if (this.isDirectoryExcluded(folder.uri, folder)) {
                 LoggerOutput.log("[GscFiles] Skipping excluded workspace folder: " + folder.name);
                 return false;
             }
@@ -630,7 +651,7 @@ export class GscFiles {
         }
 
         for (const file of this.getCachedFiles()) {
-            if (file.uri.toString() === changedUri.toString()) {
+            if (file === changedFile) {
                 continue;
             }
             const referencesChanged =
@@ -926,7 +947,7 @@ export class GscFiles {
                                 // Get all files in the new directory
                                 const gscFileUris: vscode.Uri[] = [];
                                 async function readDirectoryRecursive(directoryUri: vscode.Uri) {
-                                    if (GscFiles.isUriExcluded(vscode.Uri.joinPath(directoryUri, '__gsc_exclude_probe__.gsc'))) {
+                                    if (GscFiles.isDirectoryExcluded(directoryUri)) {
                                         return;
                                     }
                                     const files = await vscode.workspace.fs.readDirectory(directoryUri);

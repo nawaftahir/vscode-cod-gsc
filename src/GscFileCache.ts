@@ -254,6 +254,9 @@ export class GscWorkspaceFileData {
             const candidates = [pattern];
             if (pattern.endsWith('/')) {
                 candidates.push(pattern + '**');
+                if (!/[*?[{]/.test(pattern)) {
+                    candidates.push('**/' + pattern + '**');
+                }
             } else if (!/[*?[{]/.test(pattern) && !pattern.toLowerCase().endsWith('.gsc')) {
                 candidates.push(pattern + '/**', '**/' + pattern + '/**');
             }

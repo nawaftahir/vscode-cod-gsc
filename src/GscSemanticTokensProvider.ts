@@ -125,13 +125,16 @@ export class GscSemanticTokensProvider implements vscode.DocumentSemanticTokensP
 
 
         // Dim files overridden by another workspace folder, or clear it if no longer replaced
-        const editor = vscode.window.visibleTextEditors.find(e => e.document.uri.toString() === document.uri.toString());
-        if (editor !== undefined && GscSemanticTokensProvider.replacedFileDecoration) {
-            if (GscFiles.isFileReplacedByAnotherFile(gscFile)) {
-                const documentRange = new vscode.Range(document.positionAt(0), document.positionAt(document.getText().length));
-                editor.setDecorations(GscSemanticTokensProvider.replacedFileDecoration, [documentRange]);
-            } else {
-                editor.setDecorations(GscSemanticTokensProvider.replacedFileDecoration, []);
+        if (GscSemanticTokensProvider.replacedFileDecoration) {
+            const docUri = document.uri.toString();
+            const isReplaced = GscFiles.isFileReplacedByAnotherFile(gscFile);
+            const ranges = isReplaced
+                ? [new vscode.Range(document.positionAt(0), document.positionAt(document.getText().length))]
+                : [];
+            for (const editor of vscode.window.visibleTextEditors) {
+                if (editor.document.uri.toString() === docUri) {
+                    editor.setDecorations(GscSemanticTokensProvider.replacedFileDecoration, ranges);
+                }
             }
         }
 

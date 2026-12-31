@@ -30,13 +30,13 @@
 		"include": {
 			"comment": "Example: #include maps\\mp\\gametypes",
 			"name": "meta.preprocessor.include.gsc",
-			"begin": "(#include)",
+			"begin": "(#include)\\b",
 			"beginCaptures": {
 				"1": {
 					"name": "keyword.control.directive.include.gsc"
 				}
 			},
-			"end": ";",
+			"end": ";|$",
 			"patterns": [
 				{
 					"name": "entity.name.class.gsc",
@@ -48,13 +48,13 @@
 		"using_animtree": {
 			"comment": "Example: #using_animtree(\"drones\");",
 			"name": "meta.preprocessor.include.gsc",
-			"begin": "(#using_animtree)",
+			"begin": "(#using_animtree)\\b",
 			"beginCaptures": {
 				"1": {
 					"name": "keyword.control.directive.include.gsc"
 				}
 			},
-			"end": ";",
+			"end": ";|$",
 			"patterns": [
 				{
 					"include": "#strings"
