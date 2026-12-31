@@ -9,9 +9,9 @@ export class GscCodeActionProvider implements vscode.CodeActionProvider {
     static async activate(context: vscode.ExtensionContext) {
         LoggerOutput.log("[GscCodeActionProvider] Activating");
             
-        vscode.languages.registerCodeActionsProvider('gsc', new GscCodeActionProvider(), {
+        context.subscriptions.push(vscode.languages.registerCodeActionsProvider('gsc', new GscCodeActionProvider(), {
             providedCodeActionKinds: [vscode.CodeActionKind.QuickFix]
-        });
+        }));
 
         context.subscriptions.push(vscode.commands.registerCommand('gsc.addFolderForReferences', async (workspaceUri: vscode.Uri) => {
             try {

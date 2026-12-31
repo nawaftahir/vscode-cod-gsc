@@ -34,12 +34,16 @@ export class GscSemanticTokensProvider implements vscode.DocumentSemanticTokensP
     ];
     
     public static legend = new vscode.SemanticTokensLegend(this.tokenTypes, this.tokenModifiers);
-    
+    private static replacedFileDecoration: vscode.TextEditorDecorationType | undefined;
 
     static async activate(context: vscode.ExtensionContext) {
         LoggerOutput.log("[GscSemanticTokensProvider] Activating");
-        
-        context.subscriptions.push(vscode.languages.registerDocumentSemanticTokensProvider({ language: 'gsc' }, new GscSemanticTokensProvider(), GscSemanticTokensProvider.legend));
+
+        this.replacedFileDecoration = vscode.window.createTextEditorDecorationType({ opacity: '0.5' });
+        context.subscriptions.push(
+            this.replacedFileDecoration,
+            vscode.languages.registerDocumentSemanticTokensProvider({ language: 'gsc' }, new GscSemanticTokensProvider(), GscSemanticTokensProvider.legend)
+        );
     }
 
 
@@ -120,15 +124,14 @@ export class GscSemanticTokensProvider implements vscode.DocumentSemanticTokensP
         }
 
 
-        // Check if file is replaced via game path
-        
-        if (GscFiles.isFileReplacedByAnotherFile(gscFile)) {
-            // Get text editor out of the document
-            const editor = vscode.window.visibleTextEditors.find(e => e.document.uri.toString() === document.uri.toString());
-            if (editor !== undefined) {
-                // Get full range of the document
+        // Dim files overridden by another workspace folder, or clear it if no longer replaced
+        const editor = vscode.window.visibleTextEditors.find(e => e.document.uri.toString() === document.uri.toString());
+        if (editor !== undefined && GscSemanticTokensProvider.replacedFileDecoration) {
+            if (GscFiles.isFileReplacedByAnotherFile(gscFile)) {
                 const documentRange = new vscode.Range(document.positionAt(0), document.positionAt(document.getText().length));
-                editor?.setDecorations(vscode.window.createTextEditorDecorationType({opacity: '0.5'}), [documentRange]);
+                editor.setDecorations(GscSemanticTokensProvider.replacedFileDecoration, [documentRange]);
+            } else {
+                editor.setDecorations(GscSemanticTokensProvider.replacedFileDecoration, []);
             }
         }
 

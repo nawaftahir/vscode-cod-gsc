@@ -3,9 +3,8 @@
 	"name": "GSC",
 	"patterns": [
 		{ "include": "#comments" },
-		{ "include2": "#include" },
-		{ "include2": "#using_animtree" },
-		{ "include": "#comments"},
+		{ "include": "#include" },
+		{ "include": "#using_animtree" },
 		{ "include": "#constants"},
 		{ "include": "#keywords"},
 		{ "include": "#functions"},

@@ -644,7 +644,7 @@ export class GscFiles {
         // If updating all, cancel all previous timers
         if (!uri) {
             if (this.debounceTimersParse.size > 0) {
-                LoggerOutput.log("Debouncing canceling previous " + this.debounceTimersDiagnostics.size + " timers - parse for all (" + debounceTime + "ms, " + debugText + ")");
+                LoggerOutput.log("Debouncing canceling previous " + this.debounceTimersParse.size + " timers - parse for all (" + debounceTime + "ms, " + debugText + ")");
                 for (const [key, value] of this.debounceTimersParse) {
                     clearTimeout(value);
                 }

@@ -281,7 +281,7 @@ export function waitForFileSystemChange(type: "create" | "delete" | "change", ur
     return new Promise((resolve, reject) => {
         const disposable = Events.onDidFileSystemChange((data) => {
             //console.log("onDidDiagnosticsChange: " + vscode.workspace.asRelativePath(gscFile.uri));
-            if (data.type === type, data.uri.toString() === uri.toString()) {
+            if (data.type === type && data.uri.toString() === uri.toString()) {
                 disposable.dispose();  // Clean up the event listener
                 resolve();
             }
