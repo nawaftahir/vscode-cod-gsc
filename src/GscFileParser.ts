@@ -2230,13 +2230,15 @@ export class GscFileParser {
 
                 switch (innerGroup.type as GroupType) {
 
-                    // Save #include path
                     case GroupType.Path:
                         if (parentGroup.type === GroupType.PreprocessorStatement &&
-                            parentGroup.getFirstToken().name === "#include") 
+                            parentGroup.getFirstToken().name === "#include")
                         {
-                            // Add path to includes - duplicate paths are ignored via Set<>
                             data.includes.add(innerGroup.getTokensAsString());
+                        } else if (parentGroup.type === GroupType.FunctionCall ||
+                            parentGroup.type === GroupType.FunctionPointerExternal)
+                        {
+                            data.externalPaths.add(innerGroup.getTokensAsString());
                         }
                         break;
 
@@ -2597,6 +2599,15 @@ export class GscFileParser {
             }
         }
         return s.join("");
+    }
+
+    public static computeContentHash(content: string): number {
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < content.length; i++) {
+            hash ^= content.charCodeAt(i);
+            hash = Math.imul(hash, 0x01000193);
+        }
+        return hash >>> 0;
     }
 }
 
@@ -3246,6 +3257,8 @@ export class GscData {
     gameVariablesDefinitions: GscVariableDefinition[] = [];
     /** Unique set of paths included via #include */
     includes: Set<string> = new Set();
+    // Unique set of paths referenced by external calls or pointers (path::func)
+    externalPaths: Set<string> = new Set();
     content: string;
     /** The version number of open document (it will strictly increase after each change, including undo/redo). If file is not open in editor, it will be -1 */
     contentVersion: number = -1;

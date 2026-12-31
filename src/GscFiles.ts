@@ -113,26 +113,30 @@ export class GscFiles {
         let fileData = dataOfWorkspace.getParsedFile(fileUri);
         let bParsed = false;
         
-        // If file is not found in cache
         if (fileData === undefined) {
-            // Parse the file and save it into cache
-            const gsc = await this.parseFile(fileUri);
+            const preloaded = await this.loadFileContent(fileUri);
+            const gsc = await this.parseFile(fileUri, preloaded);
             fileData = new GscFile(gsc, fileUri, workspaceFolder, gsc.version);
-            // If this is not valid gsc file, return it and do not cache it
+            fileData.contentHash = GscFileParser.computeContentHash(preloaded.content);
             if (!this.isValidGscFile(fileUri.fsPath)) {
                 LoggerOutput.log("[GscFiles] Done (not valid GSC file), version: " + gsc.version, fileUri.toString());
                 return fileData;
             }
             dataOfWorkspace.addParsedFile(fileData);
             bParsed = true;
-        
-        // If cached file was found
-        } else {
-            // If its forced to parse (so cache is ignored)
-            if (forceParsing) {
-                // Parse the file and update the cache file data
-                const gsc = await this.parseFile(fileUri);       
+        } else if (forceParsing) {
+            const preloaded = await this.loadFileContent(fileUri);
+            const newHash = GscFileParser.computeContentHash(preloaded.content);
+
+            if (newHash === fileData.contentHash) {
+                // Keep document version in sync so semantic tokens do not stall after undo/redo
+                fileData.version = preloaded.version;
+                bParsed = true;
+                LoggerOutput.log("[GscFiles] Content unchanged, skipped parse", vscode.workspace.asRelativePath(fileUri));
+            } else {
+                const gsc = await this.parseFile(fileUri, preloaded);
                 fileData.updateData(gsc, gsc.version);
+                fileData.contentHash = newHash;
                 bParsed = true;
             }
         }
@@ -203,25 +207,39 @@ export class GscFiles {
         });
         LoggerOutput.log("[GscFiles] excludePaths filter: " + totalBeforeExclude + " found, " + (totalBeforeExclude - files.length) + " excluded, " + files.length + " will be parsed");
 
-        const poolSize = 4; // Number of files to parse concurrently
-        let i = 0;
-        
-        const parseFile = async (file: vscode.Uri, index: number) => {
-            const gsc = await this.getFileData(file, true, "parsing all files");
-            GscFiles.statusBarItem.text = `$(sync~spin) Parsing GSC file ${index + 1}/${files.length}...`;
+        const openUriSet = new Set(
+            vscode.workspace.textDocuments
+                .filter(d => this.isValidGscFile(d.uri.fsPath))
+                .map(d => d.uri.toString())
+        );
+        const priorityFiles = files.filter(f => openUriSet.has(f.toString()));
+        const backgroundFiles = files.filter(f => !openUriSet.has(f.toString()));
+
+        if (priorityFiles.length > 0) {
+            LoggerOutput.log("[GscFiles] Parsing " + priorityFiles.length + " open files first");
+        }
+
+        let parsedCount = 0;
+
+        const parseFile = async (file: vscode.Uri) => {
+            await this.getFileData(file, true, "parsing all files");
+            parsedCount++;
+            GscFiles.statusBarItem.text = `$(sync~spin) Parsing GSC file ${parsedCount}/${files.length}...`;
             GscFiles.statusBarItem.tooltip = file.fsPath;
         };
-        
-        // Split the files into chunks of files
-        const chunks = [];
-        for (let i = 0; i < files.length; i += poolSize) {
-            chunks.push(files.slice(i, i + poolSize));
-        }
-        
-        for (const chunk of chunks) {
-            await Promise.all(chunk.map((file, index) => parseFile(file, i + index)));
-            i += chunk.length;
-        }
+
+        const runChunks = async (list: vscode.Uri[], poolSize: number, yieldBetweenChunks: boolean) => {
+            for (let idx = 0; idx < list.length; idx += poolSize) {
+                const chunk = list.slice(idx, idx + poolSize);
+                await Promise.all(chunk.map(file => parseFile(file)));
+                if (yieldBetweenChunks) {
+                    await new Promise(resolve => setTimeout(resolve, 0));
+                }
+            }
+        };
+
+        await runChunks(priorityFiles, 6, false);
+        await runChunks(backgroundFiles, 4, true);
 
         let elapsed = performance.now() - start;
 
@@ -300,34 +318,19 @@ export class GscFiles {
 
 
 
-    /**
-     * Parse file according to Uri. If the file is opened is editor, the content is used. Otherwise the file's content is read from the file system.
-     * @param fileUri Uri of file to parse
-     * @returns Parsed data
-     */
-    public static async parseFile(fileUri: vscode.Uri): Promise<GscData & {version: number}> {
-        //console.log("Parsing " + vscode.workspace.asRelativePath(fileUri) + "");
-
-        //const start = performance.now();
-
-        // Check if the file is opened in any editor
+    public static async loadFileContent(fileUri: vscode.Uri): Promise<{ content: string, version: number }> {
         const openedTextDocument = vscode.workspace.textDocuments.find(doc => doc.uri.toString() === fileUri.toString());
-        
-        var content: string;
-        var version: number;
         if (openedTextDocument) {
-            content = openedTextDocument.getText();
-            version = openedTextDocument.version;
-        } else {
-            const fileContent = await vscode.workspace.fs.readFile(fileUri);      
-            content =  Buffer.from(fileContent).toString('utf8'); // Convert the Uint8Array content to a string
-            version = -1;
+            return { content: openedTextDocument.getText(), version: openedTextDocument.version };
         }
-        //const endLoading = performance.now();
+        const fileContent = await vscode.workspace.fs.readFile(fileUri);
+        return { content: Buffer.from(fileContent).toString('utf8'), version: -1 };
+    }
+
+    public static async parseFile(fileUri: vscode.Uri, preloadedContent?: { content: string, version: number }): Promise<GscData & { version: number }> {
+        const { content, version } = preloadedContent ?? await this.loadFileContent(fileUri);
         try {
             const gscData = GscFileParser.parse(content);
-            //const endParsing = performance.now();
-            //console.log(`  total time: ${(endParsing - start).toFixed(1)}, loading: ${(endLoading - start).toFixed(1)}, parsing: ${(endParsing - endLoading).toFixed(1)}`);
             return { ...gscData, version: version };
         } catch (error) {
             const errorNew = new Error("Error while parsing file " + vscode.workspace.asRelativePath(fileUri) + ". " + error);
@@ -567,6 +570,61 @@ export class GscFiles {
 
 
     private static debounceTimersDiagnostics: Map<string, NodeJS.Timeout> = new Map();
+    private static debounceTimersIncrementalDiagnostics: Map<string, NodeJS.Timeout> = new Map();
+
+    // Re-diagnose the changed file and any file referencing it via #include or path::func
+    public static updateDiagnosticsForChangedFile(changedUri: vscode.Uri) {
+        const changedFile = this.getCachedFile(changedUri);
+        if (!changedFile) {
+            return;
+        }
+        GscDiagnosticsCollection.updateDiagnosticsForFile(changedFile);
+
+        const changedGamePath = changedFile.gamePath.replace(/\//g, '\\').toLowerCase();
+        if (!changedGamePath) {
+            return;
+        }
+
+        for (const file of this.getCachedFiles()) {
+            if (file.uri.toString() === changedUri.toString()) {
+                continue;
+            }
+            const referencesChanged =
+                this.setContainsGamePath(file.data.includes, changedGamePath) ||
+                this.setContainsGamePath(file.data.externalPaths, changedGamePath);
+            if (referencesChanged) {
+                GscDiagnosticsCollection.updateDiagnosticsForFile(file);
+            }
+        }
+    }
+
+    private static setContainsGamePath(paths: Set<string>, normalizedTarget: string): boolean {
+        for (const p of paths) {
+            if (p.replace(/\//g, '\\').toLowerCase() === normalizedTarget) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static updateDiagnosticsForChangedFileDebounced(uri: vscode.Uri, debugText: string, debounceTime: number = 250) {
+        if (this.debounceTimersDiagnostics.has("")) {
+            return;
+        }
+        const uriString = uri.toString();
+        const existing = this.debounceTimersIncrementalDiagnostics.get(uriString);
+        if (existing) {
+            clearTimeout(existing);
+        }
+        this.debounceTimersIncrementalDiagnostics.set(uriString, setTimeout(() => {
+            this.debounceTimersIncrementalDiagnostics.delete(uriString);
+            if (this.debounceTimersDiagnostics.has("")) {
+                return;
+            }
+            LoggerOutput.log("[GscFiles] Incremental diagnostics update (" + debugText + ")", vscode.workspace.asRelativePath(uri));
+            this.updateDiagnosticsForChangedFile(uri);
+        }, debounceTime));
+    }
 
     /** Update diagnostics collection of single file or all files, will happen after 250ms if not other call happens */
     private static updateDiagnosticsDebounced(uri: vscode.Uri | undefined, debugText: string, debounceTime: number = 250) {
@@ -593,6 +651,12 @@ export class GscFiles {
                     clearTimeout(value);
                 }
                 this.debounceTimersDiagnostics.clear();
+            }
+            if (this.debounceTimersIncrementalDiagnostics.size > 0) {
+                for (const [, value] of this.debounceTimersIncrementalDiagnostics) {
+                    clearTimeout(value);
+                }
+                this.debounceTimersIncrementalDiagnostics.clear();
             }
         } else {
             // Cancel previous timer, if any
@@ -670,15 +734,8 @@ export class GscFiles {
 
                 await this.getFileData(uri, true, debugText);
 
-                // Update all diagnostics if requested
-                // Will be true if file is changed on disc
                 if (doAllDiagnosticUpdate) {
-                    // This updated file might be referenced in other files for which some errors might be solved
-                    // Update diagnostics for all files (in debounced way if multiple files are changed)
-                    this.updateDiagnosticsDebounced(undefined, debugText);
-                
-                // Update diagnostics only for this file
-                // Don't do that if there is already planned update for all files
+                    this.updateDiagnosticsForChangedFileDebounced(uri!, debugText);
                 } else {
                     const isAllDiagnosticsUpdatePlanned = this.debounceTimersDiagnostics.has("");
                     if (!isAllDiagnosticsUpdatePlanned) {
@@ -725,6 +782,11 @@ export class GscFiles {
         try {
             // Notify about change
             Events.FileSystemChanged(type, uri, manual);
+
+            // Skip stat() on non-GSC file changes (directories only matter on create)
+            if (type === "change" && !uri.fsPath.toLowerCase().endsWith('.gsc')) {
+                return;
+            }
 
             // Skip excluded files early (but allow deletes so cache stays clean)
             if (type !== "delete") {

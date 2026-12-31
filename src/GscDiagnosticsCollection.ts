@@ -389,15 +389,15 @@ export class GscDiagnosticsCollection {
             }
         }
 
-        // Check for duplicated function definitions
         if (gscFile.config.gameConfig.duplicateFunctionDefinitions === false && referenceData) {
-            // Get all function definitions from included file
             const funcDefsInIncludedFile = GscFunctions.getLocalFunctionDefinitions(referenceData.gscFile);
-            
-            const alreadyDefinedFunctions: GscFunctionDefinition[] = [];
-            
-            const funcDefsFromLocalFile = GscFunctions.getLocalFunctionDefinitions(gscFile);
-            alreadyDefinedFunctions.push(...funcDefsFromLocalFile.map(f => ({func: f, uri: gscFile.uri, reason: "Local file"})));
+            const alreadyDefinedFunctions = new Map<string, GscFunctionDefinition>();
+
+            for (const f of GscFunctions.getLocalFunctionDefinitions(gscFile)) {
+                if (!alreadyDefinedFunctions.has(f.nameId)) {
+                    alreadyDefinedFunctions.set(f.nameId, { func: f, uri: gscFile.uri, reason: "Local file" });
+                }
+            }
 
             for (let j = 0; j < index; j++) {
                 const otherPath = allIncludedPaths[j];
@@ -405,17 +405,18 @@ export class GscDiagnosticsCollection {
                 if (!otherReferenceData) {
                     continue;
                 }
-                const otherFuncDefs = GscFunctions.getLocalFunctionDefinitions(otherReferenceData.gscFile);
-
-                alreadyDefinedFunctions.push(...otherFuncDefs.map(f => ({func: f, uri: otherReferenceData.gscFile!.uri, reason: "Included file"})));
+                for (const f of GscFunctions.getLocalFunctionDefinitions(otherReferenceData.gscFile)) {
+                    if (!alreadyDefinedFunctions.has(f.nameId)) {
+                        alreadyDefinedFunctions.set(f.nameId, { func: f, uri: otherReferenceData.gscFile.uri, reason: "Included file" });
+                    }
+                }
             }
 
             for (const funcDef of funcDefsInIncludedFile) {
-                for (const alreadyDefinedFunction of alreadyDefinedFunctions) {
-                    if (funcDef.nameId === alreadyDefinedFunction.func.nameId) {
-                        const s = alreadyDefinedFunction.reason === "Local file" ? "this file" : "included file '" + vscode.workspace.asRelativePath(alreadyDefinedFunction.uri) + "'";
-                        return new vscode.Diagnostic(group.getRange(), `Function '${funcDef.name}' is already defined in ${s}!`, vscode.DiagnosticSeverity.Error);
-                    }
+                const duplicate = alreadyDefinedFunctions.get(funcDef.nameId);
+                if (duplicate) {
+                    const s = duplicate.reason === "Local file" ? "this file" : "included file '" + vscode.workspace.asRelativePath(duplicate.uri) + "'";
+                    return new vscode.Diagnostic(group.getRange(), `Function '${funcDef.name}' is already defined in ${s}!`, vscode.DiagnosticSeverity.Error);
                 }
             }
         }

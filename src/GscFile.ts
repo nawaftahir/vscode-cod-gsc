@@ -24,6 +24,9 @@ export class GscFile {
     /** Diagnostics generated for this file. @see GscFileDiagnostics.ts */
     diagnostics: vscode.Diagnostic[] = [];
 
+    // Hash from the last parse, used to skip re-parsing unchanged files
+    public contentHash: number | undefined = undefined;
+
 
 
 
