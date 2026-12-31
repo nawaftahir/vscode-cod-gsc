@@ -1,15 +1,19 @@
 !src/Updates.html
 
+.github/**
 .vscode/**
 .vscode-test/**
 src/**
+out/test/**
 .gitignore
 .yarnrc
+eslint.config.mjs
 webpack.config.js
 vsc-extension-quickstart.md
 **/tsconfig.json
 **/.eslintrc.json
 **/*.map
 **/*.ts
+**/*.vsix
 **/.vscode-test.*
 gsc-examples
