@@ -26,6 +26,7 @@ export class Gsc {
 
         // Register events
         try {
+            await GscFormatter.activate(context);
             await GscSidePanel.activate(context);
             await GscConfig.activate(context);
             await GscDiagnosticsCollection.activate(context);
@@ -36,7 +37,6 @@ export class Gsc {
             await GscReferenceProvider.activate(context);
             await GscDefinitionProvider.activate(context);
             await GscHoverProvider.activate(context);
-            await GscFormatter.activate(context);
             await GscRenameProvider.activate(context);
             await GscStatusBar.activate(context);
 
