@@ -207,6 +207,12 @@ scripts\\_string
         assert.ok(tokenEquals(tokens[i++], "}", undefined, TokenType.ScopeEnd));
     });
 
+    test(`#1.1.6b special characters - shift assignment`, async () => {
+        const tokens = GscFileParser.tokenize(`a<<=1; a>>=2; a>>2;`);
+        assert.deepStrictEqual(tokens.map(t => t.name), ["a", "<<=", "1", ";", "a", ">>=", "2", ";", "a", ">>", "2", ";"]);
+        assert.deepStrictEqual([1, 5, 9].map(i => tokens[i].type), [TokenType.Assignment2, TokenType.Assignment2, TokenType.Operator]);
+    });
+
     /** 2-sided operators - chars ('+', '-','*', '/', '%'),   ('|', '&', '^', '<<', '>>')   ('==', '!=', '<', '>', '<=', '>=', '&&', '||')   */
     test(`#1.1.7 special characters - operators`, async () => {
         const gsc = `f1(){ a=1+1-1*1/1%1|1&1^1<<1>>1; b = 1==1 && 1!=1 && 1<1 && 1>1 && 1<=1 && 1>=1 || 1; }`;
