@@ -510,36 +510,29 @@ suite('GscFormatter: options & edge cases', () => {
         );
     });
 
-    test('respaceCode leaves unclosed strings and comments untouched', () => {
+    test('respaceCode leaves unclosed strings and inner comments untouched', () => {
         assert.strictEqual(GscFormatter.respaceCode('x="unclosed'), 'x="unclosed');
-        assert.strictEqual(GscFormatter.respaceCode('x=1; // keep'), 'x=1; // keep');
+        assert.strictEqual(GscFormatter.respaceCode('x=&"unclosed'), 'x=&"unclosed');
+        assert.strictEqual(GscFormatter.respaceCode('x=/*keep*/1;'), 'x=/*keep*/1;');
     });
 
-    test('computeMinimalEdit narrows replacement to changed slice', () => {
-        assert.strictEqual(GscFormatter.computeMinimalEdit('abc\n', 'abc\n'), undefined);
-        const orig = 'main()\n{\n\tx=1;\n\ty = 2;\n}\n';
-        const formatted = fmt(orig);
-        const edit = GscFormatter.computeMinimalEdit(orig, formatted);
-        assert.ok(edit);
-        const applied = orig.slice(0, edit.startOffset) + edit.newText + orig.slice(edit.endOffset);
-        assert.strictEqual(applied, formatted);
-        assert.ok(edit.newText.length < formatted.length);
+    test('else lines up with its own if inside braceless bodies', () => {
+        for (const src of [
+            'f()\n{\n\tfor (;;)\n\t\tif (a)\n\t\t\tb();\n\t\telse\n\t\t\tc();\n\td();\n}\n',
+            'f()\n{\n\tfor (;;)\n\t\tif (a)\n\t\t{\n\t\t\tb();\n\t\t}\n\t\telse if (c)\n\t\t{\n\t\t\td();\n\t\t}\n\t\telse\n\t\t{\n\t\t\te();\n\t\t}\n\tg();\n}\n',
+            'f()\n{\n\tif (a)\n\t\tif (b)\n\t\t\tc();\n\t\telse\n\t\t\td();\n\telse\n\t\te();\n\tg();\n}\n',
+            'f()\n{\n\twhile (a)\n\t\tif (b) c();\n\t\telse d();\n\te();\n}\n',
+            'f()\n{\n\tif (a)\n\t\tfor (;;)\n\t\t\tb();\n\telse\n\t\tc();\n}\n',
+        ]) {
+            assert.strictEqual(fmt(src), src);
+        }
+        const knr = 'f() {\n\tfor (;;)\n\t\tif (a) {\n\t\t\tb();\n\t\t} else {\n\t\t\tc();\n\t\t}\n\td();\n}\n';
+        assert.strictEqual(fmt(knr, ConfigFormattingBraceStyle.KnR), knr);
     });
 
-    test('computeMinimalEdit does not split CRLF or UTF-16 surrogate pairs', () => {
-        const mixed = 'f()\n{\r\n\tx();\r\n}\r\n';
-        const norm = fmt(mixed);
-        const crlfEdit = GscFormatter.computeMinimalEdit(mixed, norm);
-        assert.ok(crlfEdit);
-        assert.strictEqual(crlfEdit.newText, '\r\n');
-        assert.strictEqual(mixed.slice(0, crlfEdit.startOffset) + crlfEdit.newText + mixed.slice(crlfEdit.endOffset), norm);
-
-        const emojiA = 'x = "😀";';
-        const emojiB = 'x = "😁";';
-        const emojiEdit = GscFormatter.computeMinimalEdit(emojiA, emojiB);
-        assert.ok(emojiEdit);
-        assert.strictEqual(emojiEdit.newText, '😁');
-        assert.strictEqual(emojiA.slice(0, emojiEdit.startOffset) + emojiEdit.newText + emojiA.slice(emojiEdit.endOffset), emojiB);
+    test('shift assignment operators are not split', () => {
+        assert.strictEqual(GscFormatter.respaceCode('bit>>=2;'), 'bit >>= 2;');
+        assert.strictEqual(GscFormatter.respaceCode('bit <<= 2;'), 'bit <<= 2;');
     });
 
     test('preserves UTF-8 BOM in full document and range formatting', () => {
@@ -685,7 +678,7 @@ suite('GscFormatter: range formatting (Format Selection)', () => {
 suite('GscFormatter: VS Code provider', () => {
 // =============================================================================
 
-    test('provideDocumentFormattingEdits returns minimal edit that matches formatContent', async () => {
+    test('provideDocumentFormattingEdits matches formatContent and is a no-op when clean', async () => {
         const provider = new GscFormatter();
         const cts = new vscode.CancellationTokenSource();
         try {
@@ -698,7 +691,6 @@ suite('GscFormatter: VS Code provider', () => {
             const end = doc.offsetAt(edit.range.end);
             const applied = src.slice(0, start) + edit.newText + src.slice(end);
             assert.strictEqual(applied, fmt(src));
-            assert.ok(edit.newText.length < src.length);
 
             const cleanDoc = await vscode.workspace.openTextDocument({ content: applied, language: 'plaintext' });
             const noEdits = await provider.provideDocumentFormattingEdits(cleanDoc, TAB, cts.token);
@@ -863,50 +855,6 @@ suite('GscFormatter: property & corpus invariants', () => {
         }
     });
 
-    test('computeMinimalEdit property test never splits CRLF or UTF-16 surrogates', function () {
-        this.timeout(10000);
-        const rng = makeRng(0xdeadbeef);
-        const pieces = ['a', 'b', ' ', '\t', '\r', '\n', '\r\n', '\r\r\n', '\n\r', '😀', '😁', '🚀', '\uFEFF', '\uD83D', '\uDE00'];
-        const isHi = (c: number) => c >= 0xd800 && c <= 0xdbff;
-        const isLo = (c: number) => c >= 0xdc00 && c <= 0xdfff;
-
-        const genStr = () => {
-            const len = Math.floor(rng() * 14);
-            let s = '';
-            for (let k = 0; k < len; k++) {
-                s += pick(rng, pieces);
-            }
-            return s;
-        };
-
-        for (let i = 0; i < 2000; i++) {
-            const a = genStr();
-            const b = genStr();
-            const edit = GscFormatter.computeMinimalEdit(a, b);
-            if (a === b) {
-                assert.strictEqual(edit, undefined);
-                continue;
-            }
-            assert.ok(edit !== undefined);
-            assert.ok(edit.startOffset >= 0 && edit.endOffset >= edit.startOffset && edit.endOffset <= a.length);
-            assert.strictEqual(a.slice(0, edit.startOffset) + edit.newText + a.slice(edit.endOffset), b);
-
-            const startSplitsCrlf = edit.startOffset > 0 && a.charCodeAt(edit.startOffset - 1) === 13 &&
-                (a.charCodeAt(edit.startOffset) === 10 || edit.newText.charCodeAt(0) === 10);
-            const endSplitsCrlf = edit.endOffset < a.length && a.charCodeAt(edit.endOffset) === 10 &&
-                ((edit.endOffset > 0 && a.charCodeAt(edit.endOffset - 1) === 13) ||
-                    (edit.newText.length > 0 && edit.newText.charCodeAt(edit.newText.length - 1) === 13));
-            const startSplitsSur = edit.startOffset > 0 && isHi(a.charCodeAt(edit.startOffset - 1)) &&
-                (isLo(a.charCodeAt(edit.startOffset)) || (edit.newText.length > 0 && isLo(edit.newText.charCodeAt(0))));
-            const endSplitsSur = edit.endOffset < a.length && isLo(a.charCodeAt(edit.endOffset)) &&
-                ((edit.endOffset > 0 && isHi(a.charCodeAt(edit.endOffset - 1))) ||
-                    (edit.newText.length > 0 && isHi(edit.newText.charCodeAt(edit.newText.length - 1))));
-
-            assert.strictEqual(startSplitsCrlf || endSplitsCrlf, false, `Split CRLF on case ${i}`);
-            assert.strictEqual(startSplitsSur || endSplitsSur, false, `Split surrogate on case ${i}`);
-        }
-    });
-
     test('seeded structural GSC fuzzer preserves tokens, idempotency, depth, and ranges', function () {
         this.timeout(10000);
         const rng = makeRng(0xcafebabe);
@@ -1057,10 +1005,6 @@ suite('GscFormatter: property & corpus invariants', () => {
                 assert.strictEqual(bare(once), origBare);
                 assert.strictEqual(tokenStreamNorm(once), origTok);
                 assert.strictEqual(twice, once);
-                const edit = GscFormatter.computeMinimalEdit(s, once);
-                if (edit) {
-                    assert.strictEqual(s.slice(0, edit.startOffset) + edit.newText + s.slice(edit.endOffset), once);
-                }
             }
         }
 

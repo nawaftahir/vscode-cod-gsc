@@ -1,10 +1,11 @@
 import * as vscode from 'vscode';
-import { TokenType } from './GscFileParser';
+import { GscFileParser, TokenType } from './GscFileParser';
 import { GscConfig, ConfigFormattingBraceStyle } from './GscConfig';
 import { Issues } from './Issues';
 import { LoggerOutput } from './LoggerOutput';
 
 const CONTROL_KEYWORDS = new Set(["if", "for", "while", "foreach", "else", "do", "switch"]);
+const IF_HEADER_RE = /^(?:\}\s*)?(?:else\s+)?if\b/i;
 const KEYWORDS_SPACE_BEFORE_PAREN = new Set(["if", "for", "while", "foreach", "switch", "return"]);
 const NON_VALUE_KEYWORDS = new Set([
     "if", "else", "for", "while", "foreach", "switch", "case", "default",
@@ -36,16 +37,16 @@ function trimRight(s: string): string {
     return end === s.length ? s : s.slice(0, end);
 }
 
-function trimAscii(s: string): string {
+function trimLeft(s: string): string {
     let start = 0;
-    let end = s.length;
-    while (start < end && isSpace(s.charCodeAt(start))) {
+    while (start < s.length && isSpace(s.charCodeAt(start))) {
         start++;
     }
-    while (end > start && isSpace(s.charCodeAt(end - 1))) {
-        end--;
-    }
-    return start === 0 && end === s.length ? s : s.slice(start, end);
+    return start === 0 ? s : s.slice(start);
+}
+
+function trimAscii(s: string): string {
+    return trimLeft(trimRight(s));
 }
 
 /*
@@ -76,16 +77,13 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
             const braceStyle = GscConfig.getFormattingBraceStyle(document.uri);
             const formatted = GscFormatter.formatContent(content, options, braceStyle);
 
-            const edit = GscFormatter.computeMinimalEdit(content, formatted);
-            if (!edit) {
+            if (formatted === content) {
                 return [];
             }
 
-            const range = new vscode.Range(
-                document.positionAt(edit.startOffset),
-                document.positionAt(edit.endOffset)
-            );
-            return [vscode.TextEdit.replace(range, edit.newText)];
+            // VS Code reduces this to minimal edits itself
+            const range = new vscode.Range(document.positionAt(0), document.positionAt(content.length));
+            return [vscode.TextEdit.replace(range, formatted)];
         } catch (error) {
             Issues.handleError(error);
             return [];
@@ -119,64 +117,6 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
             Issues.handleError(error);
             return [];
         }
-    }
-
-    public static computeMinimalEdit(
-        original: string,
-        formatted: string
-    ): { startOffset: number; endOffset: number; newText: string } | undefined {
-        if (original === formatted) {
-            return undefined;
-        }
-        const origLen = original.length;
-        const fmtLen = formatted.length;
-        const minLen = origLen < fmtLen ? origLen : fmtLen;
-
-        let prefix = 0;
-        while (prefix < minLen && original.charCodeAt(prefix) === formatted.charCodeAt(prefix)) {
-            prefix++;
-        }
-
-        let suffix = 0;
-        const maxSuffix = minLen - prefix;
-        while (
-            suffix < maxSuffix &&
-            original.charCodeAt(origLen - 1 - suffix) === formatted.charCodeAt(fmtLen - 1 - suffix)
-        ) {
-            suffix++;
-        }
-
-        // Keep CRLF and UTF-16 surrogate pairs intact across edit boundaries
-        if (prefix > 0) {
-            const prev = original.charCodeAt(prefix - 1);
-            const origCur = prefix < origLen ? original.charCodeAt(prefix) : 0;
-            const fmtCur = prefix < fmtLen ? formatted.charCodeAt(prefix) : 0;
-            const splitsCrlf = prev === 13 && (origCur === 10 || fmtCur === 10);
-            const splitsSurrogate = prev >= 0xd800 && prev <= 0xdbff &&
-                ((origCur >= 0xdc00 && origCur <= 0xdfff) || (fmtCur >= 0xdc00 && fmtCur <= 0xdfff));
-            if (splitsCrlf || splitsSurrogate) {
-                prefix--;
-            }
-        }
-        if (suffix > 0) {
-            const origEnd = origLen - suffix;
-            const fmtEnd = fmtLen - suffix;
-            const cur = original.charCodeAt(origEnd);
-            const origPrev = origEnd > 0 ? original.charCodeAt(origEnd - 1) : 0;
-            const fmtPrev = fmtEnd > 0 ? formatted.charCodeAt(fmtEnd - 1) : 0;
-            const splitsCrlf = cur === 10 && (origPrev === 13 || fmtPrev === 13);
-            const splitsSurrogate = cur >= 0xdc00 && cur <= 0xdfff &&
-                ((origPrev >= 0xd800 && origPrev <= 0xdbff) || (fmtPrev >= 0xd800 && fmtPrev <= 0xdbff));
-            if (splitsCrlf || splitsSurrogate) {
-                suffix--;
-            }
-        }
-
-        return {
-            startOffset: prefix,
-            endOffset: origLen - suffix,
-            newText: formatted.slice(prefix, fmtLen - suffix),
-        };
     }
 
     public static formatContent(
@@ -283,7 +223,7 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
         // Seed depth state from preceding lines without formatting their text
         const state = GscFormatter.newIndentState();
         for (let i = 0; i < startLine; i++) {
-            GscFormatter.advanceIndentState(state, lines[i]);
+            GscFormatter.indentLineWithMeta(state, lines[i], "");
         }
         const seedInBlock = state.inBlock;
 
@@ -352,49 +292,14 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
     private static newIndentState(): IndentState {
         return {
             stack: [],
+            closed: [],
+            headerIsIf: false,
             inBlock: false,
             pendingSwitchBrace: false,
             pendingControlHeader: false,
             parenCarry: 0,
             prevContinuesExpr: false,
         };
-    }
-
-    private static advanceIndentState(state: IndentState, line: string): void {
-        const info = GscFormatter.analyzeLine(line, state.inBlock, state.pendingSwitchBrace);
-        const startedInBlock = state.inBlock;
-        state.inBlock = info.endsInBlockComment;
-        state.pendingSwitchBrace = info.endsExpectingSwitchBrace;
-
-        if (info.isBlank) {
-            return;
-        }
-        if (startedInBlock) {
-            if (info.codeStarted) {
-                if (info.startsWithOpenBrace) {
-                    const t = state.stack[state.stack.length - 1];
-                    if (t !== undefined && t.virtual) {
-                        state.stack.pop();
-                    }
-                }
-                const fw = info.firstWord.toLowerCase();
-                const isLabel = fw === "case" || fw === "default";
-                GscFormatter.updateStateAfterLine(state, info, isLabel);
-            }
-            return;
-        }
-
-        const stack = state.stack;
-        if (info.startsWithOpenBrace) {
-            const t = stack[stack.length - 1];
-            if (t !== undefined && t.virtual) {
-                stack.pop();
-            }
-        }
-
-        const firstWordLower = info.firstWord.toLowerCase();
-        const isLabel = firstWordLower === "case" || firstWordLower === "default";
-        GscFormatter.updateStateAfterLine(state, info, isLabel);
     }
 
     private static indentLineWithMeta(state: IndentState, line: string, indentUnit: string): IndentedLine {
@@ -406,18 +311,26 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
         if (info.isBlank) {
             return { text: "", startedInBlock: false, endsWithOpenBrace: false, startsWithCloseBrace: false };
         }
+
+        const stack = state.stack;
+        const firstWord = info.firstWord.toLowerCase();
+        const isLabel = firstWord === "case" || firstWord === "default";
+
+        // An else belongs to the nearest closed if, so reopen the levels around that if
+        if (firstWord === "else" && info.leadingClosers === 0) {
+            const ifIndex = state.closed.map(f => f.isIf).lastIndexOf(true);
+            stack.push(...state.closed.slice(0, Math.max(0, ifIndex)));
+        }
+
+        let isIf = IF_HEADER_RE.test(info.trimmed) || (state.pendingControlHeader && state.headerIsIf);
+        if (info.startsWithOpenBrace && stack[stack.length - 1]?.virtual) {
+            isIf = stack.pop()!.isIf;
+        }
+
         if (startedInBlock) {
             // Keep block-comment line text verbatim, but track braces if code follows */
             if (info.codeStarted) {
-                if (info.startsWithOpenBrace) {
-                    const t = state.stack[state.stack.length - 1];
-                    if (t !== undefined && t.virtual) {
-                        state.stack.pop();
-                    }
-                }
-                const fw = info.firstWord.toLowerCase();
-                const isLabel = fw === "case" || fw === "default";
-                GscFormatter.updateStateAfterLine(state, info, isLabel);
+                GscFormatter.updateStateAfterLine(state, info, isLabel, isIf);
             }
             return {
                 text: info.trimmedEnd,
@@ -427,21 +340,11 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
             };
         }
 
-        const stack = state.stack;
-        if (info.startsWithOpenBrace) {
-            const t = stack[stack.length - 1];
-            if (t !== undefined && t.virtual) {
-                stack.pop();
-            }
-        }
-
-        const firstWordLower = info.firstWord.toLowerCase();
-        const isLabel = firstWordLower === "case" || firstWordLower === "default";
         const continuation = (info.leadingClosers === 0 && (state.parenCarry > 0 || state.prevContinuesExpr)) ? 1 : 0;
         const indentLevel = GscFormatter.indentForLine(stack, info.leadingClosers, isLabel) + continuation;
         const out = indentLevel > 0 ? indentUnit.repeat(indentLevel) + info.trimmed : info.trimmed;
 
-        GscFormatter.updateStateAfterLine(state, info, isLabel);
+        GscFormatter.updateStateAfterLine(state, info, isLabel, isIf);
 
         return {
             text: out,
@@ -451,8 +354,9 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
         };
     }
 
-    private static updateStateAfterLine(state: IndentState, info: AnalyzedLine, isLabel: boolean): void {
+    private static updateStateAfterLine(state: IndentState, info: AnalyzedLine, isLabel: boolean, isIf: boolean): void {
         const stack = state.stack;
+        const before = stack.slice();
         state.parenCarry = Math.max(0, state.parenCarry + info.openDelta);
         if (!info.isCommentOnly) {
             state.prevContinuesExpr = info.endsMidExpr;
@@ -466,7 +370,7 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
             }
         }
 
-        GscFormatter.applyBraces(stack, info);
+        GscFormatter.applyBraces(stack, info, isIf);
 
         if (info.hasRealCloseBrace && info.lastCodeChar === 125) {
             state.parenCarry = 0;
@@ -481,10 +385,11 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
         if (info.isCommentOnly) {
             return;
         }
+        state.closed = [];
 
         if (info.isBracelessHeader) {
             state.pendingControlHeader = false;
-            stack.push({ isSwitch: false, caseOpen: false, virtual: true });
+            stack.push({ isSwitch: false, caseOpen: false, virtual: true, isIf });
             return;
         }
 
@@ -492,6 +397,7 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
         if (!state.pendingControlHeader && state.parenCarry > 0 && info.realNetBraceDelta <= 0 &&
             CONTROL_KEYWORDS.has(info.controlWord.toLowerCase())) {
             state.pendingControlHeader = true;
+            state.headerIsIf = isIf;
             return;
         }
 
@@ -499,7 +405,7 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
             if (state.parenCarry === 0) {
                 state.pendingControlHeader = false;
                 if (!info.hasRealOpenBrace && !info.endsMidExpr && info.lastCodeChar !== 59) {
-                    stack.push({ isSwitch: false, caseOpen: false, virtual: true });
+                    stack.push({ isSwitch: false, caseOpen: false, virtual: true, isIf });
                     return;
                 }
             } else {
@@ -511,49 +417,24 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
             while (stack.length > 0 && stack[stack.length - 1].virtual) {
                 stack.pop();
             }
+            // A closing brace also ends every if inside it
+            const brace = before.findIndex((f, i) => i >= stack.length && !f.virtual);
+            state.closed = before.slice(stack.length, brace >= 0 ? brace + 1 : undefined);
+            if (isIf) {
+                state.closed.push({ isSwitch: false, caseOpen: false, virtual: true, isIf });
+            }
         }
     }
 
     // Brace style
 
     private static splitCodeComment(line: string, inBlock: boolean): SplitLine {
-        const n = line.length;
-        let i = 0;
-        let blk = inBlock;
-        let str = false;
-        let commentAt = -1;
-        let hasInlineBlock = false;
-        let indentEnd = 0;
-        while (indentEnd < n && isSpace(line.charCodeAt(indentEnd))) {
-            indentEnd++;
-        }
-
-        while (i < n) {
-            const c = line.charCodeAt(i);
-            const c2 = i + 1 < n ? line.charCodeAt(i + 1) : 0;
-            if (blk) {
-                if (c === 42 && c2 === 47) { blk = false; i += 2; continue; }
-                i++; continue;
-            }
-            if (str) {
-                if (c === 13 || c === 10) { break; }
-                if (c === 92 && (c2 === 92 || c2 === 34)) { i += 2; continue; }
-                if (c === 34) { str = false; }
-                i++; continue;
-            }
-            if (c === 47 && c2 === 47) { commentAt = i; break; }
-            if (c === 47 && c2 === 42) { hasInlineBlock = true; blk = true; i += 2; continue; }
-            if ((c === 47 && c2 === 35) || (c === 35 && c2 === 47)) { i += 2; continue; }
-            if (c === 34) { str = true; i++; continue; }
-            i++;
-        }
-
-        const indent = indentEnd > 0 ? line.slice(0, indentEnd) : "";
-        const codeRaw = commentAt >= 0 ? line.slice(0, commentAt) : line;
-        const code = trimAscii(codeRaw);
-        const comment = commentAt >= 0 ? line.slice(commentAt) : "";
-        const transformable = !inBlock && !hasInlineBlock && !str && code.length > 0;
-        return { indent, code, comment, startedInBlock: inBlock, endsInBlock: blk, transformable };
+        const info = GscFormatter.analyzeLine(line, inBlock, false);
+        const indent = line.slice(0, line.length - trimLeft(line).length);
+        const code = trimAscii(info.commentAt >= 0 ? line.slice(0, info.commentAt) : line);
+        const comment = info.commentAt >= 0 ? line.slice(info.commentAt) : "";
+        const transformable = info.respaceable && !info.hasUnclosedString;
+        return { indent, code, comment, startedInBlock: inBlock, endsInBlock: info.endsInBlockComment, transformable };
     }
 
     private static toAllman(lines: string[], seedInBlock = false): string[] {
@@ -727,222 +608,18 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
         return result;
     }
 
-    /*
-     * Lightweight single-line tokenizer without vscode.Range allocations.
-     * Returns null on comments or unclosed strings so the caller keeps the line verbatim.
-     */
+    // Returns null on inner comments or unclosed strings so the caller keeps the line verbatim
     private static tokenizeLine(code: string): LineToken[] | null {
-        const n = code.length;
-        const tokens: LineToken[] = [];
-        let i = 0;
-
-        while (i < n) {
-            const c = code.charCodeAt(i);
-            if (isSpace(c)) {
-                i++;
-                continue;
-            }
-            const c2 = i + 1 < n ? code.charCodeAt(i + 1) : 0;
-
-            if (c === 47) { // /
-                if (c2 === 47 || c2 === 42) { return null; }
-                if (c2 === 35) { tokens.push({ type: TokenType.DeveloperStart, start: i, end: i + 2 }); i += 2; continue; }
-                if (c2 === 61) { tokens.push({ type: TokenType.Assignment2, start: i, end: i + 2 }); i += 2; continue; }
-                tokens.push({ type: TokenType.Operator, start: i, end: i + 1 });
-                i++;
-                continue;
-            }
-
-            if (c === 35) { // #
-                if (c2 === 47) { tokens.push({ type: TokenType.DeveloperEnd, start: i, end: i + 2 }); i += 2; continue; }
-                if (isIdentStart(c2)) {
-                    let j = i + 2;
-                    while (j < n && isIdentPart(code.charCodeAt(j))) { j++; }
-                    tokens.push({ type: TokenType.Preprocessor, start: i, end: j });
-                    i = j;
-                    continue;
-                }
-                if (c2 === 34) {
-                    const end = GscFormatter.scanStringEnd(code, i + 1);
-                    if (end < 0) { return null; }
-                    tokens.push({ type: TokenType.CvarString, start: i, end });
-                    i = end;
-                    continue;
-                }
-                tokens.push({ type: TokenType.Hashtag, start: i, end: i + 1 });
-                i++;
-                continue;
-            }
-
-            if (c === 34) { // "
-                const end = GscFormatter.scanStringEnd(code, i);
-                if (end < 0) { return null; }
-                tokens.push({ type: TokenType.String, start: i, end });
-                i = end;
-                continue;
-            }
-
-            if (c === 38) { // &
-                if (c2 === 34) {
-                    const end = GscFormatter.scanStringEnd(code, i + 1);
-                    if (end < 0) { return null; }
-                    tokens.push({ type: TokenType.LocalizedString, start: i, end });
-                    i = end;
-                    continue;
-                }
-                if (c2 === 61) { tokens.push({ type: TokenType.Assignment2, start: i, end: i + 2 }); i += 2; continue; }
-                if (c2 === 38) { tokens.push({ type: TokenType.Operator, start: i, end: i + 2 }); i += 2; continue; }
-                tokens.push({ type: TokenType.Operator, start: i, end: i + 1 });
-                i++;
-                continue;
-            }
-
-            if (isIdentStart(c)) {
-                let j = i + 1;
-                while (j < n && isIdentPart(code.charCodeAt(j))) { j++; }
-                tokens.push({ type: TokenType.Keyword, start: i, end: j });
-                i = j;
-                continue;
-            }
-
-            if (isDigit(c)) {
-                let j = i + 1;
-                while (j < n && isDigit(code.charCodeAt(j))) { j++; }
-                if (j < n && code.charCodeAt(j) === 46) {
-                    j++;
-                    while (j < n && isDigit(code.charCodeAt(j))) { j++; }
-                }
-                tokens.push({ type: TokenType.Number, start: i, end: j });
-                i = j;
-                continue;
-            }
-
-            switch (c) {
-                case 44: tokens.push({ type: TokenType.ParameterSeparator, start: i, end: i + 1 }); i++; continue;
-                case 123: tokens.push({ type: TokenType.ScopeStart, start: i, end: i + 1 }); i++; continue;
-                case 125: tokens.push({ type: TokenType.ScopeEnd, start: i, end: i + 1 }); i++; continue;
-                case 40: tokens.push({ type: TokenType.ExpressionStart, start: i, end: i + 1 }); i++; continue;
-                case 41: tokens.push({ type: TokenType.ExpressionEnd, start: i, end: i + 1 }); i++; continue;
-                case 91: tokens.push({ type: TokenType.ArrayStart, start: i, end: i + 1 }); i++; continue;
-                case 93: tokens.push({ type: TokenType.ArrayEnd, start: i, end: i + 1 }); i++; continue;
-                case 92: tokens.push({ type: TokenType.PathSeparator, start: i, end: i + 1 }); i++; continue;
-                case 63: tokens.push({ type: TokenType.QuestionMark, start: i, end: i + 1 }); i++; continue;
-                case 59: tokens.push({ type: TokenType.Semicolon, start: i, end: i + 1 }); i++; continue;
-                case 126: tokens.push({ type: TokenType.OperatorLeft, start: i, end: i + 1 }); i++; continue;
-                case 46: // .
-                    if (isDigit(c2)) {
-                        let j = i + 2;
-                        while (j < n && isDigit(code.charCodeAt(j))) { j++; }
-                        tokens.push({ type: TokenType.Number, start: i, end: j });
-                        i = j;
-                    } else {
-                        tokens.push({ type: TokenType.Structure, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                case 58: // :
-                    if (c2 === 58) {
-                        tokens.push({ type: TokenType.FunctionPointer, start: i, end: i + 2 });
-                        i += 2;
-                    } else {
-                        tokens.push({ type: TokenType.Colon, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                case 43: // +
-                case 45: // -
-                    if (c2 === 61) {
-                        tokens.push({ type: TokenType.Assignment2, start: i, end: i + 2 });
-                        i += 2;
-                    } else if (c2 === c) {
-                        tokens.push({ type: TokenType.Assignment3, start: i, end: i + 2 });
-                        i += 2;
-                    } else {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                case 42: // *
-                case 37: // %
-                case 94: // ^
-                    if (c2 === 61) {
-                        tokens.push({ type: TokenType.Assignment2, start: i, end: i + 2 });
-                        i += 2;
-                    } else {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                case 124: // |
-                    if (c2 === 61) {
-                        tokens.push({ type: TokenType.Assignment2, start: i, end: i + 2 });
-                        i += 2;
-                    } else if (c2 === 124) {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 2 });
-                        i += 2;
-                    } else {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                case 60: // <
-                case 62: // >
-                    if (c2 === 61 || c2 === c) {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 2 });
-                        i += 2;
-                    } else {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                case 33: // !
-                    if (c2 === 61) {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 2 });
-                        i += 2;
-                    } else {
-                        tokens.push({ type: TokenType.OperatorLeft, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                case 61: // =
-                    if (c2 === 61) {
-                        tokens.push({ type: TokenType.Operator, start: i, end: i + 2 });
-                        i += 2;
-                    } else {
-                        tokens.push({ type: TokenType.Assignment, start: i, end: i + 1 });
-                        i++;
-                    }
-                    continue;
-                default:
-                    tokens.push({ type: TokenType.Unknown, start: i, end: i + 1 });
-                    i++;
-                    continue;
-            }
+        // The newline makes the tokenizer report an unclosed string as Unknown
+        const tokens = GscFileParser.tokenize(code + "\n");
+        if (tokens.some(t => t.commentBefore !== undefined || (t.type === TokenType.Unknown && t.name.startsWith('"')))) {
+            return null;
         }
-        return tokens;
-    }
-
-    private static scanStringEnd(code: string, quoteIndex: number): number {
-        const n = code.length;
-        let j = quoteIndex + 1;
-        while (j < n) {
-            const c = code.charCodeAt(j);
-            if (c === 13 || c === 10) {
-                return -1;
-            }
-            if (c === 92) {
-                const next = j + 1 < n ? code.charCodeAt(j + 1) : 0;
-                if (next === 92 || next === 34) {
-                    j += 2;
-                    continue;
-                }
-            }
-            if (c === 34) {
-                return j + 1;
-            }
-            j++;
-        }
-        return -1;
+        return tokens.map(t => {
+            // The token of &"..." and #"..." starts at the quote, so step back over the prefix
+            const hasPrefix = t.type === TokenType.LocalizedString || t.type === TokenType.CvarString;
+            return { type: t.type, start: t.offset - (hasPrefix ? 1 : 0), end: t.offset + t.name.length };
+        });
     }
 
     private static wantSpaceBetween(
@@ -1127,11 +804,11 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
 
     // Indentation depth model
 
-    private static applyBraces(stack: Frame[], info: AnalyzedLine): void {
+    private static applyBraces(stack: Frame[], info: AnalyzedLine, isIf: boolean): void {
         for (let i = 0; i < info.braces.length; i++) {
             const ev = info.braces[i];
             if (ev.open) {
-                stack.push({ isSwitch: ev.isSwitch, caseOpen: false, virtual: false });
+                stack.push({ isSwitch: ev.isSwitch, caseOpen: false, virtual: false, isIf });
             } else {
                 while (stack.length > 0 && stack[stack.length - 1].virtual) {
                     stack.pop();
@@ -1183,6 +860,7 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
 
         let inBlock = inBlockComment;
         let inString = false;
+        let hasUnclosedString = false;
 
         let firstSig = -1;
         let firstSigChar = 0;
@@ -1228,6 +906,7 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
 
             if (inString) {
                 if (c === 13 || c === 10) {
+                    hasUnclosedString = true;
                     inString = false;
                     i++;
                     continue;
@@ -1554,6 +1233,7 @@ export class GscFormatter implements vscode.DocumentFormattingEditProvider, vsco
             codeStarted,
             respaceable: codeStarted && !inBlockComment && !hasInlineBlockComment,
             commentAt,
+            hasUnclosedString: hasUnclosedString || inString,
             startsWithOpenBrace: firstCodeChar === 123,
             endsWithOpenBrace: codeStarted && lastCodeChar === 123,
             startsWithCloseBrace: firstSigChar === 125,
@@ -1585,10 +1265,13 @@ interface Frame {
     isSwitch: boolean;
     caseOpen: boolean;
     virtual: boolean;
+    isIf: boolean;
 }
 
 interface IndentState {
     stack: Frame[];
+    closed: Frame[]; // levels ended by the last statement, outermost first
+    headerIsIf: boolean;
     inBlock: boolean;
     pendingSwitchBrace: boolean;
     pendingControlHeader: boolean;
@@ -1625,6 +1308,7 @@ interface AnalyzedLine {
     codeStarted: boolean;
     respaceable: boolean;
     commentAt: number;
+    hasUnclosedString: boolean;
     startsWithOpenBrace: boolean;
     endsWithOpenBrace: boolean;
     startsWithCloseBrace: boolean;
