@@ -235,7 +235,8 @@ main()
         // Dynamic function pointer dereference (including nested inside outer call)
         assert.strictEqual(getHelpAtCursor('main() { self [[fn]](1, |2); }'), undefined);
         assert.strictEqual(getHelpAtCursor('outer(a, b) {} main() { outer(self [[fn]](1, |2), 3); }'), undefined);
-        // Bare function pointer and struct field syntax
+        // Bare function pointer (including at file start) and struct field syntax
+        assert.strictEqual(getHelpAtCursor('::distance(|1, 2);'), undefined);
         assert.strictEqual(getHelpAtCursor('main() { x = ::distance(|1, 2); }'), undefined);
         assert.strictEqual(getHelpAtCursor('main() { level.distance(|1, 2); }'), undefined);
         // Cursor outside parentheses

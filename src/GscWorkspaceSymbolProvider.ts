@@ -48,6 +48,9 @@ export class GscWorkspaceSymbolProvider implements vscode.WorkspaceSymbolProvide
                 : vscode.workspace.asRelativePath(gscFile.uri, false);
 
             for (const func of gscFile.data.functions) {
+                if (!func.name) {
+                    continue;
+                }
                 if (terms.length > 0 && !terms.every(term => GscWorkspaceSymbolProvider.isSubsequence(term, func.nameId))) {
                     continue;
                 }

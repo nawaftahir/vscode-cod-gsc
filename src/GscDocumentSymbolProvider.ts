@@ -34,6 +34,9 @@ export class GscDocumentSymbolProvider implements vscode.DocumentSymbolProvider 
         const symbols: vscode.DocumentSymbol[] = [];
 
         for (const func of gscFile.data.functions) {
+            if (!func.name) {
+                continue;
+            }
             const detail = `(${func.parameters.map(p => p.name).join(", ")})`;
             const selectionRange = func.range.contains(func.rangeFunctionName)
                 ? func.rangeFunctionName

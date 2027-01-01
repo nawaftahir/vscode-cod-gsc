@@ -252,7 +252,7 @@ export class GscSignatureHelpProvider implements vscode.SignatureHelpProvider {
         let callPath = "";
 
         // Check for external path::func( syntax
-        if (nameIdx >= 2 && tokens[nameIdx - 1].type === TokenType.FunctionPointer) {
+        if (nameIdx >= 1 && tokens[nameIdx - 1].type === TokenType.FunctionPointer) {
             const fpToken = tokens[nameIdx - 1];
             const pathParts: string[] = [];
             let j = nameIdx - 2;
