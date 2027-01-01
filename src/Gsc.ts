@@ -16,6 +16,7 @@ import { GscFormatter } from './GscFormatter';
 import { GscSignatureHelpProvider } from './GscSignatureHelpProvider';
 import { GscDocumentSymbolProvider } from './GscDocumentSymbolProvider';
 import { GscWorkspaceSymbolProvider } from './GscWorkspaceSymbolProvider';
+import { GscFoldingRangeProvider } from './GscFoldingRangeProvider';
 import { LoggerOutput } from './LoggerOutput';
 import { Events } from './Events';
 
@@ -43,6 +44,7 @@ export class Gsc {
             await GscSignatureHelpProvider.activate(context);
             await GscDocumentSymbolProvider.activate(context);
             await GscWorkspaceSymbolProvider.activate(context);
+            await GscFoldingRangeProvider.activate(context);
             await GscRenameProvider.activate(context);
             await GscStatusBar.activate(context);
 
