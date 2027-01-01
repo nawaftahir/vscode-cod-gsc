@@ -179,10 +179,10 @@ suite('GscExcludePaths', () => {
 
             // Create a new file in the excluded folder
             const newFileUri = tests.filePathToUri('GscExcludePaths', 'excluded_folder', 'new_excluded.gsc');
+            // Listen before writing, the event can arrive before writeFile returns
+            const created = tests.waitForFileSystemChange("create", newFileUri);
             await vscode.workspace.fs.writeFile(newFileUri, new TextEncoder().encode("newExcludedFunc() { err }"));
-
-            // Wait for the file system event to propagate
-            await tests.waitForFileSystemChange("create", newFileUri);
+            await created;
 
             // Small delay to let any debounced processing finish
             await tests.sleep(500);
@@ -198,8 +198,9 @@ suite('GscExcludePaths', () => {
             assert.strictEqual(cachedAfter.length, 2, "Expected 2 cached files after creating excluded file, got " + cachedAfter.length + ": " + cachedPathsAfter.join(', '));
 
             // Cleanup
+            const deleted = tests.waitForFileSystemChange("delete", newFileUri);
             await vscode.workspace.fs.delete(newFileUri);
-            await tests.waitForFileSystemChange("delete", newFileUri);
+            await deleted;
 
             LoggerOutput.log("[Tests][GscExcludePaths] create in excluded folder - done");
 
