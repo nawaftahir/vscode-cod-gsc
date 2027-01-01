@@ -71,4 +71,12 @@ suite('GscAll.CoD2MPZkLibcod', () => {
         tests.checkDiagnostic(gsc.diagnostics, 1, "Function 'setClipmask' must be called on object (callon object is missing)", vscode.DiagnosticSeverity.Error);
         tests.checkDiagnostic(gsc.diagnostics, 2, "Function 'getSystemTime' can not be called on object (does not support callon object)", vscode.DiagnosticSeverity.Error);
         assert.strictEqual(gsc.diagnostics.length, 3);
-    });});
+    });
+
+
+    test('GscAll.CoD2MPZkLibcod.optionalAndVariadic', async () => {
+        const gsc = await tests.loadGscFile(['GscAll.CoD2MPZkLibcod', 'optionalAndVariadic.gsc']);
+        assert.strictEqual(gsc.diagnostics.length, 0, "Expected zero diagnostics, got: " +
+            gsc.diagnostics.map(d => d.message).join(" | "));
+    });
+});

@@ -15451,9 +15451,9 @@ defs.push(new CodFunction({
 
 
 // =================================================================================
-// zk_libcod additions — generated from /zk_libcod/doc/script_reference/libcod/
-// Source: https://github.com/ibuddieat/zk_libcod
-// 326 functions across 19 modules
+// zk_libcod additions - generated from /zk_libcod/doc/script_reference/libcod/
+// Source: https://github.com/ibuddieat/zk_libcod (69113b7, 2026-12-25)
+// 409 functions across 23 modules
 // =================================================================================
 
 // ---- Animation (4 functions) ----
@@ -15462,7 +15462,7 @@ defs.push(new CodFunction({
     name: "getTagAngles",
     desc: "Gets the angles of a particular tag on this model\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/animation/gettagangles.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/animation/gettagangles.htm)",
     example: "headang = self getTagAngles(\"j_head\");",
-    callOn: "<entity> An entity",
+    callOn: "<entity> <entity> An entity with a model",
     returnType: "",
     module: "Animation",
     supportedAt: "",
@@ -15470,7 +15470,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "<entity> An entity with a model",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15479,7 +15479,7 @@ defs.push(new CodFunction({
         {
             name: "tagname",
             desc: "The name of the tag",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15491,7 +15491,7 @@ defs.push(new CodFunction({
     name: "getTagOrigin",
     desc: "Gets the origin of a particular tag on this model\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/animation/gettagorigin.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/animation/gettagorigin.htm)",
     example: "headorg = self getTagOrigin(\"j_head\");",
-    callOn: "<entity> An entity",
+    callOn: "<entity> <entity> An entity with a model",
     returnType: "",
     module: "Animation",
     supportedAt: "",
@@ -15499,7 +15499,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "<entity> An entity with a model",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15508,7 +15508,7 @@ defs.push(new CodFunction({
         {
             name: "tagname",
             desc: "The name of the tag",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15519,7 +15519,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "playScriptAnimation",
     desc: "Plays an animation on the player, based on the current player state. Returns the animation time or -1 if invalid. The animation is interrupted by other animations (e.g., when the player moves).\n\n*libcod note:* libcod renamed `runScriptAnimation()` → `playScriptAnimation()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/animation/playscriptanimation.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/animation/playscriptanimation.htm)",
-    example: "deathAnimDuration = self playScriptAnimation(1, 0, 1); self [[level.callbackPlayerKilled]](eInflictor, eAttacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration);",
+    example: "deathAnimDuration = self playScriptAnimation(1, 0, 1);\nself [[level.callbackPlayerKilled]](eInflictor, eAttacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration);",
     callOn: "<player> The player",
     returnType: "",
     module: "Animation",
@@ -15537,7 +15537,7 @@ defs.push(new CodFunction({
         {
             name: "eventId",
             desc: "The event id to use for the animation (e.g., 1 for death animations)",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15565,7 +15565,7 @@ defs.push(new CodFunction({
     name: "setAnimation",
     desc: "Forces a 3rd-person (world model) animation to be played on the player. Valid animation names can be found in mp\\playeranim.script and animtrees\\multiplayer.atr (see iw_07.iwd). Use 'none' to reset.\n\n*libcod note:* libcod renamed `play_anim()` → `setAnimation()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/animation/setanimation.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/animation/setanimation.htm)",
     example: "player setAnimation(\"pb_crouch_run_forward\");",
-    callOn: "<entity> An entity",
+    callOn: "<entity> <entity>",
     returnType: "",
     module: "Animation",
     supportedAt: "",
@@ -15573,7 +15573,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "<entity>",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15596,15 +15596,15 @@ defs.push(new CodFunction({
     name: "fireWeapon",
     desc: "Order the bot to shoot.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/fireweapon.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/fireweapon.htm)",
     example: "bot fireWeapon(true);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15625,15 +15625,15 @@ defs.push(new CodFunction({
     name: "meleeWeapon",
     desc: "Order the bot to melee.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/meleeweapon.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/meleeweapon.htm)",
     example: "bot meleeWeapon(true);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15654,15 +15654,15 @@ defs.push(new CodFunction({
     name: "reloadWeapon",
     desc: "Order the bot to reload the weapon.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/reloadweapon.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/reloadweapon.htm)",
     example: "bot reloadWeapon(true);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15682,29 +15682,28 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "resetTestClientNaming",
     desc: "Reenables the stock test client naming scheme after the use of setNextTestClientName().\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/resettestclientnaming.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/resettestclientnaming.htm)",
-    example: "setNextTestClientName(\"Unknown Soldier\"); ent = addTestClient(); resetTestClientNaming();",
+    example: "setNextTestClientName(\"Unknown Soldier\");\nent = addTestClient();\nresetTestClientNaming();",
     callOn: "",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
     name: "setAim",
     desc: "Order the bot to simulate a right mouse-click. Keep it set to true until the bot should zoom out again.\n\n*libcod note:* libcod renamed `adsAim()` → `setAim()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/setaim.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/setaim.htm)",
     example: "bot setAim(true);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15725,15 +15724,15 @@ defs.push(new CodFunction({
     name: "setBotStance",
     desc: "Set the bot's stance.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/setbotstance.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/setbotstance.htm)",
     example: "bot setBotStance(\"stand\");",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15742,7 +15741,7 @@ defs.push(new CodFunction({
         {
             name: "stance",
             desc: "Bot's stance. Can be: 'stand', 'crouch', 'prone', 'jump'",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15754,15 +15753,15 @@ defs.push(new CodFunction({
     name: "setLean",
     desc: "Order the bot to lean in the specified direction.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/setlean.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/setlean.htm)",
     example: "bot setLean(\"left\");",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15771,7 +15770,7 @@ defs.push(new CodFunction({
         {
             name: "direction",
             desc: "Where the bot should lean. Can be: 'left', 'right', 'none'",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15782,7 +15781,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setNextTestClientName",
     desc: "Defines the name of the next test client. Must be called before calling addTestClient() to take effect. Use resetTestClientNaming() to revert to the stock naming scheme.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/setnexttestclientname.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/setnexttestclientname.htm)",
-    example: "setNextTestClientName(\"Unknown Soldier\"); ent = addTestClient();",
+    example: "setNextTestClientName(\"Unknown Soldier\");\nent = addTestClient();",
     callOn: "",
     returnType: "",
     module: "Bots",
@@ -15792,7 +15791,7 @@ defs.push(new CodFunction({
         {
             name: "name",
             desc: "The name the next test client will have",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15804,15 +15803,15 @@ defs.push(new CodFunction({
     name: "setWalkDir",
     desc: "Order the bot to move in the specified direction.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/setwalkdir.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/setwalkdir.htm)",
     example: "bot setWalkDir(\"forward\");",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15821,7 +15820,7 @@ defs.push(new CodFunction({
         {
             name: "direction",
             desc: "Where the bot should move. Can be: 'forward', 'left', 'right', 'back', 'none'",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15833,15 +15832,15 @@ defs.push(new CodFunction({
     name: "setWalkValues",
     desc: "Order the bot to move in the specified direction.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/setwalkvalues.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/setwalkvalues.htm)",
     example: "bot setWalkValues(127, 127);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15850,7 +15849,7 @@ defs.push(new CodFunction({
         {
             name: "forward_count",
             desc: "Forward direction of where the bot should move. Valid values: -128 - 127",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15858,7 +15857,7 @@ defs.push(new CodFunction({
         {
             name: "right_count",
             desc: "Right direction of where the bot should move. Valid values: -128 - 127",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15870,15 +15869,15 @@ defs.push(new CodFunction({
     name: "switchToWeaponId",
     desc: "Order the bot to switch its weapon to the weapon with the specified ID.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/switchtoweaponid.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/switchtoweaponid.htm)",
     example: "bot switchToWeaponId(0);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15887,7 +15886,7 @@ defs.push(new CodFunction({
         {
             name: "id",
             desc: "ID of weapon to switch to. Get the weapon ID with getLoadedWeapons",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -15899,15 +15898,15 @@ defs.push(new CodFunction({
     name: "throwGrenade",
     desc: "Order the bot to throw a grenade. Requires the bot to have a grenade available in its inventory.\n\n*libcod note:* libcod renamed `throwNade()` → `throwGrenade()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/throwgrenade.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/throwgrenade.htm)",
     example: "bot throwGrenade(true);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15928,15 +15927,15 @@ defs.push(new CodFunction({
     name: "throwSmokeGrenade",
     desc: "Order the bot to throw a smoke grenade. Requires the bot to have a smoke grenade available in its inventory.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/bots/throwsmokegrenade.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/bots/throwsmokegrenade.htm)",
     example: "bot throwSmokeGrenade(true);",
-    callOn: "<entity> An entity",
+    callOn: "<player> <entity> from addTestClient()",
     returnType: "",
     module: "Bots",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "player",
+            desc: "<entity> from addTestClient()",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -15959,14 +15958,14 @@ defs.push(new CodFunction({
     name: "finishPlayerDamage",
     desc: "Does damage to a player - usually as part of the damage callback. In comparison to the stock method, the last (optional) parameter is new.\n\n*libcod note:* got one more parameter to toggle bullet impact events\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/damage/finishplayerdamage.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/damage/finishplayerdamage.htm)",
     example: "self finishPlayerDamage(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vPoint, vDir, sHitLoc, psOffsetTime, bulletImpacts);",
-    callOn: "<entity> A client",
+    callOn: "<player> A client",
     returnType: "",
     module: "Damage",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
+            name: "player",
             desc: "A client",
             type: "",
             isOptional: false,
@@ -15974,23 +15973,23 @@ defs.push(new CodFunction({
             isCallOn: true
         },
         {
-            name: "Inflictor",
+            name: "inflictor",
             desc: "The entity that causes the damage (e.g., a turret)",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "Attacker",
+            name: "attacker",
             desc: "The entity that is attacking",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "Damage",
+            name: "damage",
             desc: "Integer specifying the amount of damage done",
             type: "",
             isOptional: false,
@@ -15998,63 +15997,63 @@ defs.push(new CodFunction({
             isCallOn: false
         },
         {
-            name: "DamageFlags",
+            name: "damageFlags",
             desc: "Integer specifying flags that are to be applied to the damage",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "MeansOfDeath",
+            name: "meansOfDeath",
             desc: "String specifying the method of death",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "Weapon",
+            name: "weapon",
             desc: "String specifying the weapon used to inflict the damage",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "Point",
+            name: "point",
             desc: "Vector specifying the position of the damage",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "Direction",
+            name: "direction",
             desc: "Vector specifying the direction of the damage",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "HitLoc",
+            name: "hitLoc",
             desc: "String specifying the location (body part) of the hit",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "OffsetTime",
+            name: "offsetTime",
             desc: "Integer specifying the time offset for the damage",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         },
         {
-            name: "BulletImpacts",
+            name: "bulletImpacts",
             desc: "Boolean specifying whether to emit a bullet impact event",
             type: "",
             isOptional: true,
@@ -16069,14 +16068,13 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "getCallStack",
     desc: "Returns the current call stack, which is an array consisting of filename and line number pairs. The first two elements describe the call to getCallStack() itself.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/debug/getcallstack.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/debug/getcallstack.htm)",
-    example: "stack = getCallStack(); logPrintConsole(\"Call stack:\\n\"); for(i = 0; i Line \" + stack[i + 1] + \" in \" + stack[i] + \"\\n\");",
+    example: "stack = getCallStack();\nlogPrintConsole(\"Call stack:\\n\");\nfor(i = 0; i < stack.size - 1; i += 2)\n    logPrintConsole(\"> Line \" + stack[i + 1] + \" in \" + stack[i] + \"\\n\");",
     callOn: "",
     returnType: "",
     module: "Debug",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 // ---- Effects (4 functions) ----
@@ -16102,7 +16100,7 @@ defs.push(new CodFunction({
         {
             name: "effectId",
             desc: "The effect id returned by loadfx",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16110,7 +16108,7 @@ defs.push(new CodFunction({
         {
             name: "positionOfEffect",
             desc: "The world position of the effect",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16118,7 +16116,7 @@ defs.push(new CodFunction({
         {
             name: "forwardVector",
             desc: "The forward vector of the effect",
-            type: "vector",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -16126,7 +16124,7 @@ defs.push(new CodFunction({
         {
             name: "upVector",
             desc: "The up vector of the effect",
-            type: "vector",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -16155,7 +16153,7 @@ defs.push(new CodFunction({
         {
             name: "effectId",
             desc: "The effect id returned by loadfx",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16163,7 +16161,7 @@ defs.push(new CodFunction({
         {
             name: "entity",
             desc: "The entity to attach the effect to",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16171,7 +16169,7 @@ defs.push(new CodFunction({
         {
             name: "tagName",
             desc: "Tag name to attach the effect to",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16200,7 +16198,7 @@ defs.push(new CodFunction({
         {
             name: "nearDistance",
             desc: "Distance from the camera that the fog will start",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16208,7 +16206,7 @@ defs.push(new CodFunction({
         {
             name: "farDistance",
             desc: "Distance from the camera that full occlusion will occur",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16240,7 +16238,7 @@ defs.push(new CodFunction({
         {
             name: "transitionTime",
             desc: "Transition time in seconds",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16301,7 +16299,7 @@ defs.push(new CodFunction({
         {
             name: "transitionTime",
             desc: "Transition time in seconds",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16309,7 +16307,7 @@ defs.push(new CodFunction({
     ]
 }));
 
-// ---- Entity (26 functions) ----
+// ---- Entity (27 functions) ----
 
 defs.push(new CodFunction({
     name: "addEntityVelocity",
@@ -16332,7 +16330,7 @@ defs.push(new CodFunction({
         {
             name: "velocity",
             desc: "Velocity (vector) to add to the entity's velocity",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16341,7 +16339,7 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
-    name: "disablebounce",
+    name: "disableBounce",
     desc: "Disables bouncing for a gravity-enabled entity. Requires the use of enableGravity prior to the use of this method. Returns true on success, else false (gravity not enabled) or undefined if the entity is not a script_model.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/disablebounce.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/disablebounce.htm)",
     example: "e disablebounce();",
     callOn: "<entity> script_model",
@@ -16385,7 +16383,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "enableBounce",
     desc: "Enables gravity bouncing like grenades. Requires the use of enableGravity prior to the use of this method. A script notify with string 'bounce' is emit for the entity when bouncing, with the surface type as first and the ground entity as second parameter. Returns true on success, else false (gravity not enabled) or undefined if the entity is not a script_model.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/enablebounce.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/enablebounce.htm)",
-    example: "// If self is a player: e = spawn(\"script_model\", self.origin + (0, 0, 256)); e setModel(\"xmodel/prop_bear_detail_sitting\"); // Needs to be precached e enableGravity(); e enableBounce();",
+    example: "// If self is a player:\ne = spawn(\"script_model\", self.origin + (0, 0, 256));\ne setModel(\"xmodel/prop_bear_detail_sitting\"); // Needs to be precached\ne enableGravity();\ne enableBounce();",
     callOn: "<entity> script_model",
     returnType: "",
     module: "Entity",
@@ -16399,22 +16397,6 @@ defs.push(new CodFunction({
             isOptional: false,
             isVariableLength: false,
             isCallOn: true
-        },
-        {
-            name: "parallelBounce",
-            desc: "",
-            type: "",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
-        {
-            name: "perpendicularBounce",
-            desc: "",
-            type: "",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
         },
         {
             name: "parallelBounce",
@@ -16437,8 +16419,8 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "enableGravity",
-    desc: "Enables gravity similar to MoveGravity, but continuously and with collision. The initial maximum entity velocity is 8192 units per second (see setMaxEntityVelocity). A script notify with string 'land' is emit for the entity when landing, with the surface type as first and the ground entity as second parameter. Returns true on success or undefined if the entity is not a script_model. The following script methods will disable gravity (see disableGravity) automatically if called on the entity:\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/enablegravity.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/enablegravity.htm)",
-    example: "// If self is a player: e = spawn(\"script_model\", self.origin + (0, 0, 256)); e setModel(\"xmodel/prop_bear_detail_sitting\"); // Needs to be precached e enableGravity();",
+    desc: "Enables gravity similar to MoveGravity, but continuously and with collision. The initial maximum entity velocity is 8192 units per second (see setMaxEntityVelocity). A script notify with string 'land' is emit for the entity when landing, with the surface type as first and the ground entity as second parameter. Returns true on success or undefined if the entity is not a script_model. The following script methods will disable gravity (see disableGravity) automatically if called on the entity:\n\n- LinkTo (unless used as parent)\n\n- MoveGravity\n\n- MoveTo\n\n- MoveX\n\n- MoveY\n\n- MoveZ\n\n- RotatePitch\n\n- RotateRoll\n\n- RotateTo\n\n- RotateVelocity\n\n- RotateYaw\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/enablegravity.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/enablegravity.htm)",
+    example: "// If self is a player:\ne = spawn(\"script_model\", self.origin + (0, 0, 256));\ne setModel(\"xmodel/prop_bear_detail_sitting\"); // Needs to be precached\ne enableGravity();",
     callOn: "<entity> script_model",
     returnType: "",
     module: "Entity",
@@ -16455,24 +16437,8 @@ defs.push(new CodFunction({
         },
         {
             name: "collideModels",
-            desc: "",
-            type: "int",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
-        {
-            name: "withRotation",
-            desc: "",
-            type: "",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
-        {
-            name: "collideModels",
             desc: "Flag stating whether to also collide with other script_models. Default: True",
-            type: "int",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -16513,7 +16479,7 @@ defs.push(new CodFunction({
     name: "getContents",
     desc: "Returns the contents mask (integer) of an entity. If present, returns overriden player contents mask set via overrideContents.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/getcontents.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/getcontents.htm)",
     example: "contents = self getContents();",
-    callOn: "<entity> An entity",
+    callOn: "<entity> <entity> An entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
@@ -16521,7 +16487,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "<entity> An entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -16554,8 +16520,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "getItemQuantity",
     desc: "Returns the quantity of an ammo or health entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/getitemquantity.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/getitemquantity.htm)",
-    example: "ent = spawn(\"item_health_small\", origin); // Precached item quantity = ent getItemQuantity();",
-    callOn: "<entity> An entity",
+    example: "ent = spawn(\"item_health_small\", origin); // Precached item\nquantity = ent getItemQuantity();",
+    callOn: "<entity> An item entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
@@ -16563,7 +16529,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "An item entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -16585,6 +16551,27 @@ defs.push(new CodFunction({
         {
             name: "entity",
             desc: "script_model",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getTags",
+    desc: "Returns the names of the entity model's tags/bones as an array. Returns undefined if the entity has an invalid or no model, or if the model has no named tags (a model with only an origin).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/gettags.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/gettags.htm)",
+    example: "tags = ent getTags();\nif(isDefined(tags)) {\n    for(i = 0; i < tags.size; i++)\n        logPrintConsole(\"tag[\" + i + \"] = '\" + tags[i] + \"'\\n\");\n}",
+    callOn: "<entity> An entity with a model",
+    returnType: "",
+    module: "Entity",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "entity",
+            desc: "An entity with a model",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -16638,7 +16625,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "hasTag",
     desc: "Returns whether the entity has the specified tag or not. Also returns zero if the entity has an invalid or no model.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/hastag.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/hastag.htm)",
-    example: "tag = \"tag_flash\"; if(ent hasTag(tag)) playFxOnTag(game[\"muzzleflash\"], ent, tag);",
+    example: "tag = \"tag_flash\";\nif(ent hasTag(tag))\n    playFxOnTag(game[\"muzzleflash\"], ent, tag);",
     callOn: "<entity> An entity",
     returnType: "",
     module: "Entity",
@@ -16656,7 +16643,7 @@ defs.push(new CodFunction({
         {
             name: "tagname",
             desc: "The name of the tag",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16685,7 +16672,7 @@ defs.push(new CodFunction({
         {
             name: "player",
             desc: "The player to hide the entity from.",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16717,7 +16704,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "isLinkedTo",
     desc: "Returns the parent entity to which self is linked. Returns undefined if self is not linked.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/islinkedto.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/islinkedto.htm)",
-    example: "if(isDefined(self isLinkedTo())) self iprintLnBold(\"Already linked!\");",
+    example: "if(isDefined(self isLinkedTo()))\n    self iprintLnBold(\"Already linked!\");",
     callOn: "<entity> An entity",
     returnType: "",
     module: "Entity",
@@ -16737,9 +16724,9 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "notSolidForPlayer",
-    desc: "Unsets the solid flag so that this object is no longer collidable, for the specified player. Requires the brush model collision tweak system to be enabled using the g_brushModelCollisionTweaks dvar. Resets on map load or a fast_restart.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/notsolidforplayer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/notsolidforplayer.htm)",
-    example: "platform = getEnt(\"platform\", \"targetname\"); platform notSolidForPlayer(player);",
-    callOn: "<entity> An entity",
+    desc: "Unsets the solid flag so that this object is no longer collidable, for the specified player.  Requires the brush model collision tweak system to be enabled using the g_brushModelCollisionTweaks dvar. Resets on map load or a fast_restart.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/notsolidforplayer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/notsolidforplayer.htm)",
+    example: "platform = getEnt(\"platform\", \"targetname\");\nplatform notSolidForPlayer(player);",
+    callOn: "<entity> A brush model entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
@@ -16747,7 +16734,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A brush model entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -16756,7 +16743,7 @@ defs.push(new CodFunction({
         {
             name: "player",
             desc: "The player for which the object should no longer be solid for",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16767,7 +16754,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setAlive",
     desc: "Enables damage feedback for non-player entities.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/setalive.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/setalive.htm)",
-    example: "self setAlive(1); self waittill(\"damage\", dmg, attacker);",
+    example: "self setAlive(1);\nself waittill(\"damage\", dmg, attacker);",
     callOn: "<entity> An entity",
     returnType: "",
     module: "Entity",
@@ -16797,7 +16784,7 @@ defs.push(new CodFunction({
     name: "setBounds",
     desc: "Sets the collision bounds of a model. Each of the three parameters extends into both positive and negative offset on the respective axis, with the model's origin in the middle.\n\n*libcod note:* now requires three parameters, instead of two\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/setbounds.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/setbounds.htm)",
     example: "model setBounds(16, 16, 16);",
-    callOn: "<entity> An entity (script_model)",
+    callOn: "<entity> An entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
@@ -16805,7 +16792,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity (script_model)",
+            desc: "An entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -16814,7 +16801,7 @@ defs.push(new CodFunction({
         {
             name: "length",
             desc: "Length of the bounds",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16822,7 +16809,7 @@ defs.push(new CodFunction({
         {
             name: "width",
             desc: "Width of the bounds",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16830,7 +16817,7 @@ defs.push(new CodFunction({
         {
             name: "height",
             desc: "Height of the bounds",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16859,7 +16846,7 @@ defs.push(new CodFunction({
         {
             name: "clipMask",
             desc: "Brushes/entities with this content mask value (integer) will be collided against",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16900,15 +16887,15 @@ defs.push(new CodFunction({
     name: "setHintString",
     desc: "Sets the hint string for a usable entity. Calling this on a trigger_radius entity will transform it to a trigger_use_touch entity that also triggers on touch only.\n\n*libcod note:* now also supports trigger_radius entities\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/sethintstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/sethintstring.htm)",
     example: "fuel_lever setHintString( &\"ROCKET_FUEL_LEVER\" );",
-    callOn: "<trigger> A trigger",
+    callOn: "<entity> <entity> Either a trigger_use, trigger_use_touch, or trigger_radius entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "trigger",
-            desc: "A trigger",
+            name: "entity",
+            desc: "<entity> Either a trigger_use, trigger_use_touch, or trigger_radius entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -16917,7 +16904,7 @@ defs.push(new CodFunction({
         {
             name: "string",
             desc: "The string to use for a hint near a usable entity",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16928,8 +16915,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setItemQuantity",
     desc: "Sets the quantity for an ammo or health entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/setitemquantity.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/setitemquantity.htm)",
-    example: "quantity = 10; ent = spawn(\"item_health_small\", origin); // Precached item ent setItemQuantity(quantity);",
-    callOn: "<entity> An entity",
+    example: "quantity = 10;\nent = spawn(\"item_health_small\", origin); // Precached item\nent setItemQuantity(quantity);",
+    callOn: "<entity> An item entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
@@ -16937,7 +16924,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "An item entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -16946,7 +16933,7 @@ defs.push(new CodFunction({
         {
             name: "quantity",
             desc: "New quantity to set",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -16957,8 +16944,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setLight",
     desc: "Sets the dynamic light value for entities of type script_model. Visible in DirectX 9 mode only and with dynamic lights enabled (see the r_rendererInUse, r_rendererPreference and r_dlightLimit client dvars).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/setlight.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/setlight.htm)",
-    example: "// If self is a player: e = spawn(\"script_model\", self.origin); e linkTo(self); e setLight(255, 0, 0, 255); // Red light",
-    callOn: "<entity> An entity (script_model)",
+    example: "// If self is a player:\ne = spawn(\"script_model\", self.origin);\ne linkTo(self);\ne setLight(255, 0, 0, 255); // Red light",
+    callOn: "<entity> An entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
@@ -16966,7 +16953,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity (script_model)",
+            desc: "An entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -17028,7 +17015,7 @@ defs.push(new CodFunction({
         {
             name: "velocity",
             desc: "The entity's maximum velocity (float) in units per second",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17039,8 +17026,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "solidForPlayer",
     desc: "Sets the solid flag so that this object is collidable again, for the specified player. This method is meant to be used in conjunction with notSolidForPlayer and not to enable collision for a brush model that is not collidable in the first place (e.g., brush models with zero contents).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/entity/solidforplayer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/entity/solidforplayer.htm)",
-    example: "platform = getEnt(\"platform\", \"targetname\"); platform solidForPlayer(player);",
-    callOn: "<entity> An entity",
+    example: "platform = getEnt(\"platform\", \"targetname\");\nplatform solidForPlayer(player);",
+    callOn: "<entity> A brush model entity",
     returnType: "",
     module: "Entity",
     supportedAt: "",
@@ -17048,7 +17035,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A brush model entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -17057,7 +17044,7 @@ defs.push(new CodFunction({
         {
             name: "player",
             desc: "The player for which the object should be solid for",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17080,7 +17067,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "Command to execute",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17097,14 +17084,13 @@ defs.push(new CodFunction({
     module: "Exec",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
     name: "execute_async_create",
     desc: "Executes a shell command (via popen using /bin/sh as shell) in another thread and returns the result of it. Requires to use execute_async_checkdone once every server frame to poll the result. If the call to popen fails, an error is printed to console and the script callback function (if defined) is not called.\n\n*libcod note:* libcod renamed `exec_async_create()` → `execute_async_create()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/exec/execute_async_create.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/exec/execute_async_create.htm)",
-    example: "execLoop() { while(true) { execute_async_checkdone(); wait 0.05; } } execRun() { execute_async_create(\"ls\", ::execCallback, 123); } execCallback(output, parameter) { if(isDefined(output)) // Type ARRAY logPrintConsole(\"Exec async thread returned with parameter \" + parameter + \" and output\\n\"); else logPrintConsole(\"Exec async thread returned with parameter \" + parameter + \"\\n\"); }",
+    example: "execLoop()\n{\n    while(true) {\n        execute_async_checkdone();\n        wait 0.05;\n    }\n}\n\nexecRun()\n{\n    execute_async_create(\"ls\", ::execCallback, 123);\n}\n\nexecCallback(output, parameter)\n{\n    if(isDefined(output)) // Type ARRAY\n        logPrintConsole(\"Exec async thread returned with parameter \" + parameter + \" and output\\n\");\n    else\n        logPrintConsole(\"Exec async thread returned with parameter \" + parameter + \"\\n\");\n}",
     callOn: "",
     returnType: "",
     module: "Exec",
@@ -17114,7 +17100,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "Command to execute",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17141,7 +17127,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "execute_async_create_nosave",
     desc: "Executes a shell command (via popen using /bin/sh as shell) in another thread. The command's output is not saved. Requires to use execute_async_checkdone once every server frame to poll the result. If the call to popen fails, an error is printed to console and the script callback function (if defined) is not called.\n\n*libcod note:* libcod renamed `exec_async_create_nosave()` → `execute_async_create_nosave()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/exec/execute_async_create_nosave.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/exec/execute_async_create_nosave.htm)",
-    example: "execLoop() { while(true) { execute_async_checkdone(); wait 0.05; } } execRun() { execute_async_create_nosave(\"ls\", ::execCallback, 123); } execCallback(parameter) { logPrintConsole(\"Exec async thread returned with parameter \" + parameter + \"\\n\"); }",
+    example: "execLoop()\n{\n    while(true) {\n        execute_async_checkdone();\n        wait 0.05;\n    }\n}\n\nexecRun()\n{\n    execute_async_create_nosave(\"ls\", ::execCallback, 123);\n}\n\nexecCallback(parameter)\n{\n    logPrintConsole(\"Exec async thread returned with parameter \" + parameter + \"\\n\");\n}",
     callOn: "",
     returnType: "",
     module: "Exec",
@@ -17151,7 +17137,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "Command to execute",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17169,6 +17155,1008 @@ defs.push(new CodFunction({
             desc: "Optional parameter passed to the script callback function as first argument",
             type: "",
             isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+// ---- Graph (29 functions) ----
+
+defs.push(new CodFunction({
+    name: "graphAddEdge",
+    desc: "Adds a directed edge from one node to another. Add both directions for a two-way link. Returns false for a duplicate edge, otherwise true. Cost defaults to the straight-line distance between the two nodes.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphaddedge.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphaddedge.htm)",
+    example: "graphAddEdge(g, 0, 1);\ngraphAddEdge(g, 1, 0);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "from",
+            desc: "Source node id",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "to",
+            desc: "Destination node id",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "type",
+            desc: "Edge type bitmask (default 0)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "cost",
+            desc: "Custom traversal cost; default is the distance between the nodes",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphAddNode",
+    desc: "Adds a node at a world position and returns its id. Nodes must be added in order (0, 1, 2 ...), so a GSC array index and its native node id are always the same number. Returns undefined past sv_graphMaxNodes.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphaddnode.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphaddnode.htm)",
+    example: "n = graphAddNode(g, (100, 0, 32), 1);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "origin",
+            desc: "World position vector",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "type",
+            desc: "A type bitmask you define (default0)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The expected next id, checked against the sequential contract",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphAutodiscover",
+    desc: "Generates a walkable graph with no hand-placed waypoints. Starting at the seed it flood-fills outward on a grid, adding a node wherever a player fits on walkable ground and can reach it from a neighbour, and links walkable grid-neighbours both ways. Every node is reachable from the seed. Returns the number of nodes added. Runs on the main thread - meant for one-time generation and for calling graphSave afterwards for persistence.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphautodiscover.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphautodiscover.htm)",
+    example: "n = graphAutodiscover(g, self.origin, 48);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph to fill (usually empty to start with)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "seedOrigin",
+            desc: "A world position on walkable ground to start from. The call is refused if the seed is not standable",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "gridStep",
+            desc: "Spacing between nodes in units (default: 48; larger = fewer, coarser nodes)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "maxNodes",
+            desc: "Stop after this many nodes (default: sv_graphMaxNodes)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphAutodiscoverEx",
+    desc: "Enhances graphAutoDiscover. Two upgrades: (1) it seeds the grid from the graph's existing nodes as well, so calling it once per spawn point extends one graph and covers separated areas (other floors, behind doors) that a single seed misses; (2) its links are typed and directional - where a player can walk both ways you get a two-way edge (type 0 flat or 1 step), where a player can only fall one way you get a one-way drop edge (type 2), and a gap too big to fall is not linked. The edge types feed graphFindPath's skip edge types so a bot can be told to avoid drops. Returns the number of new nodes added. Runs on the main thread - meant for one-time generation and for calling graphSave afterwards for persistence.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphautodiscoverex.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphautodiscoverex.htm)",
+    example: "n = graphAutodiscoverEx(g, self.origin, 48);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph to fill (empty, or extended by an earlier call)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "seedOrigin",
+            desc: "A world position on walkable ground to start from. The call is refused if the seed is not standable",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "gridStep",
+            desc: "Spacing between nodes in units (default: 48; larger = fewer, coarser nodes)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "maxNodes",
+            desc: "Stop after the graph reaches this many nodes (default: sv_graphMaxNodes)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphCreate",
+    desc: "Creates a new empty graph and returns its id (0, 1, 2 ...). Ids stay stable for the life of the graph. Returns undefined once sv_graphMaxGraphs graphs already exist.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphcreate.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphcreate.htm)",
+    example: "g = graphCreate();",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "persist",
+            desc: "If 1, the graph survives map changes; default 0 (wiped on every map load)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "reserve",
+            desc: "Pre-allocate room for this many nodes to avoid memory re-allocations",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphFindClosestEdge",
+    desc: "Returns the nearest edge to a world position as a two-element array [from, to] (by point-to-segment distance), or undefined if the graph has no edges.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphfindclosestedge.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphfindclosestedge.htm)",
+    example: "e = graphFindClosestEdge(g, self.origin);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "origin",
+            desc: "World position vector",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphFindClosestNode",
+    desc: "Returns the id of the node nearest a world position, or undefined if none qualifies. With a content mask, only nodes with a clear locational trace (line of sight) to the position are considered - more expensive.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphfindclosestnode.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphfindclosestnode.htm)",
+    example: "n = graphFindClosestNode(g, self.origin);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "origin",
+            desc: "World position vector",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "contentMask",
+            desc: "Trace content mask (e.g., MASK_SHOT) for a line-of-sight check. Default: 0",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphFindPath",
+    desc: "Runs A* and returns an array of node ids from start to goal. If the goal cannot be reached (or a budget is hit) it returns a best-effort partial path - check whether the last element equals the goal. Returns undefined for invalid arguments.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphfindpath.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphfindpath.htm)",
+    example: "path = graphFindPath(g, start, goal);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "start",
+            desc: "Start node id",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "goal",
+            desc: "Goal node id",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "skipNodes",
+            desc: "Array of node ids to treat as blocked",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "skipNodeTypes",
+            desc: "Bitmask; nodes whose type matches are skipped",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "skipEdgeTypes",
+            desc: "Bitmask; edges whose type matches are skipped",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "maxExpansions",
+            desc: "Per-call ceiling on nodes explored (partial path if hit)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetAllEdges",
+    desc: "Returns a flat array of directed edges as [from0, to0, from1, to1, ...] - read two ids per edge. A two-way link appears as two entries.\n\nReturns undefined when the result would exceed the script variable limit (32768 values). An auto-discovered map graph can exceed this, prefer a narrower query in such case.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetalledges.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetalledges.htm)",
+    example: "e = graphGetAllEdges(g);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetAllNodes",
+    desc: "Returns an array of node ids. With an origin and a squared radius, only nodes within that radius are returned - a cheap spatial filter. Removed nodes are excluded.\n\nReturns undefined when the result would exceed the script variable limit (32768 values). An auto-discovered map graph can exceed this, pass an origin and a maximum distance squared to narrow it in that case.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetallnodes.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetallnodes.htm)",
+    example: "near = graphGetAllNodes(g, self.origin, 500 * 500);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "origin",
+            desc: "Filter center (world position)",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "maxDistanceSquared",
+            desc: "Squared radius around origin; nodes farther than this are dropped",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetEdgeCount",
+    desc: "Returns the total number of directed edges in the graph.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetedgecount.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetedgecount.htm)",
+    example: "count = graphGetEdgeCount(g);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetEdgeProperties",
+    desc: "Returns [type, cost] for a directed edge, or undefined when there is no such edge.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetedgeproperties.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetedgeproperties.htm)",
+    example: "p = graphGetEdgeProperties(g, 0, 1);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "from",
+            desc: "Source node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "to",
+            desc: "Destination node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetNodeCount",
+    desc: "Returns the number of node slots in the graph. Removed (tombstoned) slots are still counted, so use graphGetAllNodes for the list of live nodes.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetnodecount.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetnodecount.htm)",
+    example: "count = graphGetNodeCount(g);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetNodeIdsAccessibleFrom",
+    desc: "Returns an array of every node reachable from the given node by following edges forward (includes the node itself) - a breadth-first walk of its connected component. Handy for finding stranded islands. Returns undefined for an invalid or removed node.\n\nReturns undefined when the result would exceed the script variable limit (32768 values). A large connected component can exceed this.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetnodeidsaccessiblefrom.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetnodeidsaccessiblefrom.htm)",
+    example: "comp = graphGetNodeIdsAccessibleFrom(g, 0);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The start node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetNodeIdsAccessibleTo",
+    desc: "Returns an array of every node that can reach the given node by following edges forward (includes the node itself). The reverse of graphGetNodeIdsAccessibleFrom. Returns undefined for an invalid or removed node.\n\nReturns undefined when the result would exceed the script variable limit (32768 values). A large connected component can exceed this.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetnodeidsaccessibleto.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetnodeidsaccessibleto.htm)",
+    example: "comp = graphGetNodeIdsAccessibleTo(g, goal);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The target node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetNodeOrigin",
+    desc: "Returns the world position of a node, or undefined for an invalid or removed node.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetnodeorigin.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetnodeorigin.htm)",
+    example: "pos = graphGetNodeOrigin(g, 5);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetNodeProperties",
+    desc: "Returns [type, outgoing edge count] for a node, or undefined for an invalid or removed node. Use graphGetNodeOrigin for its position.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetnodeproperties.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetnodeproperties.htm)",
+    example: "p = graphGetNodeProperties(g, 5);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphGetStats",
+    desc: "Returns per-graph counters as an array: [0] nodes, [1] edges, [2] searches, [3] partials, [4] expansions total, [5] max. expansions, [6] us min, [7] us avg, [8] us max. Timings are microseconds (us) per search.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphgetstats.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphgetstats.htm)",
+    example: "s = graphGetStats(g);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "reset",
+            desc: "If true, zero the counters after reading. Default: False",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphLoad",
+    desc: "Loads a graph from a binary file and returns the new graph id, or undefined if the file is missing or fails any check (magic, version, size, checksum, node cap). It never builds a partial graph, and is far faster than rebuilding from waypoints at map load.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphload.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphload.htm)",
+    example: "g = graphLoad(\"scriptdata/graphs/mp_toujane.g2g\");",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "fsPath",
+            desc: "The file to load, relative to the mod folder",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "persist",
+            desc: "If true, the loaded graph survives map changes. Default: False",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphPrecomputePathsToNode",
+    desc: "Runs one reverse search from a goal and caches, for every node, the cost to reach it and the next hop toward it. Afterwards graphFindPath answers any start-to-this-goal (with the same skip masks and no per-call skip-node list) by following the cached hops - no search. Any change to the graph invalidates every cache. Returns true, or false for an invalid or removed goal.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphprecomputepathstonode.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphprecomputepathstonode.htm)",
+    example: "graphPrecomputePathsToNode(g, flagNode);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "goal",
+            desc: "The shared goal node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "skipNodeTypes",
+            desc: "Must match the mask passed to graphFindPath",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "skipEdgeTypes",
+            desc: "Must match the mask passed to graphFindPath",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphRemove",
+    desc: "Destroys a graph and frees its memory. Returns true, or undefined if the id does not exist. Other graphs are untouched.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphremove.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphremove.htm)",
+    example: "graphRemove(g);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph to destroy",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphRemoveAll",
+    desc: "Destroys every graph at once and returns true.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphremoveall.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphremoveall.htm)",
+    example: "graphRemoveAll();",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: []
+}));
+
+defs.push(new CodFunction({
+    name: "graphRemoveEdge",
+    desc: "Removes a single directed edge. Returns true, or false if that edge does not exist. Only this one direction is removed.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphremoveedge.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphremoveedge.htm)",
+    example: "graphRemoveEdge(g, 0, 1);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "from",
+            desc: "Source node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "to",
+            desc: "Destination node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphRemoveNode",
+    desc: "Removes a node using a tombstone: the slot stays (so existing node ids keep their meaning), the node is flagged removed, its outgoing edges are dropped and every edge pointing to it is removed. All queries then skip it. Returns true, or false for an invalid or already-removed node.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphremovenode.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphremovenode.htm)",
+    example: "graphRemoveNode(g, 5);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The node to remove",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphSave",
+    desc: "Saves the graph as a compact binary file inside your mod folder. Requires a relative path with less than 64 characters and no dot-dot sequences. Missing folders are created. Returns true on success, false on failure.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphsave.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphsave.htm)",
+    example: "graphSave(g, \"scriptdata/graphs/mp_toujane.g2g\");",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph to save",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "fsPath",
+            desc: "Destination path, relative to the mod folder",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphSetEdgeCost",
+    desc: "Sets the traversal cost of a directed edge - the main hook for danger-weighting. Returns true, or false if the edge does not exist. Cost must be non-negative; keep it at or above the physical distance so the A* heuristic stays admissible.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphsetedgecost.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphsetedgecost.htm)",
+    example: "graphSetEdgeCost(g, 0, 1, 9999);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "from",
+            desc: "Source node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "to",
+            desc: "Destination node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "cost",
+            desc: "New, non-negative cost of type float",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphSetEdgeType",
+    desc: "Sets the type bitmask of a directed edge as used by the skip-edge-types filter in graphFindPath. Returns true, or false if the edge does not exist.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphsetedgetype.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphsetedgetype.htm)",
+    example: "graphSetEdgeType(g, 0, 1, 4);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "from",
+            desc: "Source node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "to",
+            desc: "Destination node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "type",
+            desc: "New edge type bitmask",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphSetNodeOrigin",
+    desc: "Moves a node to a new world position and recomputes the distance cost of every edge touching it (both directions). Manually set costs on those edges are reset. Returns true, or false for an invalid or removed node.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphsetnodeorigin.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphsetnodeorigin.htm)",
+    example: "graphSetNodeOrigin(g, 5, (200, 50, 32));",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "origin",
+            desc: "New world position",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "graphSetNodeType",
+    desc: "Sets a node type bitmask. Returns true, or false for an invalid or removed node.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/graph/graphsetnodetype.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/graph/graphsetnodetype.htm)",
+    example: "graphSetNodeType(g, 5, 2);",
+    callOn: "",
+    returnType: "",
+    module: "Graph",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "graphId",
+            desc: "The graph",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "nodeId",
+            desc: "The node",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "type",
+            desc: "New type bitmask",
+            type: "",
+            isOptional: false,
             isVariableLength: false,
             isCallOn: false
         }
@@ -17200,7 +18188,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "obituary",
-    desc: "Create an obituary for a character. Returns the (temporary) obituary entity. The optional parameters allow the obituary hud to be shown for a specific set of teams only, and/or to players that are in a certain range of a defined position only. Valid teams are:\n\n*libcod note:* now returns the (temporary) obituary entity\n\n*libcod note:* got three more parameters\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/hud/obituary.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/hud/obituary.htm)",
+    desc: "Create an obituary for a character. Returns the (temporary) obituary entity. The optional parameters allow the obituary hud to be shown for a specific set of teams only, and/or to players that are in a certain range of a defined position only. Valid teams are:\n\n- \"allies\", \"axis\", \"spectator\"\n\n- combinations of two teams like: \"allies+axis\" or \"spectator+axis\"\n\n*libcod note:* now returns the (temporary) obituary entity\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/hud/obituary.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/hud/obituary.htm)",
     example: "obituary(self, attacker, sWeapon, sMeansOfDeath, \"allies\", self.origin, 512);",
     callOn: "",
     returnType: "",
@@ -17211,7 +18199,7 @@ defs.push(new CodFunction({
         {
             name: "victim",
             desc: "The victim entity",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17219,7 +18207,7 @@ defs.push(new CodFunction({
         {
             name: "attacker",
             desc: "The attacker entity",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17227,7 +18215,7 @@ defs.push(new CodFunction({
         {
             name: "weapon",
             desc: "The weapon name",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17235,7 +18223,7 @@ defs.push(new CodFunction({
         {
             name: "meansOfDeath",
             desc: "The means of death as a string",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17251,7 +18239,7 @@ defs.push(new CodFunction({
         {
             name: "origin",
             desc: "The position to use for max. distance comparison (requires the 3rd optional parameter)",
-            type: "vector",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -17259,7 +18247,208 @@ defs.push(new CodFunction({
         {
             name: "maxDistance",
             desc: "The maximum 3D distance players have to be located within to be able to see the hud",
-            type: "int",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+// ---- JSON (8 functions) ----
+
+defs.push(new CodFunction({
+    name: "json_async_done",
+    desc: "Returns an array of the job IDs from json_load_async or json_save_async that have finished and not been collected yet with json_async_result.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_async_done.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_async_done.htm)",
+    example: "for(;;)\n{\n    wait 0.5;\n    done = json_async_done();\n    for(i = 0; i < done.size; i++)\n        data = json_async_result(done[i]);\n}",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: []
+}));
+
+defs.push(new CodFunction({
+    name: "json_async_result",
+    desc: "Collects the result of a finished json_load_async or json_save_async job. A load returns the data or undefined, a save returns 1 or 0. Returns undefined if the job is not finished yet or the ID is unknown.\n\nNote: Collect every load you start, unclaimed results stay in memory until the next map load or fast_restart. Save results are kept for the newest 1024 finished saves only, so an old save ID can become unknown.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_async_result.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_async_result.htm)",
+    example: "job = json_load_async(\"stats/big.json\");\ndata = json_async_result(job);\nif(IsDefined(data))\n    IPrintLn(data.size + \" entries loaded\");",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "jobId",
+            desc: "Job ID from json_load_async or json_save_async",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "json_load",
+    desc: "Reads a JSON file from the mod folder and returns it as GSC data, like json_parse. Returns undefined if the file is missing, larger than scr_json_max_load_bytes or not valid JSON, so apply an IsDefined check before use. The server waits while the file loads, use json_load_async for big files.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_load.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_load.htm)",
+    example: "wp = json_load(\"waypoints/mp_carentan.json\");\nif(IsDefined(wp))\n    IPrintLn(wp[\"nodes\"].size + \" nodes loaded\");",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "fsPath",
+            desc: "Path relative to the mod folder",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "json_load_async",
+    desc: "Behaves like json_load, but loads the file in the background. Returns a job ID, or 0 if the job could not start. Keep checking json_async_done until the job ID shows up, then get the data with json_async_result.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_load_async.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_load_async.htm)",
+    example: "job = json_load_async(\"stats/players.json\");",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "fsPath",
+            desc: "Path relative to the mod folder",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "json_parse",
+    desc: "Reads JSON text and returns it as GSC data. Objects become arrays indexed by name like v[\"hp\"], lists become arrays indexed by number like v[0], and true/false become 1/0. Returns undefined if the text is not valid JSON or too big for the script engine.\n\nNote: Floats keep about 7 digits, so pass long numbers like player IDs as strings. JSON null comes back as undefined but still counts in .size.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_parse.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_parse.htm)",
+    example: "v = json_parse(\"{\\\"name\\\":\\\"bot1\\\",\\\"hp\\\":100}\");\nIPrintLn(v[\"name\"] + \" has \" + v[\"hp\"] + \" hp\");",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "jsonString",
+            desc: "A string containing valid JSON",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "json_save",
+    desc: "Saves GSC data to a JSON file in the mod folder, like json_stringify. Missing folders are created, and the old file stays intact if the save fails. Returns 1 on success, otherwise 0. The server waits while the file writes, use json_save_async for big files.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_save.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_save.htm)",
+    example: "ok = json_save(\"stats/players.json\", stats, 1);",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "fsPath",
+            desc: "Path relative to the mod folder",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "value",
+            desc: "The data to save. Supported types are: struct, array, string, integer, float, vector",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "pretty",
+            desc: "Output style: 0 = compact single-line (default), 1 = human-readable multi-line",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "json_save_async",
+    desc: "Behaves like json_save, but writes the file in the background. Returns a job ID, or 0 if the job could not start. Keep checking json_async_done until the job ID shows up, then json_async_result returns 1 (saved) or 0 (failed).\n\nClaiming the result is optional. Only the newest 1024 finished saves are kept; an older unclaimed one is dropped (a failed one prints why to the console first). On server quit, saves still running are finished first (up to 5 seconds).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_save_async.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_save_async.htm)",
+    example: "job = json_save_async(\"stats/match.json\", level.matchLog);",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "fsPath",
+            desc: "Path relative to the mod folder",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "value",
+            desc: "The data to save. Supported types are: struct, array, string, integer, float, vector",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "pretty",
+            desc: "Output style: 0 = compact single-line (default), 1 = human-readable multi-line",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "json_stringify",
+    desc: "Turns GSC data back into a JSON string. A numbered array becomes a JSON list; a string-keyed array becomes a JSON object. Pass pretty = 1 for human-readable multi-line output, or leave it out for a compact one-liner.\n\nOnly arrays, strings, numbers and booleans have a JSON form. Structs like level or those returned by SpawnStruct, entities, threads and function pointers are written as null. A value graph that is cyclic or larger than 100000 nodes is refused with a script error.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/json/json_stringify.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/json/json_stringify.htm)",
+    example: "a = [];\na[\"name\"] = \"bot1\";\na[\"pos\"]  = (12.5, 34.0, 56.0);\ns = json_stringify(a, 1);",
+    callOn: "",
+    returnType: "",
+    module: "JSON",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "value",
+            desc: "Any GSC value of type struct, array, string, integer, float, or vector",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "pretty",
+            desc: "Output style: 0 = compact single-line (default), 1 = human-readable multi-line",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -17272,21 +18461,13 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "getEntityCount",
     desc: "Get the number of currently present entities, including temporary entities. This does not include entities that are rendered/handled on the client side only (e.g., entities spawned for effects). The returned number may not change on each call of spawn(), as the server may use pre-allocated entities before creating new ones. To return the number of entities in use, set the first parameter to true.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/level/getentitycount.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/level/getentitycount.htm)",
-    example: "if(getEntityCount(true) >= 1000) iprintLnBold(\"Warning: Server is close to entity limit!\"); ent = spawn(\"script_model\", origin);",
+    example: "if(getEntityCount(true) >= 1000)\n    iprintLnBold(\"Warning: Server is close to entity limit!\");\nent = spawn(\"script_model\", origin);",
     callOn: "",
     returnType: "",
     module: "Level",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
-        {
-            name: "inUse",
-            desc: "",
-            type: "",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
         {
             name: "inUse",
             desc: "Only count entities that are actually in use",
@@ -17307,8 +18488,7 @@ defs.push(new CodFunction({
     module: "Level",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -17320,8 +18500,7 @@ defs.push(new CodFunction({
     module: "Level",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -17333,8 +18512,7 @@ defs.push(new CodFunction({
     module: "Level",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -17382,7 +18560,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setNorthYaw",
     desc: "Sets the yaw value of north.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/level/setnorthyaw.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/level/setnorthyaw.htm)",
-    example: "setNorthYaw(90.0); // Compass north becomes east wait 1; setNorthYaw(0); // Compass north is reset to actual north",
+    example: "setNorthYaw(90.0); // Compass north becomes east\nwait 1;\nsetNorthYaw(0); // Compass north is reset to actual north",
     callOn: "",
     returnType: "",
     module: "Level",
@@ -17413,7 +18591,7 @@ defs.push(new CodFunction({
         {
             name: "savePersistent",
             desc: "If true then, player info is retained",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17436,7 +18614,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "The input value of type float",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17486,7 +18664,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "The input value of type float",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17507,7 +18685,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "Value to convert to a float",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17528,7 +18706,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "The input value of type float",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17557,7 +18735,7 @@ defs.push(new CodFunction({
         {
             name: "exponent",
             desc: "Exponent of the base value",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17578,7 +18756,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "The value to round",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17599,7 +18777,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "The value to round",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17628,7 +18806,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "Value whose square root is computed",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17649,7 +18827,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "Value whose square root inverse is computed",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17670,7 +18848,7 @@ defs.push(new CodFunction({
         {
             name: "vector",
             desc: "The input vector",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17678,7 +18856,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "The scale factor to apply on the vector",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17751,7 +18929,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "Value to be set",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17801,7 +18979,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "Value to be set",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17809,7 +18987,7 @@ defs.push(new CodFunction({
         {
             name: "num",
             desc: "Number of bytes to be set to the value",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17891,14 +19069,13 @@ defs.push(new CodFunction({
     module: "MySQL",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
     name: "mysql_async_getresult_and_free",
     desc: "Returns the result of an async query and frees the internal pointer so the same ID will not be put on the mysql_async_getdone_list(). Returns 0 for nosave queries (mysql_async_create_query_nosave), and the mysql_store_result(connection) for save queries (mysql_async_create_query).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/mysql/mysql_async_getresult_and_free.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/mysql/mysql_async_getresult_and_free.htm)",
-    example: "async_id = mysql_async_create_query(\"SELECT column1 FROM table\"); mysql_async_getresult_and_free(async_id);",
+    example: "async_id = mysql_async_create_query(\"SELECT column1 FROM table\");\nmysql_async_getresult_and_free(async_id);",
     callOn: "",
     returnType: "",
     module: "MySQL",
@@ -17908,7 +19085,7 @@ defs.push(new CodFunction({
         {
             name: "async_id",
             desc: "Referencing ID",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17918,7 +19095,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "mysql_async_initializer",
-    desc: "Sets up the asynchronous MySQL module. Only needs to be called once per server-start, will not do anything if called subsequently. Returns a list of MySQL handles. Invalid handles (e.g., due to invalid credentials) have the value 0. Advise: Use a relatively low connectioncount (e.g., 4) for normal usage, go up to 10 if the server is busy (30+ players or a lot of queries) or if the game server is located far (in terms of ping) from the MySQL server.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/mysql/mysql_async_initializer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/mysql/mysql_async_initializer.htm)",
+    desc: "Sets up the asynchronous MySQL module. Only needs to be called once per server-start, will not do anything if called subsequently. Returns a list of MySQL handles. Invalid handles (e.g., due to invalid credentials) have the value 0.\n\nAdvise: Use a relatively low connectioncount (e.g., 4) for normal usage, go up to 10 if the server is busy (30+ players or a lot of queries) or if the game server is located far (in terms of ping) from the MySQL server.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/mysql/mysql_async_initializer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/mysql/mysql_async_initializer.htm)",
     example: "mysql_async_initializer(hostname, username, password, database, port_is_int, connectioncount);",
     callOn: "",
     returnType: "",
@@ -17929,7 +19106,7 @@ defs.push(new CodFunction({
         {
             name: "hostname",
             desc: "Host where the database runs on (e.g., localhost)",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17937,7 +19114,7 @@ defs.push(new CodFunction({
         {
             name: "username",
             desc: "Username of the database",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17953,7 +19130,7 @@ defs.push(new CodFunction({
         {
             name: "database",
             desc: "Database name",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17961,7 +19138,7 @@ defs.push(new CodFunction({
         {
             name: "port",
             desc: "Database port (default: 3306)",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -17969,7 +19146,7 @@ defs.push(new CodFunction({
         {
             name: "connectionCount",
             desc: "Connection count",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18141,8 +19318,7 @@ defs.push(new CodFunction({
     module: "MySQL",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -18208,7 +19384,7 @@ defs.push(new CodFunction({
         {
             name: "statement",
             desc: "SQL statement",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18269,7 +19445,7 @@ defs.push(new CodFunction({
         {
             name: "port",
             desc: "Database port (default: 3306)",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18298,7 +19474,7 @@ defs.push(new CodFunction({
         {
             name: "text",
             desc: "String to escape",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18315,8 +19491,7 @@ defs.push(new CodFunction({
     module: "MySQL",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -18332,6 +19507,432 @@ defs.push(new CodFunction({
         {
             name: "mysql",
             desc: "MySQL connection handler",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+// ---- Network (8 functions) ----
+
+defs.push(new CodFunction({
+    name: "http_fetch",
+    desc: "Performs one asynchronous, non-blocking HTTP or HTTPS request and closes the connection once the response arrives. Exactly one callback runs exactly once: onDone(status, body, headers) on any reply (4xx/5xx included), or onError(error) on a network, DNS, TLS, timeout, invalid-URL or oversized-body failure. Headers is an array indexed by lowercased name (e.g., headers[\"content-type\"]) that could be paired with json_parse to read a JSON body. https:// is encrypted and the server certificate is verified against the system CA bundle (see http_websocket.md for the paths searched). Certificate checks can be disabled using the allow insecure flag. Only the common standard response headers are returned as most APIs put their data in the body; a repeated header is joined with \", \". Redirects are not followed: a 3xx reply comes to onDone with headers[\"location\"]. A body larger than 65000 bytes is refused with onError(\"Response body too large\"). Other error strings include \"Timeout\", \"Invalid URL\", \"Invalid method\", \"Invalid headers\" and \"Request headers too large\". An in-flight request still completes across a map change or map_restart (so a POST at map end goes out), but its callback is dropped.\n\n*libcod note:* CoD2x-compatible alias for `httpFetch()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/httpfetch.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/httpfetch.htm)",
+    example: "http_fetch(\"https://api.example.com/thing\", \"GET\", \"\", \"\", 10, ::onDone, ::onError);\n\nonDone(status, body, headers)\n{\n    data = json_parse(body);\n    iprintln(\"status \" + status);\n}\nonError(error)\n{\n    iprintln(\"request failed: \" + error);\n}",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "url",
+            desc: "The http:// or https:// URL. A missing port defaults to 80/443. No user:pass@, spaces or non-ASCII; percent-encode them.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "method",
+            desc: "\"GET\", \"POST\", etc. An empty string defaults to GET.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "data",
+            desc: "The request body as text (a JSON string for example). GSC strings cannot carry an embedded NUL, so no binary body.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "extraHeaders",
+            desc: "Extra request headers separated by \\r\\n, e.g., \"Content-Type: application/json\". At most 8 KB.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "timeoutSeconds",
+            desc: "Whole-request timeout in seconds. 0 = none of our own; a stalled connect, TLS handshake or reply still times out.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onDoneFunction",
+            desc: "Called as onDone(status, body, headers) on any reply.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onErrorFunction",
+            desc: "Called as onError(error) on failure.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "allowInsecure",
+            desc: "Boolean flag defining whether to skip TLS certificate checks. Default: False",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "httpFetch",
+    desc: "Performs one asynchronous, non-blocking HTTP or HTTPS request and closes the connection once the response arrives. Exactly one callback runs exactly once: onDone(status, body, headers) on any reply (4xx/5xx included), or onError(error) on a network, DNS, TLS, timeout, invalid-URL or oversized-body failure. Headers is an array indexed by lowercased name (e.g., headers[\"content-type\"]) that could be paired with json_parse to read a JSON body. https:// is encrypted and the server certificate is verified against the system CA bundle (see http_websocket.md for the paths searched). Certificate checks can be disabled using the allow insecure flag. Only the common standard response headers are returned as most APIs put their data in the body; a repeated header is joined with \", \". Redirects are not followed: a 3xx reply comes to onDone with headers[\"location\"]. A body larger than 65000 bytes is refused with onError(\"Response body too large\"). Other error strings include \"Timeout\", \"Invalid URL\", \"Invalid method\", \"Invalid headers\" and \"Request headers too large\". An in-flight request still completes across a map change or map_restart (so a POST at map end goes out), but its callback is dropped.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/httpfetch.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/httpfetch.htm)",
+    example: "httpFetch(\"https://api.example.com/thing\", \"GET\", \"\", \"\", 10, ::onDone, ::onError);\n\nonDone(status, body, headers)\n{\n    data = json_parse(body);\n    iprintln(\"status \" + status);\n}\nonError(error)\n{\n    iprintln(\"request failed: \" + error);\n}",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "url",
+            desc: "The http:// or https:// URL. A missing port defaults to 80/443. No user:pass@, spaces or non-ASCII; percent-encode them.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "method",
+            desc: "\"GET\", \"POST\", etc. An empty string defaults to GET.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "data",
+            desc: "The request body as text (a JSON string for example). GSC strings cannot carry an embedded NUL, so no binary body.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "extraHeaders",
+            desc: "Extra request headers separated by \\r\\n, e.g., \"Content-Type: application/json\". At most 8 KB.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "timeoutSeconds",
+            desc: "Whole-request timeout in seconds. 0 = none of our own; a stalled connect, TLS handshake or reply still times out.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onDoneFunction",
+            desc: "Called as onDone(status, body, headers) on any reply.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onErrorFunction",
+            desc: "Called as onError(error) on failure.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "allowInsecure",
+            desc: "Boolean flag defining whether to skip TLS certificate checks. Default: False",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "websocket_close",
+    desc: "Requests a graceful close of a connection opened by webSocketConnect and disables its auto-reconnect until you connect again. Returns true if the id was valid, false otherwise. The onClose(false, true) callback follows on a later frame.\n\n*libcod note:* CoD2x-compatible alias for `webSocketClose()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/websocketclose.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/websocketclose.htm)",
+    example: "websocket_close(id);",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "connectionId",
+            desc: "The id returned by webSocketConnect.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "websocket_connect",
+    desc: "Opens an asynchronous ws:// or wss:// WebSocket connection and returns a connection id (a slot index, 0..15). Up to 16 connections may be open at once; when all are in use it raises a script error and returns -1. The callbacks run on the main thread: onConnect() when the handshake completes, onMessage(text) for each TEXT frame (binary frames are ignored), onClose(closedByRemote, fullyDisconnected), and onError(error). wss:// is encrypted and the server certificate is verified against the system CA bundle (see http_websocket.md for the paths searched). Certificate checks can be disabled using the allow insecure flag. Incoming messages larger than 65000 bytes are dropped and logged. On an unexpected drop the client auto-reconnects after reconnectDelayMs (fullyDisconnected is false when a reconnect is coming). An invalid URL or oversized headers fails once and is not retried. A ping/pong watchdog drops a silently-dead link when no pong arrives within half the ping interval (at least 1 s). All connections are closed without callbacks on map change or map_restart; open them again from the new level's init.\n\n*libcod note:* CoD2x-compatible alias for `webSocketConnect()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/websocketconnect.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/websocketconnect.htm)",
+    example: "id = websocket_connect(\"wss://example.com/socket\", \"\", ::onOpen, ::onMsg, ::onClose, ::onErr, 2000, 15000);\n\nonOpen()          { webSocketSendText(level.wsId, \"hello\"); }\nonMsg(text)       { iprintln(\"got: \" + text); }\nonClose(a, b)     {}\nonErr(error)      { iprintln(\"ws error: \" + error); }",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "url",
+            desc: "The ws:// or wss:// URL. A missing port defaults to 80/443.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "extraHeaders",
+            desc: "Extra handshake headers separated by \\r\\n (empty for none).",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onConnectFunction",
+            desc: "Called as onConnect() when connected.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onMessageFunction",
+            desc: "Called as onMessage(text) for each TEXT frame.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onCloseFunction",
+            desc: "Called as onClose(closedByRemote, fullyDisconnected).",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onErrorFunction",
+            desc: "Called as onError(error).",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "reconnectDelayMs",
+            desc: "Delay before auto-reconnect after a drop. Default: 2000; 0 = connect once, no retry.",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "pingIntervalMs",
+            desc: "Keepalive ping interval. Default: 15000; 0 = disabled.",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "allowInsecure",
+            desc: "Boolean flag defining whether to skip TLS certificate checks. Default: False",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "websocket_sendText",
+    desc: "Queues a TEXT frame on an open connection opened by webSocketConnect. Returns true if the message was queued, or false if the id is invalid or the connection is not currently open (still connecting, closing or closed). The frame is sent on the next server frame.\n\n*libcod note:* CoD2x-compatible alias for `webSocketSendText()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/websocketsendtext.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/websocketsendtext.htm)",
+    example: "sent = websocket_sendText(id, \"hello world\");",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "connectionId",
+            desc: "The id returned by webSocketConnect.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "message",
+            desc: "The text to send.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "webSocketClose",
+    desc: "Requests a graceful close of a connection opened by webSocketConnect and disables its auto-reconnect until you connect again. Returns true if the id was valid, false otherwise. The onClose(false, true) callback follows on a later frame.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/websocketclose.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/websocketclose.htm)",
+    example: "webSocketClose(id);",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "connectionId",
+            desc: "The id returned by webSocketConnect.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "webSocketConnect",
+    desc: "Opens an asynchronous ws:// or wss:// WebSocket connection and returns a connection id (a slot index, 0..15). Up to 16 connections may be open at once; when all are in use it raises a script error and returns -1. The callbacks run on the main thread: onConnect() when the handshake completes, onMessage(text) for each TEXT frame (binary frames are ignored), onClose(closedByRemote, fullyDisconnected), and onError(error). wss:// is encrypted and the server certificate is verified against the system CA bundle (see http_websocket.md for the paths searched). Certificate checks can be disabled using the allow insecure flag. Incoming messages larger than 65000 bytes are dropped and logged. On an unexpected drop the client auto-reconnects after reconnectDelayMs (fullyDisconnected is false when a reconnect is coming). An invalid URL or oversized headers fails once and is not retried. A ping/pong watchdog drops a silently-dead link when no pong arrives within half the ping interval (at least 1 s). All connections are closed without callbacks on map change or map_restart; open them again from the new level's init.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/websocketconnect.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/websocketconnect.htm)",
+    example: "id = webSocketConnect(\"wss://example.com/socket\", \"\", ::onOpen, ::onMsg, ::onClose, ::onErr, 2000, 15000);\n\nonOpen()          { webSocketSendText(level.wsId, \"hello\"); }\nonMsg(text)       { iprintln(\"got: \" + text); }\nonClose(a, b)     {}\nonErr(error)      { iprintln(\"ws error: \" + error); }",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "url",
+            desc: "The ws:// or wss:// URL. A missing port defaults to 80/443.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "extraHeaders",
+            desc: "Extra handshake headers separated by \\r\\n (empty for none).",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onConnectFunction",
+            desc: "Called as onConnect() when connected.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onMessageFunction",
+            desc: "Called as onMessage(text) for each TEXT frame.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onCloseFunction",
+            desc: "Called as onClose(closedByRemote, fullyDisconnected).",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "onErrorFunction",
+            desc: "Called as onError(error).",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "reconnectDelayMs",
+            desc: "Delay before auto-reconnect after a drop. Default: 2000; 0 = connect once, no retry.",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "pingIntervalMs",
+            desc: "Keepalive ping interval. Default: 15000; 0 = disabled.",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "allowInsecure",
+            desc: "Boolean flag defining whether to skip TLS certificate checks. Default: False",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "webSocketSendText",
+    desc: "Queues a TEXT frame on an open connection opened by webSocketConnect. Returns true if the message was queued, or false if the id is invalid or the connection is not currently open (still connecting, closing or closed). The frame is sent on the next server frame.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/network/websocketsendtext.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/network/websocketsendtext.htm)",
+    example: "sent = webSocketSendText(id, \"hello world\");",
+    callOn: "",
+    returnType: "",
+    module: "Network",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "connectionId",
+            desc: "The id returned by webSocketConnect.",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "message",
+            desc: "The text to send.",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -18363,7 +19964,7 @@ defs.push(new CodFunction({
         {
             name: "objective_number",
             desc: "The number of the objective to add",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18371,7 +19972,7 @@ defs.push(new CodFunction({
         {
             name: "state",
             desc: "A string value representing the state of the objective. Valid states are 'empty', 'invisible' and 'current'",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18379,7 +19980,7 @@ defs.push(new CodFunction({
         {
             name: "position",
             desc: "The position of the objective",
-            type: "vector",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -18416,7 +20017,7 @@ defs.push(new CodFunction({
         {
             name: "objective_number",
             desc: "The number of the objective to remove",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18445,7 +20046,7 @@ defs.push(new CodFunction({
         {
             name: "objective_number",
             desc: "The ID of the objective to alter",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18482,7 +20083,7 @@ defs.push(new CodFunction({
         {
             name: "objective_number",
             desc: "The ID of the objective to alter",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18490,7 +20091,7 @@ defs.push(new CodFunction({
         {
             name: "position",
             desc: "The position of the objective",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18519,7 +20120,7 @@ defs.push(new CodFunction({
         {
             name: "objective_number",
             desc: "The number of the objective to alter",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18527,7 +20128,7 @@ defs.push(new CodFunction({
         {
             name: "state",
             desc: "A string value representing the state of the objective. Valid states are 'empty', 'invisible' and 'current'",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18535,7 +20136,7 @@ defs.push(new CodFunction({
     ]
 }));
 
-// ---- Player (122 functions) ----
+// ---- Player (146 functions) ----
 
 defs.push(new CodFunction({
     name: "addEntToSnapshots",
@@ -18558,7 +20159,7 @@ defs.push(new CodFunction({
         {
             name: "entity",
             desc: "The entity to include in server snapshots",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18587,7 +20188,7 @@ defs.push(new CodFunction({
         {
             name: "velocity",
             desc: "Velocity (vector) to add to the player's velocity",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18641,7 +20242,7 @@ defs.push(new CodFunction({
     name: "canMantle",
     desc: "Returns whether the player can mantle (i.e., when the hint string appears).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/canmantle.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/canmantle.htm)",
     example: "climb = player canMantle();",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -18649,7 +20250,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -18660,7 +20261,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "clearJumpState",
-    desc: "Resets the player's jump (slowdown) and slide state, as if the player did not jump. Note: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/clearjumpstate.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/clearjumpstate.htm)",
+    desc: "Resets the player's jump (slowdown) and slide state, as if the player did not jump.\n\nNote: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/clearjumpstate.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/clearjumpstate.htm)",
     example: "player clearJumpState();",
     callOn: "<player> The player",
     returnType: "",
@@ -18683,7 +20284,7 @@ defs.push(new CodFunction({
     name: "connectionlessPacketToClient",
     desc: "Sends a packet containing commands (e.g., print, error, disconnect) to the client.\n\n*libcod note:* libcod renamed `printOutOfBand()` → `connectionlessPacketToClient()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/connectionlesspackettoclient.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/connectionlesspackettoclient.htm)",
     example: "player connectionlessPacketToClient(\"print\\nHello player console\\n\");",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -18691,7 +20292,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -18700,7 +20301,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "The command sent to the client",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18712,7 +20313,7 @@ defs.push(new CodFunction({
     name: "connectionlessPacketToServer",
     desc: "Creates a packet that is processed as if it would come from the client to the server. However, the client does not actually see the command or send a packet.\n\n*libcod note:* libcod renamed `connectionlesspacket()` → `connectionlessPacketToServer()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/connectionlesspackettoserver.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/connectionlesspackettoserver.htm)",
     example: "player connectionlessPacketToServer(\"rcon \" + getCvar(\"rcon_password\") + \" status\");",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -18720,7 +20321,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -18729,7 +20330,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "The command seemingly coming from the client",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18762,7 +20363,7 @@ defs.push(new CodFunction({
     name: "disableBulletImpacts",
     desc: "Disables bullet impact events (sound + effect) caused by the player's shots. Note that player body hits are not covered by this, as these are controlled via finishPlayerDamage and the g_corpseHit dvar.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/disablebulletimpacts.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/disablebulletimpacts.htm)",
     example: "player disableBulletImpacts();",
-    callOn: "<player> The player",
+    callOn: "<player> A Player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -18770,7 +20371,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A Player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -18802,7 +20403,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "disableItemPickup",
-    desc: "Disables item pickup, including weapons. Allows to toggle display of item hint strings.\n\n*libcod note:* now also supports to hide hint strings\n\n*libcod note:* and `<player> enableItemPickup()` were merged into `<player> itemPickup(<enabled>)`\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/disableitempickup.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/disableitempickup.htm)",
+    desc: "Disables item pickup, including weapons. Allows to toggle display of item hint strings.\n\n*libcod note:* now also supports to hide hint strings\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/disableitempickup.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/disableitempickup.htm)",
     example: "player disableItemPickup(true);",
     callOn: "<player> The player",
     returnType: "",
@@ -18820,16 +20421,8 @@ defs.push(new CodFunction({
         },
         {
             name: "hideHintStrings",
-            desc: "",
-            type: "int",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
-        {
-            name: "hideHintStrings",
             desc: "If set to true, item hint strings are disabled (not shown) too. Default: False",
-            type: "string",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -18841,7 +20434,7 @@ defs.push(new CodFunction({
     name: "disableTalkerIcon",
     desc: "Disables the talker icon for the specified player if previously enabled via enableTalkerIcon.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/disabletalkericon.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/disabletalkericon.htm)",
     example: "player1 disableTalkerIcon(player2);",
-    callOn: "<player> The player",
+    callOn: "<player> A Player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -18849,7 +20442,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A Player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -18857,8 +20450,8 @@ defs.push(new CodFunction({
         },
         {
             name: "player",
-            desc: "",
-            type: "int",
+            desc: "player",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18887,7 +20480,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "The scale of the earthquake",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18895,7 +20488,7 @@ defs.push(new CodFunction({
         {
             name: "duration",
             desc: "Duration in seconds",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18911,7 +20504,7 @@ defs.push(new CodFunction({
         {
             name: "radius",
             desc: "The earthquake radius of effect",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -18944,7 +20537,7 @@ defs.push(new CodFunction({
     name: "enableBulletImpacts",
     desc: "Enables bullet impact events (sound + effect) caused by the player's shots. They are enabled by default. Note that player body hits are not covered by this, as these are controlled via finishPlayerDamage and the g_corpseHit dvar.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/enablebulletimpacts.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/enablebulletimpacts.htm)",
     example: "player enableBulletImpacts();",
-    callOn: "<player> The player",
+    callOn: "<player> A Player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -18952,7 +20545,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A Player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -18984,7 +20577,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "enableItemPickup",
-    desc: "Enables item pickup, including weapons.\n\n*libcod note:* and `disableItemPickup()` into `itemPickup()`\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/enableitempickup.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/enableitempickup.htm)",
+    desc: "Enables item pickup, including weapons.\n\n*libcod note:* Reverted merge of `enableItemPickup()` and `disableItemPickup()` into `itemPickup()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/enableitempickup.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/enableitempickup.htm)",
     example: "player enableItemPickup();",
     callOn: "<player> The player",
     returnType: "",
@@ -19007,7 +20600,7 @@ defs.push(new CodFunction({
     name: "enableTalkerIcon",
     desc: "Enables the talker icon for the specified player on the scoreboard and UI (as defined in ui_mp/hud.menu). Also works if the sv_voice dvar is set to \"0\". Does not interfere with sound streamed via playSoundFile.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/enabletalkericon.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/enabletalkericon.htm)",
     example: "player1 enableTalkerIcon(player2);",
-    callOn: "<player> The player",
+    callOn: "<player> A Player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -19015,7 +20608,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A Player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -19023,8 +20616,8 @@ defs.push(new CodFunction({
         },
         {
             name: "player",
-            desc: "",
-            type: "int",
+            desc: "player",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -19034,7 +20627,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "executeClientCommand",
-    desc: "Executes a text command on the client like via console input. However, there is some side effects for the player:\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/executeclientcommand.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/executeclientcommand.htm)",
+    desc: "Executes a text command on the client like via console input. However, there is some side effects for the player:\n\n- All sounds are reset\n\n- All effects are reset (disappear)\n\n- Aim-Down-Sight is reset\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/executeclientcommand.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/executeclientcommand.htm)",
     example: "player executeClientCommand(\"screenshotJPEG\");",
     callOn: "<player> The player",
     returnType: "",
@@ -19053,7 +20646,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "Text command to execute on the client",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -19081,16 +20674,8 @@ defs.push(new CodFunction({
         },
         {
             name: "includeClient",
-            desc: "",
-            type: "entity",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
-        {
-            name: "includeClient",
             desc: "If set to false, client-sided events (firing animations, sounds and effects) are omitted",
-            type: "entity",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -19162,9 +20747,51 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
+    name: "getAuthorizationStatus",
+    desc: "Gets the player's key code authorization status. Always returns an empty string for a player connecting through a libcod proxy. Known stock values are:\n\n- BAD_CDKEY\n\n- BANNED_CDKEY\n\n- CLIENT_UNKNOWN_TO_AUTH\n\n- INVALID_CDKEY\n\n- KEY_IS_GOOD\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getauthorizationstatus.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getauthorizationstatus.htm)",
+    example: "if ( player getAuthorizationStatus() == \"KEY_IS_GOOD\" ) ...",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
     name: "getBulletMask",
-    desc: "Returns the player's current bullet mask. By default, that is MASK_SHOT, unless overriden by setFireThroughWalls or setBulletMask. Note: Valid bullet mask values can be found in declarations.hpp, starting with CONTENTS_SOLID.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getbulletmask.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getbulletmask.htm)",
+    desc: "Returns the player's current bullet mask. By default, that is MASK_SHOT, unless overriden by setFireThroughWalls or setBulletMask.\n\nNote: Valid bullet mask values can be found in declarations.hpp, starting with CONTENTS_SOLID.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getbulletmask.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getbulletmask.htm)",
     example: "player getBulletMask();",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getCDKeyHash",
+    desc: "Gets the player's key code hash, a 32 characters long MD5 style string. Always returns an empty string for a player connecting through a libcod proxy.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getcdkeyhash.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getcdkeyhash.htm)",
+    example: "hash = player getCDKeyHash();",
     callOn: "<player> The player",
     returnType: "",
     module: "Player",
@@ -19204,9 +20831,9 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
-    name: "getCollisionTeam",
-    desc: "Returns the team(s) which the player has character collision with. Possible return values are 'axis', 'allies', 'none' or 'axis_allies'. Default is 'axis_allies'.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getcollisionteam.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getcollisionteam.htm)",
-    example: "team = player getCollisionTeam();",
+    name: "getCod2xProtocol",
+    desc: "Gets the CoD2x version a client tells in its protocol_cod2x dvar. Returns 0 for clients that are not running CoD2x (stock and 1.x clients) and for bots, so it can be used to tell whether a player is on a CoD2x client. A CoD2x client keeps reporting this value even when it connects to a 1.3 server, where the underlying game protocol downgrades to 118. See also getHWID.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getcod2xprotocol.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getcod2xprotocol.htm)",
+    example: "if (player getCod2xProtocol() > 0)\n    iprintln(\"player is on a CoD2x client\");",
     callOn: "<player> The player",
     returnType: "",
     module: "Player",
@@ -19216,6 +20843,27 @@ defs.push(new CodFunction({
         {
             name: "player",
             desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getCollisionTeam",
+    desc: "Returns the team(s) which the player has character collision with. Possible return values are 'axis', 'allies', 'none' or 'axis_allies'. Default is 'axis_allies'.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getcollisionteam.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getcollisionteam.htm)",
+    example: "team = player getCollisionTeam();",
+    callOn: "<player> A Player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "A Player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -19393,8 +21041,29 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
+    name: "getHWID",
+    desc: "Gets the player's CoD2x hardware id: the cl_hwid2 the client reports, a 32-character hex string. Returns an empty string for stock and 1.x clients and for bots, which do not report a cl_hwid2. See also getCod2xProtocol.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/gethwid.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/gethwid.htm)",
+    example: "hwid = player getHWID();",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
     name: "getInactivityTime",
-    desc: "Returns the time when the player was active the last time. Requires the g_inactivity dvar to have a non-zero value. Further notes:\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getinactivitytime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getinactivitytime.htm)",
+    desc: "Returns the time when the player was active the last time. Requires the g_inactivity dvar to have a non-zero value. Further notes:\n\n- Only moving and a few selected button actions are counted as activity\n\n- The counter is not updated for clients in spectator or intermission state\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getinactivitytime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getinactivitytime.htm)",
     example: "time = player getInactivityTime();",
     callOn: "<player> The player",
     returnType: "",
@@ -19436,7 +21105,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "getJumpSlowdownTimer",
-    desc: "Returns the player's jump slowdown time in ms. The default is 1800 ms. Note: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getjumpslowdowntimer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getjumpslowdowntimer.htm)",
+    desc: "Returns the player's jump slowdown time in ms. The default is 1800 ms.\n\nNote: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getjumpslowdowntimer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getjumpslowdowntimer.htm)",
     example: "time = player getJumpSlowdownTimer();",
     callOn: "<player> The player",
     returnType: "",
@@ -19561,6 +21230,27 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
+    name: "getPlayerNameMode",
+    desc: "Returns this player's name mode: \"auto\", \"manual\" or \"default\", as set with setPlayerNameMode.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayernamemode.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayernamemode.htm)",
+    example: "mode = player getPlayerNameMode();",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
     name: "getPlayerstateFlags",
     desc: "Returns the player's playerState pm_flags.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerstateflags.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerstateflags.htm)",
     example: "flags = player getPlayerstateFlags();",
@@ -19577,6 +21267,267 @@ defs.push(new CodFunction({
             isOptional: false,
             isVariableLength: false,
             isCallOn: true
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponDamage",
+    desc: "Returns the player's individual damage for the given weapon, as set with setPlayerWeaponDamage. Returns zero if the player uses the weapon's own value (see getWeaponDamage).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweapondamage.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweapondamage.htm)",
+    example: "dmg = player getPlayerWeaponDamage(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponFireTime",
+    desc: "Returns the player's individual fire time for the given weapon in ms, as set with setPlayerWeaponFireTime. Returns zero if the player uses the weapon's own value (see getWeaponFireTime).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponfiretime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponfiretime.htm)",
+    example: "fireTime = player getPlayerWeaponFireTime(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponFuseTime",
+    desc: "Returns the player's individual fuse time for the given weapon in ms, as set with setPlayerWeaponFuseTime. Returns zero if the player uses the weapon's own value (see getWeaponFuseTime).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponfusetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponfusetime.htm)",
+    example: "fuseTime = player getPlayerWeaponFuseTime(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponMeleeDamage",
+    desc: "Returns the player's individual melee (bash) damage for the given weapon, as set with setPlayerWeaponMeleeDamage. Returns zero if the player uses the weapon's own value (see getWeaponMeleeDamage).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponmeleedamage.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponmeleedamage.htm)",
+    example: "meleeDamage = player getPlayerWeaponMeleeDamage(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponMeleeTime",
+    desc: "Returns the player's individual melee time for the given weapon in ms, as set with setPlayerWeaponMeleeTime. Returns zero if the player uses the weapon's own value (see getWeaponMeleeTime).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponmeleetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponmeleetime.htm)",
+    example: "meleeTime = player getPlayerWeaponMeleeTime(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponMoveSpeedScale",
+    desc: "Returns the player's individual move-speed scale for the given weapon, as set with setPlayerWeaponMoveSpeedScale. Returns zero if the player uses the weapon's own value (see getWeaponMoveSpeedScale).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponmovespeedscale.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponmovespeedscale.htm)",
+    example: "scale = player getPlayerWeaponMoveSpeedScale(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponRaiseTime",
+    desc: "Returns the player's individual raise time for the given weapon in ms, as set with setPlayerWeaponRaiseTime. Returns zero if the player uses the weapon's own value (see getWeaponRaiseTime).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponraisetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponraisetime.htm)",
+    example: "raiseTime = player getPlayerWeaponRaiseTime(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponReloadEmptyTime",
+    desc: "Returns the player's individual empty reload time for the given weapon in ms, as set with setPlayerWeaponReloadEmptyTime. Returns zero if the player uses the weapon's own value (see getWeaponReloadEmptyTime).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponreloademptytime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponreloademptytime.htm)",
+    example: "emptyReloadTime = player getPlayerWeaponReloadEmptyTime(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getPlayerWeaponReloadTime",
+    desc: "Returns the player's individual reload time for the given weapon in ms, as set with setPlayerWeaponReloadTime. Returns zero if the player uses the weapon's own value (see getWeaponReloadTime).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getplayerweaponreloadtime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getplayerweaponreloadtime.htm)",
+    example: "reloadTime = player getPlayerWeaponReloadTime(weaponName);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
         }
     ]
 }));
@@ -19688,7 +21639,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "getStance",
-    desc: "Gets the stance of the player. Possible return values are \"stand\", \"crouch\", and \"prone\".\n\n*libcod note:* with those expected by `setStance()`\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getstance.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getstance.htm)",
+    desc: "Gets the stance of the player. Possible return values are \"stand\", \"crouch\", and \"prone\".\n\n*libcod note:* Aligned return values of `getStance()` with those expected by `setStance()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/getstance.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/getstance.htm)",
     example: "if(player getStance() == \"crouch\") ...",
     callOn: "<player> The player",
     returnType: "",
@@ -19728,7 +21679,7 @@ defs.push(new CodFunction({
         {
             name: "key",
             desc: "The key",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -19866,7 +21817,7 @@ defs.push(new CodFunction({
     name: "isChatting",
     desc: "Returns true if the player is typing into global or team chat. Also returns true, if the player has a menu open that takes ingame inputs.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/ischatting.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/ischatting.htm)",
     example: "if(player isChatting()) ...",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -19874,7 +21825,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -19963,6 +21914,14 @@ defs.push(new CodFunction({
             isOptional: false,
             isVariableLength: false,
             isCallOn: true
+        },
+        {
+            name: "checkDropping",
+            desc: "When true, also returns true while the weapon is still dropping (weaponTime > 1 instead of weaponTime == 1)",
+            type: "bool",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
         }
     ]
 }));
@@ -20050,16 +22009,8 @@ defs.push(new CodFunction({
         },
         {
             name: "weaponSlot",
-            desc: "",
-            type: "int",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
-        {
-            name: "weaponSlot",
             desc: "Valid weapon slots are \"primary\" and \"primaryb\". Default is the currently used weapon slot",
-            type: "int",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -20277,7 +22228,7 @@ defs.push(new CodFunction({
         {
             name: "inflictor",
             desc: "The damage-inflicting entity",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20285,7 +22236,7 @@ defs.push(new CodFunction({
         {
             name: "attacker",
             desc: "The attacker entity",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20294,7 +22245,7 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
-    name: "noclip",
+    name: "noClip",
     desc: "Sets the player's no-clipping mode.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/noclip.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/noclip.htm)",
     example: "player noclip(\"on\");",
     callOn: "<player> The player",
@@ -20326,7 +22277,7 @@ defs.push(new CodFunction({
     name: "overrideContents",
     desc: "Forces the contents mask of a player to the provided value, applied automatically on every server frame. Overrides values set via setContents. Unset the overriden contents mask by setting the first argument to undefined. Returns the previously set contents mask, or undefined on error.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/overridecontents.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/overridecontents.htm)",
     example: "player overrideContents(fromHex(\"0x1\")); // Player contents mask forced to CONTENTS_SOLID",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -20334,7 +22285,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -20343,7 +22294,7 @@ defs.push(new CodFunction({
         {
             name: "contents",
             desc: "An integer describing the new contents mask of this player",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20397,7 +22348,7 @@ defs.push(new CodFunction({
     name: "processSuicide",
     desc: "Kills the player immediately as a suicide, without going through the CodeCallback_Suicide() callback.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/processsuicide.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/processsuicide.htm)",
     example: "player processSuicide();",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -20405,7 +22356,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -20456,7 +22407,7 @@ defs.push(new CodFunction({
         {
             name: "entity",
             desc: "The entity to exclude from server snapshots",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20468,7 +22419,7 @@ defs.push(new CodFunction({
     name: "renameClient",
     desc: "Renames a client.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/renameclient.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/renameclient.htm)",
     example: "player renameClient(\"Wellknown Soldier\");",
-    callOn: "<player> The player",
+    callOn: "<player> A player (including bots)",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -20476,7 +22427,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player (including bots)",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -20485,7 +22436,7 @@ defs.push(new CodFunction({
         {
             name: "newName",
             desc: "The player's new name",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20556,7 +22507,7 @@ defs.push(new CodFunction({
         {
             name: "enabled",
             desc: "Flag stating whether the activation of entities is done on release or press of the use button",
-            type: "bool",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20614,7 +22565,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "Number of type float defining the bullet slowdown in percent per server frame",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20624,7 +22575,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "setBulletMask",
-    desc: "Allows to give a player a custom bullet mask for fine-grained definition which surface types bullets should collide with. Does not affect activation of damage triggers. Overrides enabled setFireThroughWalls. Returns the previous bullet mask on success, else undefined. Note: Valid bullet mask values can be found in declarations.hpp, starting with CONTENTS_SOLID.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setbulletmask.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setbulletmask.htm)",
+    desc: "Allows to give a player a custom bullet mask for fine-grained definition which surface types bullets should collide with. Does not affect activation of damage triggers. Overrides enabled setFireThroughWalls. Returns the previous bullet mask on success, else undefined.\n\nNote: Valid bullet mask values can be found in declarations.hpp, starting with CONTENTS_SOLID.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setbulletmask.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setbulletmask.htm)",
     example: "player setBulletMask(fromHex(\"0x2000000\")); // Hits player bodies only",
     callOn: "<player> The player",
     returnType: "",
@@ -20643,7 +22594,7 @@ defs.push(new CodFunction({
         {
             name: "mask",
             desc: "Bullet mask value",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20672,7 +22623,7 @@ defs.push(new CodFunction({
         {
             name: "model",
             desc: "Path to precached xmodel",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20680,7 +22631,7 @@ defs.push(new CodFunction({
         {
             name: "time",
             desc: "Time in milliseconds the model remains visible after hitting something",
-            type: "float",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -20709,7 +22660,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "Number of type float defining the initial bullet velocity in units per second",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20721,7 +22672,7 @@ defs.push(new CodFunction({
     name: "setCollisionTeam",
     desc: "Set the team(s) which the player should have character collision with. No collision has precedence in case two players with different settings would collide with each other. Crosshair names (see cg_drawCrosshairNames client dvar) disappear for players that have a different setting than 'axis_allies'.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setcollisionteam.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setcollisionteam.htm)",
     example: "player setCollisionTeam(\"axis\");",
-    callOn: "<player> The player",
+    callOn: "<player> A Player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -20729,7 +22680,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A Player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -20738,7 +22689,7 @@ defs.push(new CodFunction({
         {
             name: "team",
             desc: "A string description of the team. Valid teams are 'axis', 'allies', 'none' or 'axis_allies'",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20748,7 +22699,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "setConfigStringForPlayer",
-    desc: "Sets a configstring, but only for the specified player.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setconfigstringforplayer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setconfigstringforplayer.htm)",
+    desc: "Sets a configstring, but only for the specified player.\n\n*libcod note:* Renamed `<player> setConfigString(<string>, <index>)` to `<player> setConfigStringForPlayer(<index>, <string>)` and flipped its parameter positions.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setconfigstringforplayer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setconfigstringforplayer.htm)",
     example: "player setConfigStringForPlayer(index, \"New Text\");",
     callOn: "<player> The player",
     returnType: "",
@@ -20767,7 +22718,7 @@ defs.push(new CodFunction({
         {
             name: "index",
             desc: "Index of the precached string that should be replaced/updated (see /configstrings in client console)",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20775,7 +22726,7 @@ defs.push(new CodFunction({
         {
             name: "string",
             desc: "The new value to replace the precached string with",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20804,7 +22755,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "The ammo count to set for the current weapon",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20833,7 +22784,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "The clip ammo count to set for the current weapon",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20862,7 +22813,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "Float factor that defines how much to scale the player's fire range",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20891,7 +22842,7 @@ defs.push(new CodFunction({
         {
             name: "enabled",
             desc: "Flag stating whether bullets should pass through walls",
-            type: "bool",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20920,7 +22871,7 @@ defs.push(new CodFunction({
         {
             name: "playerGravity",
             desc: "The player's new gravity (0 = default gravity) of type integer",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -20978,7 +22929,7 @@ defs.push(new CodFunction({
         {
             name: "enabled",
             desc: "Flag stating whether the player should be listed in the scoreboard",
-            type: "bool",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21007,7 +22958,7 @@ defs.push(new CodFunction({
         {
             name: "enabled",
             desc: "Flag stating whether the player should be excluded from server status responses",
-            type: "bool",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21036,7 +22987,7 @@ defs.push(new CodFunction({
         {
             name: "enabled",
             desc: "Flag stating whether the weapon put away state should be enabled",
-            type: "bool",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21046,7 +22997,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "setJumpHeight",
-    desc: "Sets the player's max. jump height. A negative height parameter value will reset it to the default value of 39.0 units, as defined via the jump_height cheat dvar. Note: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n*libcod note:* libcod renamed `setjump_height()` → `setJumpHeight()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setjumpheight.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setjumpheight.htm)",
+    desc: "Sets the player's max. jump height. A negative height parameter value will reset it to the default value of 39.0 units, as defined via the jump_height cheat dvar.\n\nNote: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n*libcod note:* libcod renamed `setjump_height()` → `setJumpHeight()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setjumpheight.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setjumpheight.htm)",
     example: "player setJumpHeight(39.0);",
     callOn: "<player> The player",
     returnType: "",
@@ -21065,7 +23016,7 @@ defs.push(new CodFunction({
         {
             name: "height",
             desc: "Jump height value of type float",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21075,7 +23026,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "setJumpSlowdownEnable",
-    desc: "Toggles the jump slowdown mechanism for the player. An enable parameter value of -1 will reset it to the default mode, as defined via the jump_slowdownEnable cheat dvar. Note: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n*libcod note:* libcod renamed `setjump_slowdownenable()` → `setJumpSlowdownEnable()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setjumpslowdownenable.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setjumpslowdownenable.htm)",
+    desc: "Toggles the jump slowdown mechanism for the player. An enable parameter value of -1 will reset it to the default mode, as defined via the jump_slowdownEnable cheat dvar.\n\nNote: By default, when jumping repeatedly, only the first jump yields the max. height, and subsequent jumps are slowed down.\n\n*libcod note:* libcod renamed `setjump_slowdownenable()` → `setJumpSlowdownEnable()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setjumpslowdownenable.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setjumpslowdownenable.htm)",
     example: "player setJumpSlowdownEnable(0);",
     callOn: "<player> The player",
     returnType: "",
@@ -21123,7 +23074,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "Float factor that defines how much to scale the player's melee height",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21152,7 +23103,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "Float factor that defines how much to scale the player's melee range",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21181,7 +23132,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "Float factor that defines how much to scale the player's melee width",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21192,7 +23143,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setNorthYawForPlayer",
     desc: "Sets the yaw value of north, but only for the specified player.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setnorthyawforplayer.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setnorthyawforplayer.htm)",
-    example: "player setNorthYawForPlayer(90.0); // Compass north becomes east wait 1; player setNorthYawForPlayer(0); // Compass north is reset to actual north",
+    example: "player setNorthYawForPlayer(90.0); // Compass north becomes east\nwait 1;\nplayer setNorthYawForPlayer(0); // Compass north is reset to actual north",
     callOn: "<player> The player",
     returnType: "",
     module: "Player",
@@ -21239,7 +23190,7 @@ defs.push(new CodFunction({
         {
             name: "origin",
             desc: "The player's new origin (a point)",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21247,7 +23198,7 @@ defs.push(new CodFunction({
         {
             name: "angles",
             desc: "The player's new angles in degrees",
-            type: "vector",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21276,7 +23227,7 @@ defs.push(new CodFunction({
         {
             name: "ingameValue",
             desc: "New user's ping (integer, or undefined to reset) that is shown on the ingame scoreboard",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21284,7 +23235,7 @@ defs.push(new CodFunction({
         {
             name: "statusValue",
             desc: "New user's ping (integer, or undefined to reset) that is returned in server status messages",
-            type: "string",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -21293,9 +23244,9 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
-    name: "setProneStepSize",
-    desc: "Sets the player's max. step size during prone stance (default: 10.0). Does not affect jump height. Revert this by setting the first argument to undefined. Returns true on success, or undefined on error.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setpronestepsize.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setpronestepsize.htm)",
-    example: "player setProneStepSize(20.0); // Double of default",
+    name: "setPlayerNameMode",
+    desc: "Like setClientNameMode, but only for this player. \"manual\" holds their name changes, \"auto\" applies them at once, \"default\" follows the server setting. Returns the previous mode. Read it with getPlayerNameMode.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayernamemode.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayernamemode.htm)",
+    example: "player setPlayerNameMode(\"manual\"); // Lock this player's name\nplayer setPlayerNameMode(\"default\"); // Back to the global mode",
     callOn: "<player> The player",
     returnType: "",
     module: "Player",
@@ -21311,9 +23262,371 @@ defs.push(new CodFunction({
             isCallOn: true
         },
         {
+            name: "mode",
+            desc: "One of \"auto\", \"manual\" or \"default\"",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponDamage",
+    desc: "Set the player's individual damage for the given weapon (on the server side), like setWeaponDamage but only for this player. Read it with getPlayerWeaponDamage. The damage of dropping bullets (see g_bulletDrop dvar) is defined at bullet spawn (not impact) time.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweapondamage.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweapondamage.htm)",
+    example: "dmg = 50;\nplayer setPlayerWeaponDamage(weaponName, dmg);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "dmg",
+            desc: "New damage to set (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponFireTime",
+    desc: "Set the player's individual fire time for the given weapon (on the server side), like setWeaponFireTime but only for this player. Read it with getPlayerWeaponFireTime.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponfiretime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponfiretime.htm)",
+    example: "fireTime = 100;\nplayer setPlayerWeaponFireTime(weaponName, fireTime);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "fireTime",
+            desc: "New fire time to set in ms (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponFuseTime",
+    desc: "Set the player's individual fuse time for the given weapon (on the server side), like setWeaponFuseTime but only for this player. Read it with getPlayerWeaponFuseTime.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponfusetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponfusetime.htm)",
+    example: "fuseTime = 100;\nplayer setPlayerWeaponFuseTime(weaponName, fuseTime);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "fuseTime",
+            desc: "New fuse time to set in ms (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponMeleeDamage",
+    desc: "Set the player's individual melee (bash) damage for the given weapon (on the server side), like setWeaponMeleeDamage but only for this player. Read it with getPlayerWeaponMeleeDamage.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponmeleedamage.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponmeleedamage.htm)",
+    example: "meleeDamage = 200;\nplayer setPlayerWeaponMeleeDamage(weaponName, meleeDamage);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "meleeDamage",
+            desc: "New melee (bash) damage to set (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponMeleeTime",
+    desc: "Set the player's individual melee time for the given weapon (on the server side), like setWeaponMeleeTime but only for this player. Read it with getPlayerWeaponMeleeTime.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponmeleetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponmeleetime.htm)",
+    example: "meleeTime = 100;\nplayer setPlayerWeaponMeleeTime(weaponName, meleeTime);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "meleeTime",
+            desc: "New melee time to set in ms (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponMoveSpeedScale",
+    desc: "Set the player's individual move-speed scale for the given weapon (on the server side), like setWeaponMoveSpeedScale but only for this player. Read it with getPlayerWeaponMoveSpeedScale.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponmovespeedscale.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponmovespeedscale.htm)",
+    example: "scale = 1.5;\nplayer setPlayerWeaponMoveSpeedScale(weaponName, scale);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "scale",
+            desc: "New move-speed scale to set (0 = weapon default)",
+            type: "float",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponRaiseTime",
+    desc: "Set the player's individual raise time for the given weapon (on the server side), like setWeaponRaiseTime but only for this player. Read it with getPlayerWeaponRaiseTime.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponraisetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponraisetime.htm)",
+    example: "raiseTime = 100;\nplayer setPlayerWeaponRaiseTime(weaponName, raiseTime);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "raiseTime",
+            desc: "New raise time to set in ms (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponReloadEmptyTime",
+    desc: "Set the player's individual empty reload time for the given weapon (on the server side), like setWeaponReloadEmptyTime but only for this player. Read it with getPlayerWeaponReloadEmptyTime.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponreloademptytime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponreloademptytime.htm)",
+    example: "emptyReloadTime = 50;\nplayer setPlayerWeaponReloadEmptyTime(weaponName, emptyReloadTime);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "emptyReloadTime",
+            desc: "New empty reload time to set in ms (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setPlayerWeaponReloadTime",
+    desc: "Set the player's individual reload time for the given weapon (on the server side), like setWeaponReloadTime but only for this player. Read it with getPlayerWeaponReloadTime.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setplayerweaponreloadtime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setplayerweaponreloadtime.htm)",
+    example: "reloadTime = 100;\nplayer setPlayerWeaponReloadTime(weaponName, reloadTime);",
+    callOn: "<player> The player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "The player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "reloadTime",
+            desc: "New reload time to set in ms (0 = weapon default)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setProneStepSize",
+    desc: "Sets the player's max. step size during prone stance (default: 10.0). Does not affect jump height. Revert this by setting the first argument to undefined. Returns true on success, or undefined on error.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setpronestepsize.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setpronestepsize.htm)",
+    example: "player setProneStepSize(20.0); // Double of default",
+    callOn: "<player> A player",
+    returnType: "",
+    module: "Player",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "player",
+            desc: "A player",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: true
+        },
+        {
             name: "size",
             desc: "A float value defining the player's prone step size",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21350,7 +23663,7 @@ defs.push(new CodFunction({
         {
             name: "weaponSlot",
             desc: "Valid weapon slots are \"primary\" and \"primaryb\". Default is the currently used weapon slot",
-            type: "int",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -21379,7 +23692,7 @@ defs.push(new CodFunction({
         {
             name: "playerSpeed",
             desc: "The player's new speed (0 = default speed) of type integer",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21408,7 +23721,7 @@ defs.push(new CodFunction({
         {
             name: "stance",
             desc: "One of 'stand', 'crouch', or 'prone'",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21420,7 +23733,7 @@ defs.push(new CodFunction({
     name: "setStepSize",
     desc: "Sets the player's max. step size during stand and crouch stance (default: 18.0). Does not affect jump height. Revert this by setting the first argument to undefined. Returns true on success, or undefined on error.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/setstepsize.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/setstepsize.htm)",
     example: "player setStepSize(36.0); // Double of default",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -21428,7 +23741,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -21437,7 +23750,7 @@ defs.push(new CodFunction({
         {
             name: "size",
             desc: "A float value defining the player's step size",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21466,7 +23779,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "Float factor that defines how much to scale the player's turret bullet spread",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21495,7 +23808,7 @@ defs.push(new CodFunction({
         {
             name: "key",
             desc: "The key",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21503,7 +23816,7 @@ defs.push(new CodFunction({
         {
             name: "value",
             desc: "New value of type string",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21561,7 +23874,7 @@ defs.push(new CodFunction({
         {
             name: "scale",
             desc: "Float factor that defines how much to scale the player's weapon bullet/rocket spread",
-            type: "float",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21594,7 +23907,7 @@ defs.push(new CodFunction({
     name: "useEntity",
     desc: "Makes the player use/activate the specified entity (items, triggers, etc.).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/player/useentity.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/player/useentity.htm)",
     example: "player useEntity(ent);",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Player",
     supportedAt: "",
@@ -21602,7 +23915,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -21611,7 +23924,7 @@ defs.push(new CodFunction({
         {
             name: "entity",
             desc: "The entity to use",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21641,8 +23954,8 @@ defs.push(new CodFunction({
         },
         {
             name: "player",
-            desc: "",
-            type: "int",
+            desc: "player",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21673,7 +23986,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "enableSilent",
-    desc: "Disables some sounds that a player emits during gameplay. Further notes:\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/enablesilent.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/enablesilent.htm)",
+    desc: "Disables some sounds that a player emits during gameplay. Further notes:\n\n- Hides footstep, landing, jumping, and foliage sounds for the player so that other players cannot hear them\n\n- Other players can still hear melee swing & miss sounds if they are close enough\n\n- Silenced players can still hear some of their own actions that others cannot hear (e.g., landing, gear rattle)\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/enablesilent.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/enablesilent.htm)",
     example: "self enableSilent();",
     callOn: "<player> The player",
     returnType: "",
@@ -21715,8 +24028,8 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "getSoundAliasesFromFile",
-    desc: "Returns the sound alias names (array of strings) for the given file, as they were parsed on map load. The file name is expected to be provided without path (\"soundaliases/\") and suffix (\".csv\") information. If the file does not exist or does not contain applicable content (see note below), an empty array is returned. Note: Similar to soundExists, sound aliases with a loadspec that does not include the current map are not returned.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/getsoundaliasesfromfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/getsoundaliasesfromfile.htm)",
-    example: "aliases = getSoundAliasesFromFile(\"iw_sound2\"); if(isDefined(aliases)) logPrintConsole(aliases.size + \" aliases found\\n\"); else logPrintConsole(\"<undefined>\\n\");",
+    desc: "Returns the sound alias names (array of strings) for the given file, as they were parsed on map load. The file name is expected to be provided without path (\"soundaliases/\") and suffix (\".csv\") information. If the file does not exist or does not contain applicable content (see note below), an empty array is returned.\n\nNote: Similar to soundExists, sound aliases with a loadspec that does not include the current map are not returned.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/getsoundaliasesfromfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/getsoundaliasesfromfile.htm)",
+    example: "aliases = getSoundAliasesFromFile(\"iw_sound2\");\nif(isDefined(aliases))\n    logPrintConsole(aliases.size + \" aliases found\\n\");\nelse\n    logPrintConsole(\"<undefined>\\n\");",
     callOn: "",
     returnType: "",
     module: "Sound",
@@ -21726,7 +24039,7 @@ defs.push(new CodFunction({
         {
             name: "filename",
             desc: "The sound alias filename in soundaliases/ folder, without .csv suffix",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21736,7 +24049,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "getSoundDuration",
-    desc: "Returns the sound's duration in seconds (float), if the sound alias exists. Note: This function can cause lags if used during gameplay. Therefore, it is recommended to call it right on map load to collect all required information. Note: Similar to soundExists, this function returns undefined if the current map is not defined in the sound alias' loadspec.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/getsoundduration.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/getsoundduration.htm)",
+    desc: "Returns the sound's duration in seconds (float), if the sound alias exists.\n\nNote: This function can cause lags if used during gameplay. Therefore, it is recommended to call it right on map load to collect all required information.\n\nNote: Similar to soundExists, this function returns undefined if the current map is not defined in the sound alias' loadspec.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/getsoundduration.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/getsoundduration.htm)",
     example: "duration = getSoundDuration(\"ctf_touchown\");",
     callOn: "",
     returnType: "",
@@ -21747,7 +24060,7 @@ defs.push(new CodFunction({
         {
             name: "aliasname",
             desc: "The sound alias to get the duration of",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21768,7 +24081,7 @@ defs.push(new CodFunction({
         {
             name: "filePath",
             desc: "The input file path on the server.",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21776,7 +24089,7 @@ defs.push(new CodFunction({
         {
             name: "overrideLimit",
             desc: "Return the duration of the sound as if there were no MAX_CUSTOMSOUNDDURATION limit",
-            type: "float",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -21786,8 +24099,8 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "getSoundInfo",
-    desc: "Returns the sound's title and artist strings from its MP3 ID3 tags, if the sound alias exists and the file is an MP3 file. Note: This function can cause lags if used during gameplay. Therefore, it is recommended to call it right on map load to collect all required information. Note: Similar to soundExists, this function returns undefined if the current map is not defined in the sound alias' loadspec.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/getsoundinfo.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/getsoundinfo.htm)",
-    example: "info = getSoundInfo(\"music123\"); title = info[\"title\"]; artist = info[\"artist\"];",
+    desc: "Returns the sound's title and artist strings from its MP3 ID3 tags, if the sound alias exists and the file is an MP3 file.\n\nNote: This function can cause lags if used during gameplay. Therefore, it is recommended to call it right on map load to collect all required information.\n\nNote: Similar to soundExists, this function returns undefined if the current map is not defined in the sound alias' loadspec.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/getsoundinfo.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/getsoundinfo.htm)",
+    example: "info = getSoundInfo(\"music123\");\ntitle = info[\"title\"];\nartist = info[\"artist\"];",
     callOn: "",
     returnType: "",
     module: "Sound",
@@ -21797,7 +24110,7 @@ defs.push(new CodFunction({
         {
             name: "aliasname",
             desc: "The sound alias to get the information of",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21828,8 +24141,8 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "loadSoundFile",
-    desc: "Loads and encodes a sound file for use with playSoundFile. The input file path is built relative to the fs_homepath dvar. The input file is expected to be a raw (header-less) WAV file in signed 16-bit PCM mode (Little Endian), with a single channel (mono) and a sampling rate of 8192 Hz. On completion of the (threaded) encoding procedure, the callback function is called unless the map has been changed or reloaded (not a fast_restart) in the meantime. The sound duration is capped to MAX_CUSTOMSOUNDDURATION minutes. The number of available sound slots is capped to MAX_CUSTOMSOUNDS. Slots can be reused (to replace sound data) via the sound slot index parameter. playSoundFile can be used already before encoding finishes. Avoid running two encoding jobs on the same sound slot at the same time. Sound data is retained across map switches. Changing the sv_voiceQuality dvar has no effect on already encoded data, so it should be set accordingly before encoding data. The function itself returns the destination sound slot index on success, else undefined. Note: Due to engine limitations, the sound quality is rather low and also depends on the connection quality (packet loss) of the receiving player.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/loadsoundfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/loadsoundfile.htm)",
-    example: "loadSound() { index = loadSoundFile(\"/tmp/test.wav.raw\", ::encoderDone); if(!isDefined(index)) iprintLn(\"Error at passing sound to encoder, check console for details\"); } encoderDone(index, result) { switch(result) { case 0: iprintLn(\"Sound with index \" + index + \" finished encoding successfully\"); break; case 1: iprintLn(\"Sound with index \" + index + \" is too long and will end playback at max. sound duration\"); break; case 2: iprintLn(\"Sound with index \" + index + \" ran into a file not found error\"); break; case 3: iprintLn(\"Sound with index \" + index + \" ran into an issue while trying to read from the specified file\"); break; default: break; } }",
+    desc: "Loads and encodes a sound file for use with playSoundFile. The input file path is built relative to the fs_homepath dvar. The input file is expected to be a raw (header-less) WAV file in signed 16-bit PCM mode (Little Endian), with a single channel (mono) and a sampling rate of 8192 Hz. On completion of the (threaded) encoding procedure, the callback function is called unless the map has been changed or reloaded (not a fast_restart) in the meantime. The sound duration is capped to MAX_CUSTOMSOUNDDURATION minutes. The number of available sound slots is capped to MAX_CUSTOMSOUNDS. Slots can be reused (to replace sound data) via the sound slot index parameter. playSoundFile can be used already before encoding finishes. Avoid running two encoding jobs on the same sound slot at the same time. Sound data is retained across map switches. Changing the sv_voiceQuality dvar has no effect on already encoded data, so it should be set accordingly before encoding data. The function itself returns the destination sound slot index on success, else undefined.\n\nNote: Due to engine limitations, the sound quality is rather low and also depends on the connection quality (packet loss) of the receiving player.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/loadsoundfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/loadsoundfile.htm)",
+    example: "loadSound()\n{\n    index = loadSoundFile(\"/tmp/test.wav.raw\", ::encoderDone);\n    if(!isDefined(index))\n        iprintLn(\"Error at passing sound to encoder, check console for details\");\n}\n\nencoderDone(index, result)\n{\n    switch(result) {\n        case 0: iprintLn(\"Sound with index \" + index + \" finished encoding successfully\"); break;\n        case 1: iprintLn(\"Sound with index \" + index + \" is too long and will end playback at max. sound duration\"); break;\n        case 2: iprintLn(\"Sound with index \" + index + \" ran into a file not found error\"); break;\n        case 3: iprintLn(\"Sound with index \" + index + \" ran into an issue while trying to read from the specified file\"); break;\n        default: break;\n    }\n}",
     callOn: "",
     returnType: "",
     module: "Sound",
@@ -21839,7 +24152,7 @@ defs.push(new CodFunction({
         {
             name: "filePath",
             desc: "The input file path on the server.",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21863,7 +24176,7 @@ defs.push(new CodFunction({
         {
             name: "soundIndex",
             desc: "The sound slot index to fill with data (default: automatically incremented integer). Can be used to reallocate song data for a specific slot",
-            type: "int",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -21874,7 +24187,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "loadSpeexFile",
     desc: "Loads a speex-encoded sound file into the specified sound slot. The input file path is built relative to the fs_homepath dvar. The input file is expected to contain a sequence of voice packets of type VoicePacket_t, as saved by saveSpeexFile. The number of available sound slots is capped to MAX_CUSTOMSOUNDS. Returns true on success, else false.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/loadspeexfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/loadspeexfile.htm)",
-    example: "loadSpeex() { if(!loadSpeexFile(\"/tmp/test.spx\", 1)) iprintLn(\"Error at loading sound data, check console for details\"); }",
+    example: "loadSpeex()\n{\n    if(!loadSpeexFile(\"/tmp/test.spx\", 1))\n        iprintLn(\"Error at loading sound data, check console for details\");\n}",
     callOn: "",
     returnType: "",
     module: "Sound",
@@ -21884,7 +24197,7 @@ defs.push(new CodFunction({
         {
             name: "filePath",
             desc: "The input file path on the server",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21892,7 +24205,7 @@ defs.push(new CodFunction({
         {
             name: "soundIndex",
             desc: "The sound slot index to fill with data",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21904,7 +24217,7 @@ defs.push(new CodFunction({
     name: "muteClient",
     desc: "Mutes player B for player A.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/muteclient.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/muteclient.htm)",
     example: "player_a muteClient(player_b getEntityNumber());",
-    callOn: "<player> The player",
+    callOn: "<player> Player A",
     returnType: "",
     module: "Sound",
     supportedAt: "",
@@ -21912,7 +24225,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "Player A",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -21921,7 +24234,7 @@ defs.push(new CodFunction({
         {
             name: "playerId",
             desc: "The entity number of the player to mute for player A",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21931,7 +24244,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "playSoundFile",
-    desc: "Plays a song via voice chat, based on a sound slot index returned from loadSoundFile or loadSpeexFile. Only one sound can be played at a time. Requires sv_fps to be set to 20 (default), otherwise sound may playback distorted. A script notify with string \"sound_file_done\" is emit for the player as soon as the last voice packet has been queued for sending. Real voice chat coming from the source player will temporarily pause the custom audio stream and resumes automatically (you might use getRemainingSoundFileDuration to see if that is or was the case). This function also works with sv_voice set to \"0\". Playback stops if the source player disconnects. Playback does not stop if mutePlayer is issued in the player's console. Playback stops if cl_voice is set to \"0\" on the player or if the source player is muted manually via uiScript. Returns true on success, else false. Note: Due to engine limitations, the sound quality is rather low and also depends on the connection quality (packet loss) of the receiving player.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/playsoundfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/playsoundfile.htm)",
+    desc: "Plays a song via voice chat, based on a sound slot index returned from loadSoundFile or loadSpeexFile. Only one sound can be played at a time. Requires sv_fps to be set to 20 (default), otherwise sound may playback distorted. A script notify with string \"sound_file_done\" is emit for the player as soon as the last voice packet has been queued for sending. Real voice chat coming from the source player will temporarily pause the custom audio stream and resumes automatically (you might use getRemainingSoundFileDuration to see if that is or was the case). This function also works with sv_voice set to \"0\". Playback stops if the source player disconnects. Playback does not stop if mutePlayer is issued in the player's console. Playback stops if cl_voice is set to \"0\" on the player or if the source player is muted manually via uiScript. Returns true on success, else false.\n\nNote: Due to engine limitations, the sound quality is rather low and also depends on the connection quality (packet loss) of the receiving player.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/playsoundfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/playsoundfile.htm)",
     example: "self playSoundFile(index, 0, self getEntityNumber());",
     callOn: "<player> The player",
     returnType: "",
@@ -21950,7 +24263,7 @@ defs.push(new CodFunction({
         {
             name: "soundIndex",
             desc: "A sound slot index returned from loadSoundFile or loadSpeexFile.",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21977,7 +24290,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "saveSpeexFile",
     desc: "Saves sound data from the specified sound slot to the specified file on disk. The output file path is built relative to the fs_homepath dvar. Requires sound data to be loaded into the specified slot first. Returns true on success, else false.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/savespeexfile.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/savespeexfile.htm)",
-    example: "saveSpeex(index) { if(!saveSpeexFile(index, \"/tmp/test.spx\")) iprintLn(\"Error at saving sound data, check console for details\"); }",
+    example: "saveSpeex(index)\n{\n    if(!saveSpeexFile(index, \"/tmp/test.spx\"))\n        iprintLn(\"Error at saving sound data, check console for details\");\n}",
     callOn: "",
     returnType: "",
     module: "Sound",
@@ -21987,7 +24300,7 @@ defs.push(new CodFunction({
         {
             name: "soundIndex",
             desc: "The sound slot index to use as source",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -21995,7 +24308,7 @@ defs.push(new CodFunction({
         {
             name: "filePath",
             desc: "The output file path on the server",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22028,7 +24341,7 @@ defs.push(new CodFunction({
     name: "unmuteClient",
     desc: "Unmutes player B for player A.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/sound/unmuteclient.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/sound/unmuteclient.htm)",
     example: "player_a unmuteClient(player_b getEntityNumber());",
-    callOn: "<player> The player",
+    callOn: "<player> Player A",
     returnType: "",
     module: "Sound",
     supportedAt: "",
@@ -22036,7 +24349,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "Player A",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -22045,7 +24358,7 @@ defs.push(new CodFunction({
         {
             name: "playerId",
             desc: "The entity number of the player to unmute for player A",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22053,28 +24366,477 @@ defs.push(new CodFunction({
     ]
 }));
 
-// ---- System (37 functions) ----
+// ---- String (20 functions) ----
 
 defs.push(new CodFunction({
     name: "chr",
-    desc: "Returns the string representing a character at the given code point (e.g., an \"A\" character for 65 as input).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/chr.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/chr.htm)",
+    desc: "Returns the string representing a character at the given code point (e.g., an \"A\" character for 65 as input).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/chr.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/chr.htm)",
     example: "c = chr(99);",
     callOn: "",
     returnType: "",
-    module: "System",
+    module: "String",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
             name: "number",
             desc: "8-bit number to convert to a string character",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
         }
     ]
 }));
+
+defs.push(new CodFunction({
+    name: "collapseColors",
+    desc: "Removes repeated color codes, keeping only the last one before the text. \"^1^2^3name\" becomes \"^3name\". The result is cut at 1023 characters.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/collapsecolors.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/collapsecolors.htm)",
+    example: "collapseColors(\"^1^2^3name\"); // \"^3name\"",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to process",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "endsWith",
+    desc: "Returns true if the string ends with the given text.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/endswith.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/endswith.htm)",
+    example: "if(endsWith(file, \".gsc\")) { /* script file */ }",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to test",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "suffix",
+            desc: "The suffix to look for",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "fromHex",
+    desc: "Returns the signed integer value of a hexadecimal-formatted string (e.g., \"0x1AB2\" or \"1AB2\").\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/fromhex.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/fromhex.htm)",
+    example: "num = fromHex(\"0xDEADBEEF\");",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to convert to a number",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getAscii",
+    desc: "Returns the signed ASCII number of the first character. Extended ASCII characters therefore return a negative value.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/getascii.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/getascii.htm)",
+    example: "ascii = getAscii(\"a\");",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "character",
+            desc: "A string with atleast one character",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "isStringAlpha",
+    desc: "Returns true if the string has only letters (a-z, A-Z) and is not empty.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/isstringalpha.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/isstringalpha.htm)",
+    example: "isStringAlpha(\"abc\");  // true\nisStringAlpha(\"abc1\"); // false",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to test",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "isStringFloat",
+    desc: "Returns true if the string is a number, with or without a dot. Whole numbers like \"42\" count too.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/isstringfloat.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/isstringfloat.htm)",
+    example: "isStringFloat(\"3.14\"); // true\nisStringFloat(\"42\");   // true (42 is 42.0)",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to test",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "isStringInt",
+    desc: "Returns true if the string is a whole number, like \"42\" or \"-7\".\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/isstringint.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/isstringint.htm)",
+    example: "isStringInt(\"42\");  // true\nisStringInt(\"4.2\"); // false",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to test",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "makeClientLocalizedString",
+    desc: "Converts a regular string to a localized string (for use on the client side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/makeclientlocalizedstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/makeclientlocalizedstring.htm)",
+    example: "// If self is a player:\nsendCommandToClient(self getEntityNumber(), \"h \\\"(\" + makeClientLocalizedString(\"GAME_DEAD\") + \")^7\" + self.name + \"^7: I just died.\");",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to convert",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "makeLocalizedString",
+    desc: "Converts a regular string to a localized string (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/makelocalizedstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/makelocalizedstring.htm)",
+    example: "// If self is a player, level.hud_text a hud element, and text a valid config string:\ntext = \"Welcome \" + self.name;\nlevel.hud_text setText(makeLocalizedString(text));",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to convert",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "makeString",
+    desc: "Converts a localized string to a regular string (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/makestring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/makestring.htm)",
+    example: "// Returns \"QUICKMESSAGE_GRENADE\"\ntext = makeString(&\"QUICKMESSAGE_GRENADE\");",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "localizedString",
+            desc: "The localized string to convert",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "ord",
+    desc: "Returns the integer code point value for a given string character (e.g., 65 for an \"A\" character as input).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/ord.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/ord.htm)",
+    example: "i = ord(\"A\");",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string character to convert to an 8-bit number",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "sha256",
+    desc: "Returns the SHA-256 hash of the string as 64 lowercase hex characters. With a second argument, the result is hashed again that many times in total.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/sha256.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/sha256.htm)",
+    example: "sha256(\"abc\");            // \"ba7816bf...15ad\"\nsha256(\"password\", 1000); // Hashed 1000 times",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to hash",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "iterations",
+            desc: "Number of times to hash (integer, 1 to 1000). Default: 1",
+            type: "",
+            isOptional: true,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "startsWith",
+    desc: "Returns true if the string starts with the given text.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/startswith.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/startswith.htm)",
+    example: "if(startsWith(msg, \"!\")) { /* command */ }",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to test",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "prefix",
+            desc: "The prefix to look for",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "strCompareConstant",
+    desc: "Returns true if the two strings are equal. It always takes the same time, so use it to compare passwords or tokens.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/strcompareconstant.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/strcompareconstant.htm)",
+    example: "if(strCompareConstant(submittedHash, storedHash)) { /* authenticated */ }",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "a",
+            desc: "First string",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "b",
+            desc: "Second string",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "stripColors",
+    desc: "Removes all color codes from the string, the same way the game cleans player names. The result is cut at 1023 characters.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/stripcolors.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/stripcolors.htm)",
+    example: "clean = stripColors(name); // \"^1Ne^7rdy\" -> \"Nerdy\"",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to process",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "strReplace",
+    desc: "Replaces every match of the search text with the new text. Matching is case-sensitive. An empty search text changes nothing. The result is cut at 1023 characters.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/strreplace.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/strreplace.htm)",
+    example: "strReplace(\"Hi {name}\", \"{name}\", \"Nerd\"); // \"Hi Nerdy\"\nstrReplace(\"a.b.c\", \".\", \"-\");             // \"a-b-c\"",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "source",
+            desc: "The string to search in",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "search",
+            desc: "The substring to find",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "replacement",
+            desc: "String to replace each match with (may be empty to delete)",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "toHex",
+    desc: "Returns the hexadecimal-formatted string (e.g., \"0x1AB2\") for a given signed integer.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/tohex.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/tohex.htm)",
+    example: "hex = toHex(-559038737);",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "number",
+            desc: "Number to convert to a hex-string",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "toUpper",
+    desc: "Converts the given string to an uppercase string and returns it.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/toupper.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/toupper.htm)",
+    example: "s = toUpper(\"aBcD\");",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to convert to an uppercase string",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "trim",
+    desc: "Removes spaces, tabs and newlines from the start and end of the string. The result is cut at 1023 characters.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/string/trim.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/string/trim.htm)",
+    example: "clean = trim(\"  hello  \"); // \"hello\"",
+    callOn: "",
+    returnType: "",
+    module: "String",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "string",
+            desc: "The string to trim",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+// ---- System (28 functions) ----
 
 defs.push(new CodFunction({
     name: "error",
@@ -22089,7 +24851,7 @@ defs.push(new CodFunction({
         {
             name: "message",
             desc: "Error message",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22107,7 +24869,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "executeCommand",
-    desc: "Executes a text command on the server like via rcon or console input. Note: The execution of map commands (map, devmap, fast_restart, map_restart, map_rotate) is not supported and can result in a server crash.\n\n*libcod note:* libcod renamed `cmd_executestring()` → `executeCommand()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/executecommand.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/executecommand.htm)",
+    desc: "Executes a text command on the server like via rcon or console input.\n\n*libcod note:* libcod renamed `cmd_executestring()` → `executeCommand()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/executecommand.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/executecommand.htm)",
     example: "executeCommand(\"say Welcome to our server!\");",
     callOn: "",
     returnType: "",
@@ -22118,7 +24880,7 @@ defs.push(new CodFunction({
         {
             name: "text",
             desc: "Text command to execute",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22210,7 +24972,7 @@ defs.push(new CodFunction({
         {
             name: "string",
             desc: "The string to search",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22218,7 +24980,7 @@ defs.push(new CodFunction({
         {
             name: "minIndex",
             desc: "Start index of configstrings to compare against",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22226,7 +24988,7 @@ defs.push(new CodFunction({
         {
             name: "maxIndex",
             desc: "End index of configstrings to compare against",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22247,7 +25009,7 @@ defs.push(new CodFunction({
         {
             name: "string",
             desc: "The string to search or set",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22255,7 +25017,7 @@ defs.push(new CodFunction({
         {
             name: "minIndex",
             desc: "Start index of configstrings to compare against",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22263,7 +25025,7 @@ defs.push(new CodFunction({
         {
             name: "maxIndex",
             desc: "End index of configstrings to compare against",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22271,49 +25033,7 @@ defs.push(new CodFunction({
         {
             name: "create",
             desc: "Boolean flag defining whether a free configstring should be set to the value of the search string",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "fromHex",
-    desc: "Returns the signed integer value of a hexadecimal-formatted string (e.g., \"0x1AB2\" or \"1AB2\").\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/fromhex.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/fromhex.htm)",
-    example: "num = fromHex(\"0xDEADBEEF\");",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "string",
-            desc: "String to convert to a number",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "getAscii",
-    desc: "Returns the signed ASCII number of the first character. Extended ASCII characters therefore return a negative value.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/getascii.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/getascii.htm)",
-    example: "ascii = getAscii(\"a\");",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "character",
-            desc: "String with atleast one character",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22323,7 +25043,7 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "getConfigString",
-    desc: "Returns the configstring at the given index, or undefined if the configstring is empty. The index ranges for the respecive resources are allocated as follows:\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/getconfigstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/getconfigstring.htm)",
+    desc: "Returns the configstring at the given index, or undefined if the configstring is empty. The index ranges for the respecive resources are allocated as follows:\n\n- Status icons: 23 - 30\n\n- Head icons: 31 - 45\n\n- Tags (populated via Attach): 110 - 141\n\n- Models: 334 - 589\n\n- Soundaliases (populated via PlaySound): 590 - 845\n\n- Effects: 846 - 909\n\n- Entity effects (populated via PlayFxOnTag): 910 - 1165\n\n- Shellshocks: 1166 - 1181\n\n- Menus: 1246 - 1277\n\n- Hint strings: 1278 - 1309\n\n- Strings: 1310 - 1565\n\n- Shaders: 1566 - 1693\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/getconfigstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/getconfigstring.htm)",
     example: "s = getConfigString(1310);",
     callOn: "",
     returnType: "",
@@ -22334,7 +25054,7 @@ defs.push(new CodFunction({
         {
             name: "index",
             desc: "Index of the configstring to return",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22345,7 +25065,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "getCvarFlags",
     desc: "Gets the flags of a cvar (e.g., 0x80 is set for cheat-protected cvars). Returns an error (undefined) if the cvar does not exist.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/getcvarflags.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/getcvarflags.htm)",
-    example: "// MakeCvarServerInfo check if ( getCvarFlags(\"ui_menutext\") & 0x100 ) ...",
+    example: "// MakeCvarServerInfo check\nif ( getCvarFlags(\"ui_menutext\") & 0x100 ) ...",
     callOn: "",
     returnType: "",
     module: "System",
@@ -22372,8 +25092,7 @@ defs.push(new CodFunction({
     module: "System",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -22385,21 +25104,19 @@ defs.push(new CodFunction({
     module: "System",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
     name: "getMicroseconds",
     desc: "Returns the server's start time (integer) in microseconds. Always returns a positive number. The value overflows (i.e., starts again from zero) every ~35 minutes of server uptime. Due to this high precision and therefore low interval time, this function may fit well for benchmarking/debugging tasks, but not for monitoring long-running procedures. However, keep in mind that this function will introduce some overhead on its own.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/getmicroseconds.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/getmicroseconds.htm)",
-    example: "time = getMicroseconds(); for(i = 0; i < 1000; i++) bulletTrace((0, 0, 0), (0, 0, 8192), true, undefined); logPrintConsole(\"Delta: \" + (getMicroseconds() - time) + \"us\\n\");",
+    example: "time = getMicroseconds();\nfor(i = 0; i < 1000; i++)\n    bulletTrace((0, 0, 0), (0, 0, 8192), true, undefined);\nlogPrintConsole(\"Delta: \" + (getMicroseconds() - time) + \"us\\n\");",
     callOn: "",
     returnType: "",
     module: "System",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -22411,8 +25128,7 @@ defs.push(new CodFunction({
     module: "System",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -22428,7 +25144,7 @@ defs.push(new CodFunction({
         {
             name: "character",
             desc: "String with atleast one character",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22449,7 +25165,7 @@ defs.push(new CodFunction({
         {
             name: "index",
             desc: "The surface type index",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22466,8 +25182,7 @@ defs.push(new CodFunction({
     module: "System",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -22504,7 +25219,7 @@ defs.push(new CodFunction({
         {
             name: "clientnum",
             desc: "The client number of the player to kick",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22512,7 +25227,7 @@ defs.push(new CodFunction({
         {
             name: "reason",
             desc: "The message string shown to the player",
-            type: "string",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -22533,7 +25248,7 @@ defs.push(new CodFunction({
         {
             name: "path",
             desc: "Path to the directory",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22562,91 +25277,7 @@ defs.push(new CodFunction({
         {
             name: "string",
             desc: "The string to write to the log file and console",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "makeClientLocalizedString",
-    desc: "Converts a regular string to a localized string (for use on the client side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/makeclientlocalizedstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/makeclientlocalizedstring.htm)",
-    example: "// If self is a player: sendCommandToClient(self getEntityNumber(), \"h \\\"(\" + makeClientLocalizedString(\"GAME_DEAD\") + \")^7\" + self.name + \"^7: I just died.\");",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "string",
-            desc: "The string to convert",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "makeLocalizedString",
-    desc: "Converts a regular string to a localized string (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/makelocalizedstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/makelocalizedstring.htm)",
-    example: "// If self is a player, level.hud_text a hud element, and text a valid config string: text = \"Welcome \" + self.name; level.hud_text setText(makeLocalizedString(text));",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "string",
-            desc: "The string to convert",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "makeString",
-    desc: "Converts a localized string to a regular string (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/makestring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/makestring.htm)",
-    example: "// Returns \"QUICKMESSAGE_GRENADE\" text = makeString(&\"QUICKMESSAGE_GRENADE\");",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "localizedString",
-            desc: "The localized string to convert",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "ord",
-    desc: "Returns the integer code point value for a given string character (e.g., 65 for an \"A\" character as input).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/ord.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/ord.htm)",
-    example: "i = ord(\"A\");",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "string",
-            desc: "String character to convert to an 8-bit number",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22667,7 +25298,7 @@ defs.push(new CodFunction({
         {
             name: "message",
             desc: "Message to print",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22675,9 +25306,9 @@ defs.push(new CodFunction({
         {
             name: "arguments",
             desc: "Message to print",
-            type: "entity",
-            isOptional: false,
-            isVariableLength: false,
+            type: "",
+            isOptional: true,
+            isVariableLength: true,
             isCallOn: false
         }
     ]
@@ -22685,20 +25316,19 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "processRemoteCommand",
-    desc: "libcod function processRemoteCommand.\n\n*libcod note:* no longer requires any parameters to be passed in\n\n*libcod note:* libcod renamed `remoteCommand()` → `processRemoteCommand()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/processremotecommand.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/processremotecommand.htm)",
-    example: "CodeCallback_RemoteCommand(from, args) { processRemoteCommand(); }",
+    desc: "Processes a remote command that was passed to CodeCallback_RemoteCommand.\n\n*libcod note:* no longer requires any parameters to be passed in\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/processremotecommand.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/processremotecommand.htm)",
+    example: "CodeCallback_RemoteCommand(from, args)\n{\n    processRemoteCommand();\n}",
     callOn: "",
     returnType: "",
     module: "System",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
     name: "sendCommandToClient",
-    desc: "Sends a game server command to the client. Example commands and their use:\n\n*libcod note:* libcod renamed `sendGameServerCommand()` → `sendCommandToClient()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/sendcommandtoclient.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/sendcommandtoclient.htm)",
+    desc: "Sends a game server command to the client. Example commands and their use:\n\n\"B\": calls CG_MapRestart(0)\n\"C\": (int) switchToOffHand()\n\"D\": (int, str, float, float, float) deactivateReverb()\n\"E\": (int, int, float) setChannelVolumes()\n\"F\": (int, str, float, float, float) deactivateChannelVolumes()\n\"G\": (int) setTeamScore() for axis\n\"H\": (int) setTeamScore() for allies\n\"I\": (str) giveWeapon() (str indicates type, includes item pickup stuff)\n(str) setNormalHealth()\n\"J\": (int) calls CL_ResetPlayerMuting() for each disconnecting player\n\"K\": closeIngameMenu()\n\"a\": (int) switchToWeapon()\n\"b\": (int, int, int, ...) scoreboard info (/+score)\nb\nExample with 2 players:\nb 2 0 0 1 3 29 0 0\n0 0 43 4 0\nExample with 3 Players:\nb 3 0 0 1 0 32 0 0\n2 0 61 0 0\n0 0 48 1 0\n\"c\": (str) announcement()\n\"d\": (int, str) update of configstrings, e.g., when changing sv_voice, or at the use of functions like:\n(int, str) playSound(), ambientPlay()\n(int, str) playFxOnTag()\n(int, int, int, float, float, float, float, int) setExpFog()\n\"e\": (str) error message, like iprintLn(), sent to active players on kick() etc.\n\"f\": (str) iprintLn()\n\"g\": (str) iprintLnBold()\n\"h\": (str) chat message\n\"i\": (str) team chat message\n\"n\": calls CG_MapRestart(1)\n\"o\": (str) musicPlay()\n\"p\": (int) musicStop()\n\"q\": (int) soundFade()\n\"r\": (int, str, float, float, float) setReverb()\n\"s\": (int) playLocalSound()\n\"t\": (int) openMenu()\n\"u\": closeMenu()\n\"v\": (str) setClientCvar()\n\"w\": (str) disconnect message for the player that disconnected\n\n*libcod note:* libcod renamed `sendGameServerCommand()` → `sendCommandToClient()`.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/sendcommandtoclient.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/sendcommandtoclient.htm)",
     example: "sendCommandToClient(player getentitynumber(), \"h \\\"console: \" + message + \"\\\"\");",
     callOn: "",
     returnType: "",
@@ -22709,7 +25339,7 @@ defs.push(new CodFunction({
         {
             name: "clientnum",
             desc: "The client number of the player",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22717,7 +25347,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "The game server message",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22746,7 +25376,7 @@ defs.push(new CodFunction({
         {
             name: "message",
             desc: "The message to send",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22756,8 +25386,8 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "setConfigString",
-    desc: "Sets a configstring using the specified index, no matter if the configstring was empty or not. The index ranges for the respecive resources are allocated as follows:\n\n*libcod note:* to `<player> setConfigStringForPlayer(<index>, <string>)` and flipped its parameter positions\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/setconfigstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/setconfigstring.htm)",
-    example: "player setConfigString(index, \"New Text\");",
+    desc: "Sets a configstring using the specified index, no matter if the configstring was empty or not. The index ranges for the respecive resources are allocated as follows:\n\n- Status icons: 23 - 30\n\n- Head icons: 31 - 45\n\n- Tags (populated via Attach): 110 - 141\n\n- Models: 334 - 589\n\n- Soundaliases (populated via PlaySound): 590 - 845\n\n- Effects: 846 - 909\n\n- Entity effects (populated via PlayFxOnTag): 910 - 1165\n\n- Shellshocks: 1166 - 1181\n\n- Menus: 1246 - 1277\n\n- Hint strings: 1278 - 1309\n\n- Strings: 1310 - 1565\n\n- Shaders: 1566 - 1693\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/setconfigstring.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/setconfigstring.htm)",
+    example: "setConfigString(index, \"New Text\");",
     callOn: "",
     returnType: "",
     module: "System",
@@ -22767,7 +25397,7 @@ defs.push(new CodFunction({
         {
             name: "index",
             desc: "Index of the precached string that should be replaced/updated (see /configstrings in client console)",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22775,7 +25405,7 @@ defs.push(new CodFunction({
         {
             name: "string",
             desc: "The new value to replace the precached string with",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22796,7 +25426,7 @@ defs.push(new CodFunction({
         {
             name: "prefix",
             desc: "The console's prefix in chat, limited to MAX_CONSOLE_PREFIX_LENGTH - 1 characters",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22817,7 +25447,7 @@ defs.push(new CodFunction({
         {
             name: "format",
             desc: "String that contains a format string",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22825,9 +25455,9 @@ defs.push(new CodFunction({
         {
             name: "arguments",
             desc: "Depending on the format string, the function may expect a sequence of additional arguments, each containing a value to be used to replace % in the format string. There should be at least as many of these arguments as the number of values specified in the format specifiers. Additional arguments are ignored by the function",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
+            type: "",
+            isOptional: true,
+            isVariableLength: true,
             isCallOn: false
         }
     ]
@@ -22846,49 +25476,7 @@ defs.push(new CodFunction({
         {
             name: "command",
             desc: "Command to execute",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "toHex",
-    desc: "Returns the hexadecimal-formatted string (e.g., \"0x1AB2\") for a given signed integer.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/tohex.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/tohex.htm)",
-    example: "hex = toHex(-559038737);",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "number",
-            desc: "Number to convert to a hex-string",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "toUpper",
-    desc: "Converts the given string to an uppercase string and returns it.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/system/toupper.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/system/toupper.htm)",
-    example: "s = toUpper(\"aBcD\");",
-    callOn: "",
-    returnType: "",
-    module: "System",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "string",
-            desc: "The string to convert to an uppercase string",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22900,8 +25488,8 @@ defs.push(new CodFunction({
 
 defs.push(new CodFunction({
     name: "bulletTrace",
-    desc: "Allows script to do a point trace with MASK_SHOT content mask (by default). Returns distance fraction, hit position, hit entity, hit surface normal vector, hit surface type, hit surface flags, hit surface contents, and the hit surface material. Allows to use a custom content mask. If doing so, the hit characters parameter setting is overriden.\n\n*libcod note:* now also returns surface contents and material\n\n*libcod note:* got one more parameter for custom content masks and now also returns surface flags\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/trace/bullettrace.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/trace/bullettrace.htm)",
-    example: "trace = bulletTrace(start, end, true, undefined, 41953329 /* 0x2802831 */); /* trace[\"fraction\"] // float between including 0.0 and 1.0, stating how much of the trace distance was passed trace[\"position\"] // hit position; equals to end, if no hit trace[\"entity\"] // hit entity; undefined, if no hit trace[\"normal\"] // normalized bullet direction trace[\"surfacetype\"] // hit surface type; \"none\", if no hit trace[\"flags\"] // hit surface flags; 0, if no hit trace[\"contents\"] // hit surface contents; 0, if no hit trace[\"material\"] // hit surface material; undefined, if no hit or if the surface has no material */",
+    desc: "Allows script to do a point trace with MASK_SHOT content mask (by default). Returns distance fraction, hit position, hit entity, hit surface normal vector, hit surface type, hit surface flags, hit surface contents, and the hit surface material. Allows to use a custom content mask. If doing so, the hit characters parameter setting is overriden.\n\n*libcod note:* now also returns surface contents and material\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/trace/bullettrace.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/trace/bullettrace.htm)",
+    example: "trace = bulletTrace(start, end, true, undefined, 41953329 /* 0x2802831 */);\n/*\ntrace[\"fraction\"] // float between including 0.0 and 1.0, stating how much of the trace distance was passed\ntrace[\"position\"] // hit position; equals to end, if no hit\ntrace[\"entity\"] // hit entity; undefined, if no hit\ntrace[\"normal\"] // normalized bullet direction\ntrace[\"surfacetype\"] // hit surface type; \"none\", if no hit\ntrace[\"flags\"] // hit surface flags; 0, if no hit\ntrace[\"contents\"] // hit surface contents; 0, if no hit\ntrace[\"material\"] // hit surface material; undefined, if no hit or if the surface has no material\n*/",
     callOn: "",
     returnType: "",
     module: "Trace",
@@ -22935,7 +25523,7 @@ defs.push(new CodFunction({
         {
             name: "ignoreEntity",
             desc: "An entity to ignore",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22943,7 +25531,7 @@ defs.push(new CodFunction({
         {
             name: "contentMask",
             desc: "A custom content mask to use instead of MASK_SHOT",
-            type: "int",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -22988,7 +25576,7 @@ defs.push(new CodFunction({
         {
             name: "ignoreEntity",
             desc: "An entity to ignore",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -22996,7 +25584,7 @@ defs.push(new CodFunction({
         {
             name: "contentMask",
             desc: "A custom content mask to use instead of MASK_SHOT",
-            type: "int",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -23041,7 +25629,7 @@ defs.push(new CodFunction({
         {
             name: "ignoreEntity",
             desc: "An entity to ignore",
-            type: "entity",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23049,7 +25637,7 @@ defs.push(new CodFunction({
         {
             name: "contentMask",
             desc: "A custom content mask to use instead of MASK_OPAQUE_AI",
-            type: "int",
+            type: "",
             isOptional: true,
             isVariableLength: false,
             isCallOn: false
@@ -23063,7 +25651,7 @@ defs.push(new CodFunction({
     name: "canUseTurret",
     desc: "Returns whether the player can use the specified turret. This would not be the case if the turret is already active, or if the player is not located behind the turret, or if the player is holding a grenade, or if the player is not on the ground.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/turret/canuseturret.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/turret/canuseturret.htm)",
     example: "ready = self canUseTurret(turret);",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Turret",
     supportedAt: "",
@@ -23071,7 +25659,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23092,15 +25680,15 @@ defs.push(new CodFunction({
     name: "getTurretOwner",
     desc: "Gets the \"owner\" of this turret\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/turret/getturretowner.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/turret/getturretowner.htm)",
     example: "player = turret getTurretOwner();",
-    callOn: "<entity> An entity",
+    callOn: "<turret> <turret> A turret entity",
     returnType: "",
     module: "Turret",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
     parameters: [
         {
-            name: "entity",
-            desc: "An entity",
+            name: "turret",
+            desc: "<turret> A turret entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23134,7 +25722,7 @@ defs.push(new CodFunction({
     name: "isUsingTurret",
     desc: "Returns whether the player is currently using a turret.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/turret/isusingturret.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/turret/isusingturret.htm)",
     example: "use = self isUsingTurret();",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Turret",
     supportedAt: "",
@@ -23142,7 +25730,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23155,7 +25743,7 @@ defs.push(new CodFunction({
     name: "stopUseTurret",
     desc: "Makes the player leave its current turret. Returns whether the player was in a turret.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/turret/stopuseturret.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/turret/stopuseturret.htm)",
     example: "self stopUseTurret();",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Turret",
     supportedAt: "",
@@ -23163,7 +25751,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23176,7 +25764,7 @@ defs.push(new CodFunction({
     name: "useTurret",
     desc: "Makes the player use/activate the specified turret, unless canUseTurret returns false or undefined. Returns true on success, otherwise false, or undefined on error.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/turret/useturret.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/turret/useturret.htm)",
     example: "self useTurret(turret);",
-    callOn: "<player> The player",
+    callOn: "<player> A player",
     returnType: "",
     module: "Turret",
     supportedAt: "",
@@ -23184,7 +25772,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "player",
-            desc: "The player",
+            desc: "A player",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23201,13 +25789,13 @@ defs.push(new CodFunction({
     ]
 }));
 
-// ---- Weapons (37 functions) ----
+// ---- Weapons (39 functions) ----
 
 defs.push(new CodFunction({
     name: "addGrenadeFuseTime",
     desc: "Allows modification (positive and negative) of the remaining fuse time of an already spawned grenade entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/addgrenadefusetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/addgrenadefusetime.htm)",
     example: "grenade addGrenadeFuseTime(3);",
-    callOn: "<entity> An entity",
+    callOn: "<entity> A grenade entity",
     returnType: "",
     module: "Weapons",
     supportedAt: "",
@@ -23215,7 +25803,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A grenade entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23236,7 +25824,7 @@ defs.push(new CodFunction({
     name: "getGrenadeFuseTime",
     desc: "Returns the remaining fuse time (in seconds) of an already spawned grenade entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/getgrenadefusetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/getgrenadefusetime.htm)",
     example: "time = grenade getGrenadeFuseTime();",
-    callOn: "<entity> An entity",
+    callOn: "<entity> A grenade entity",
     returnType: "",
     module: "Weapons",
     supportedAt: "",
@@ -23244,7 +25832,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A grenade entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23262,8 +25850,7 @@ defs.push(new CodFunction({
     module: "Weapons",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -23278,7 +25865,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23299,7 +25886,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23320,28 +25907,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
-    name: "getWeaponMeleeDamage",
-    desc: "Returns the weapon's melee damage.\n\n*Note:* the libcod doc page labels this `getWeaponDamageMelee`, but the engine registers it as `getWeaponMeleeDamage` — this is the name to call.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/getweapondamagemelee.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/getweapondamagemelee.htm)",
-    example: "dmg = getWeaponMeleeDamage(weaponName);",
-    callOn: "",
-    returnType: "",
-    module: "Weapons",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23362,7 +25928,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23383,7 +25949,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23404,7 +25970,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23416,7 +25982,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "getWeaponHitLocMultiplier",
     desc: "Returns the weapon's multiplier for the specified hit location.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/getweaponhitlocmultiplier.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/getweaponhitlocmultiplier.htm)",
-    example: "hitloc = \"torso_upper\" dmg = getWeaponHitLocMultiplier(weaponName, hitloc);",
+    example: "hitloc = \"torso_upper\"\ndmg = getWeaponHitLocMultiplier(weaponName, hitloc);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -23425,7 +25991,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23433,7 +25999,7 @@ defs.push(new CodFunction({
         },
         {
             name: "hitloc",
-            desc: ": (string) The hit location e.g. head, helmet or neck",
+            desc: "The hit location, e.g., head, helmet or neck",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23445,8 +26011,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "getWeaponItemAmmo",
     desc: "Returns the ammo count of a weapon entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/getweaponitemammo.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/getweaponitemammo.htm)",
-    example: "ent = spawn(\"weapon_kar98k_mp\", origin); ammo = ent getWeaponItemAmmo();",
-    callOn: "<entity> An entity",
+    example: "ent = spawn(\"weapon_kar98k_mp\", origin);\nammo = ent getWeaponItemAmmo();",
+    callOn: "<entity> A weapon entity",
     returnType: "",
     module: "Weapons",
     supportedAt: "",
@@ -23454,7 +26020,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A weapon entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23466,8 +26032,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "getWeaponItemClipAmmo",
     desc: "Returns the clip ammo count of a weapon entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/getweaponitemclipammo.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/getweaponitemclipammo.htm)",
-    example: "ent = spawn(\"weapon_kar98k_mp\", origin); clip = ent getWeaponItemClipAmmo();",
-    callOn: "<entity> An entity",
+    example: "ent = spawn(\"weapon_kar98k_mp\", origin);\nclip = ent getWeaponItemClipAmmo();",
+    callOn: "<entity> A weapon entity",
     returnType: "",
     module: "Weapons",
     supportedAt: "",
@@ -23475,7 +26041,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A weapon entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23496,7 +26062,28 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getWeaponMeleeDamage",
+    desc: "Returns the weapon's melee (bash) damage.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/getweaponmeleedamage.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/getweaponmeleedamage.htm)",
+    example: "meleeDamage = getWeaponMeleeDamage(weaponName);",
+    callOn: "",
+    returnType: "",
+    module: "Weapons",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23517,7 +26104,28 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "getWeaponMoveSpeedScale",
+    desc: "Returns the weapon's move-speed scale (float).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/getweaponmovespeedscale.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/getweaponmovespeedscale.htm)",
+    example: "scale = getWeaponMoveSpeedScale(weaponName);",
+    callOn: "",
+    returnType: "",
+    module: "Weapons",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23538,7 +26146,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23559,7 +26167,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23580,7 +26188,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23601,7 +26209,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23622,7 +26230,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23640,8 +26248,7 @@ defs.push(new CodFunction({
     module: "Weapons",
     supportedAt: "",
     games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-    ]
+    parameters: []
 }));
 
 defs.push(new CodFunction({
@@ -23656,7 +26263,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name of the new default weapon",
+            desc: "The weapon name of the new default weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23668,7 +26275,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponClipSize",
     desc: "Set new clip size for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponclipsize.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponclipsize.htm)",
-    example: "clipSize = 20; setWeaponClipSize(weaponName, clipSize);",
+    example: "clipSize = 20;\nsetWeaponClipSize(weaponName, clipSize);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -23677,7 +26284,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23686,7 +26293,7 @@ defs.push(new CodFunction({
         {
             name: "clipSize",
             desc: "New clip size to set",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23706,7 +26313,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23735,7 +26342,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23753,38 +26360,9 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
-    name: "setWeaponMeleeDamage",
-    desc: "Set new melee damage for the given weapon (on the server side).\n\n*Note:* the libcod doc page labels this `setWeaponDamageMelee`, but the engine registers it as `setWeaponMeleeDamage` — this is the name to call.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweapondamagemelee.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweapondamagemelee.htm)",
-    example: "setWeaponMeleeDamage(weaponName, dmg);",
-    callOn: "",
-    returnType: "",
-    module: "Weapons",
-    supportedAt: "",
-    games: ['CoD2 MP + zk_libcod'],
-    parameters: [
-        {
-            name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
-            type: "string",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        },
-        {
-            name: "dmg",
-            desc: "New melee damage to set",
-            type: "",
-            isOptional: false,
-            isVariableLength: false,
-            isCallOn: false
-        }
-    ]
-}));
-
-defs.push(new CodFunction({
     name: "setWeaponFireTime",
     desc: "Set new fire time for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponfiretime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponfiretime.htm)",
-    example: "fireTime = 100; setWeaponFireTime(weaponName, fireTime);",
+    example: "fireTime = 100;\nsetWeaponFireTime(weaponName, fireTime);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -23793,7 +26371,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23802,7 +26380,7 @@ defs.push(new CodFunction({
         {
             name: "fireTime",
             desc: "New fire time to set in ms",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23813,7 +26391,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponFuseTime",
     desc: "Set new fuse time for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponfusetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponfusetime.htm)",
-    example: "fuseTime = 100; setWeaponFuseTime(weaponName, fuseTime);",
+    example: "fuseTime = 100;\nsetWeaponFuseTime(weaponName, fuseTime);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -23822,7 +26400,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23831,7 +26409,7 @@ defs.push(new CodFunction({
         {
             name: "fuseTime",
             desc: "New fuse time to set in ms",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23842,7 +26420,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponHitLocMultiplier",
     desc: "Set new multiplier for the specified hit location for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponhitlocmultiplier.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponhitlocmultiplier.htm)",
-    example: "multiplier = 3; hitloc = \"head\"; setWeaponHitLocMultiplier(weaponName, hitloc, multiplier);",
+    example: "multiplier = 3;\nhitloc = \"head\";\nsetWeaponHitLocMultiplier(weaponName, hitloc, multiplier);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -23851,7 +26429,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23859,7 +26437,7 @@ defs.push(new CodFunction({
         },
         {
             name: "hitloc",
-            desc: ": (string) The hit location, e.g., head, helmet or neck",
+            desc: "The hit location, e.g., head, helmet or neck",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23868,7 +26446,7 @@ defs.push(new CodFunction({
         {
             name: "multiplier",
             desc: "New multiplier to set",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23879,8 +26457,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponItemAmmo",
     desc: "Sets the ammo count for a weapon entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponitemammo.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponitemammo.htm)",
-    example: "ammo = 10; ent = spawn(\"weapon_kar98k_mp\", origin); // Precached weapon ent setWeaponItemAmmo(ammo);",
-    callOn: "<entity> An entity",
+    example: "ammo = 10;\nent = spawn(\"weapon_kar98k_mp\", origin); // Precached weapon\nent setWeaponItemAmmo(ammo);",
+    callOn: "<entity> A weapon entity",
     returnType: "",
     module: "Weapons",
     supportedAt: "",
@@ -23888,7 +26466,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A weapon entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23897,7 +26475,7 @@ defs.push(new CodFunction({
         {
             name: "ammoCount",
             desc: "New ammo count to set",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23908,8 +26486,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponItemClipAmmo",
     desc: "Sets the clip ammo count for a weapon entity.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponitemclipammo.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponitemclipammo.htm)",
-    example: "clip = 5; ent = spawn(\"weapon_kar98k_mp\", origin); // Precached weapon ent setWeaponItemClipAmmo(clip);",
-    callOn: "<entity> An entity",
+    example: "clip = 5;\nent = spawn(\"weapon_kar98k_mp\", origin); // Precached weapon\nent setWeaponItemClipAmmo(clip);",
+    callOn: "<entity> A weapon entity",
     returnType: "",
     module: "Weapons",
     supportedAt: "",
@@ -23917,7 +26495,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "A weapon entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -23926,7 +26504,7 @@ defs.push(new CodFunction({
         {
             name: "clipAmmoCount",
             desc: "New clip ammo count to set",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23937,7 +26515,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponMaxAmmo",
     desc: "Set new maximum ammo for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponmaxammo.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponmaxammo.htm)",
-    example: "maxammo = 999; setWeaponMaxAmmo(weaponName, maxammo);",
+    example: "maxammo = 999;\nsetWeaponMaxAmmo(weaponName, maxammo);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -23946,7 +26524,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23964,9 +26542,9 @@ defs.push(new CodFunction({
 }));
 
 defs.push(new CodFunction({
-    name: "setWeaponMeleeTime",
-    desc: "Set new melee time for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponmeleetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponmeleetime.htm)",
-    example: "meleeTime = 100; setWeaponMeleeTime(weaponName, meleeTime);",
+    name: "setWeaponMeleeDamage",
+    desc: "Set new melee (bash) damage for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponmeleedamage.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponmeleedamage.htm)",
+    example: "setWeaponMeleeDamage(weaponName, 200);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -23975,7 +26553,36 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "meleeDamage",
+            desc: "New melee damage to set",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setWeaponMeleeTime",
+    desc: "Set new melee time for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponmeleetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponmeleetime.htm)",
+    example: "meleeTime = 100;\nsetWeaponMeleeTime(weaponName, meleeTime);",
+    callOn: "",
+    returnType: "",
+    module: "Weapons",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -23984,7 +26591,36 @@ defs.push(new CodFunction({
         {
             name: "meleeTime",
             desc: "New melee time to set in ms",
-            type: "int",
+            type: "",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        }
+    ]
+}));
+
+defs.push(new CodFunction({
+    name: "setWeaponMoveSpeedScale",
+    desc: "Set the move-speed scale for the given weapon (on the server side). This scales a player's movement speed while holding the weapon.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponmovespeedscale.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponmovespeedscale.htm)",
+    example: "setWeaponMoveSpeedScale(weaponName, 1.5);",
+    callOn: "",
+    returnType: "",
+    module: "Weapons",
+    supportedAt: "",
+    games: ['CoD2 MP + zk_libcod'],
+    parameters: [
+        {
+            name: "weaponName",
+            desc: "The weapon name for this weapon",
+            type: "string",
+            isOptional: false,
+            isVariableLength: false,
+            isCallOn: false
+        },
+        {
+            name: "scale",
+            desc: "New move-speed scale",
+            type: "float",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -23995,7 +26631,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponRaiseTime",
     desc: "Set new raise time for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponraisetime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponraisetime.htm)",
-    example: "raiseTime = 100; setWeaponRaiseTime(weaponName, raiseTime);",
+    example: "raiseTime = 100;\nsetWeaponRaiseTime(weaponName, raiseTime);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -24004,7 +26640,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -24013,7 +26649,7 @@ defs.push(new CodFunction({
         {
             name: "raiseTime",
             desc: "New raise time to set in ms",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -24024,7 +26660,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponReloadEmptyTime",
     desc: "Set empty reload time for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponreloademptytime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponreloademptytime.htm)",
-    example: "emptyReloadTime = 50; setWeaponReloadEmptyTime(weaponName, emptyReloadTime);",
+    example: "emptyReloadTime = 50;\nsetWeaponReloadEmptyTime(weaponName, emptyReloadTime);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -24033,7 +26669,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -24042,7 +26678,7 @@ defs.push(new CodFunction({
         {
             name: "emptyReloadTime",
             desc: "New empty reload time in ms",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -24053,7 +26689,7 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "setWeaponReloadTime",
     desc: "Set new reload time for the given weapon (on the server side).\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/setweaponreloadtime.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/setweaponreloadtime.htm)",
-    example: "reloadTime = 100; setWeaponReloadTime(weaponName, reloadTime);",
+    example: "reloadTime = 100;\nsetWeaponReloadTime(weaponName, reloadTime);",
     callOn: "",
     returnType: "",
     module: "Weapons",
@@ -24062,7 +26698,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "weaponName",
-            desc: ": (string) The weapon name for this weapon",
+            desc: "The weapon name for this weapon",
             type: "string",
             isOptional: false,
             isVariableLength: false,
@@ -24071,7 +26707,7 @@ defs.push(new CodFunction({
         {
             name: "reloadTime",
             desc: "New reload time to set in ms",
-            type: "int",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -24082,8 +26718,8 @@ defs.push(new CodFunction({
 defs.push(new CodFunction({
     name: "spawnGrenade",
     desc: "Spawns a new grenade and returns a reference to the grenade.\n\n[📖 libcod doc](https://github.com/ibuddieat/zk_libcod/blob/master/doc/script_reference/libcod/weapons/spawngrenade.htm) · [🌐 ibuddie.at](https://www.ibuddie.at/libcod/libcod/weapons/spawngrenade.htm)",
-    example: "//attacker = spawn(\"script_origin\", (0, 0, 0)); // world as attacker attacker = self; origin = self getTagOrigin(\"tag_weapon_right\"); dir = anglesToForward(self getPlayerAngles()); velocity = maps\\mp\\_utility::vectorScale(dir, 512); fuseTime = 3; grenade = attacker spawnGrenade(\"frag_grenade_german_mp\", origin, dir, velocity, fuseTime);",
-    callOn: "<entity> An entity",
+    example: "//attacker = spawn(\"script_origin\", (0, 0, 0)); // world as attacker\nattacker = self;\norigin = self getTagOrigin(\"tag_weapon_right\");\ndir = anglesToForward(self getPlayerAngles());\nvelocity = maps\\mp\\_utility::vectorScale(dir, 512);\nfuseTime = 3;\ngrenade = attacker spawnGrenade(\"frag_grenade_german_mp\", origin, dir, velocity, fuseTime);",
+    callOn: "<entity> The attacking entity",
     returnType: "",
     module: "Weapons",
     supportedAt: "",
@@ -24091,7 +26727,7 @@ defs.push(new CodFunction({
     parameters: [
         {
             name: "entity",
-            desc: "An entity",
+            desc: "The attacking entity",
             type: "",
             isOptional: false,
             isVariableLength: false,
@@ -24100,7 +26736,7 @@ defs.push(new CodFunction({
         {
             name: "weapon",
             desc: "The name of the weapon item to spawn (constant string)",
-            type: "string",
+            type: "",
             isOptional: false,
             isVariableLength: false,
             isCallOn: false
@@ -24139,7 +26775,6 @@ defs.push(new CodFunction({
         }
     ]
 }));
-
 
 
 // =============================================================================

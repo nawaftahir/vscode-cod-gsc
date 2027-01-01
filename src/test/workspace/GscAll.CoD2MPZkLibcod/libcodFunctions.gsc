@@ -45,17 +45,18 @@ main()
     self setCullFogForPlayer(1, 1, 1, 1, 1, 1);
     self setExpFogForPlayer(1, 1, 1, 1, 1);
 
-    // ---- Entity (26 functions) ----
+    // ---- Entity (27 functions) ----
     self addEntityVelocity(1);
-    self disablebounce();
+    self disableBounce();
     self disableGravity();
-    self enableBounce(1, 1);
-    self enableGravity(1, 1);
+    self enableBounce();
+    self enableGravity();
     self getClipmask();
     self getContents();
     self getEntityVelocity();
     self getItemQuantity();
     self getMaxEntityVelocity();
+    self getTags();
     self getVmax();
     self getVmin();
     self hasTag(1);
@@ -79,12 +80,53 @@ main()
     execute_async_create(1);
     execute_async_create_nosave(1);
 
+    // ---- Graph (29 functions) ----
+    graphAddEdge(1, 1, 1);
+    graphAddNode(1, 1);
+    graphAutodiscover(1, 1);
+    graphAutodiscoverEx(1, 1);
+    graphCreate();
+    graphFindClosestEdge(1, 1);
+    graphFindClosestNode(1, 1);
+    graphFindPath(1, 1, 1);
+    graphGetAllEdges(1);
+    graphGetAllNodes(1);
+    graphGetEdgeCount(1);
+    graphGetEdgeProperties(1, 1, 1);
+    graphGetNodeCount(1);
+    graphGetNodeIdsAccessibleFrom(1, 1);
+    graphGetNodeIdsAccessibleTo(1, 1);
+    graphGetNodeOrigin(1, 1);
+    graphGetNodeProperties(1, 1);
+    graphGetStats(1);
+    graphLoad(1);
+    graphPrecomputePathsToNode(1, 1);
+    graphRemove(1);
+    graphRemoveAll();
+    graphRemoveEdge(1, 1, 1);
+    graphRemoveNode(1, 1);
+    graphSave(1, 1);
+    graphSetEdgeCost(1, 1, 1, 1);
+    graphSetEdgeType(1, 1, 1, 1);
+    graphSetNodeOrigin(1, 1, 1);
+    graphSetNodeType(1, 1, 1);
+
     // ---- HUD (2 functions) ----
     self getClientHudElemCount();
     obituary(1, 1, 1, 1);
 
+    // ---- JSON (8 functions) ----
+    json_async_done();
+    json_async_result(1);
+    json_load(1);
+    json_load_async(1);
+    json_parse(1);
+    json_save(1, 1);
+    json_save_async(1, 1);
+    json_stringify(1);
+
     // ---- Level (8 functions) ----
-    getEntityCount(1);
+    getEntityCount();
     getMovers();
     getNumberOfStaticModels();
     getSavePersist();
@@ -136,6 +178,16 @@ main()
     mysql_reuse_connection();
     mysql_store_result(1);
 
+    // ---- Network (8 functions) ----
+    http_fetch(1, 1, 1, 1, 1, 1, 1);
+    httpFetch(1, 1, 1, 1, 1, 1, 1);
+    websocket_close(1);
+    websocket_connect(1, 1, 1, 1, 1, 1);
+    websocket_sendText(1, 1);
+    webSocketClose(1);
+    webSocketConnect(1, 1, 1, 1, 1, 1);
+    webSocketSendText(1, 1);
+
     // ---- Objective (5 functions) ----
     self objective_player_add(1, 1);
     self objective_player_delete(1);
@@ -143,7 +195,7 @@ main()
     self objective_player_position(1, 1);
     self objective_player_state(1, 1);
 
-    // ---- Player (122 functions) ----
+    // ---- Player (146 functions) ----
     self addEntToSnapshots(1);
     self addVelocity(1);
     self aimButtonPressed();
@@ -155,7 +207,7 @@ main()
     self disableBulletDrop();
     self disableBulletImpacts();
     self disableEarthquakes();
-    self disableItemPickup(1);
+    self disableItemPickup();
     self disableTalkerIcon(1);
     self earthquakeForPlayer(1, 1, 1, 1);
     self enableBulletDrop();
@@ -164,12 +216,15 @@ main()
     self enableItemPickup();
     self enableTalkerIcon(1);
     self executeClientCommand(1);
-    self forceShot(1);
+    self forceShot();
     self forwardButtonPressed();
     self fragButtonPressed();
     self getAddressType();
+    self getAuthorizationStatus();
     self getBulletMask();
+    self getCDKeyHash();
     self getClientConnectState();
+    self getCod2xProtocol();
     self getCollisionTeam();
     self getCookTime();
     self getCurrentWeaponAmmo();
@@ -179,6 +234,7 @@ main()
     self getFps();
     self getGravity();
     self getGroundEntity();
+    self getHWID();
     self getInactivityTime();
     self getIP();
     self getJumpSlowdownTimer();
@@ -187,7 +243,17 @@ main()
     self getLastMsg();
     self getNumberOfEntsInSnapshot();
     self getPing();
+    self getPlayerNameMode();
     self getPlayerstateFlags();
+    self getPlayerWeaponDamage(1);
+    self getPlayerWeaponFireTime(1);
+    self getPlayerWeaponFuseTime(1);
+    self getPlayerWeaponMeleeDamage(1);
+    self getPlayerWeaponMeleeTime(1);
+    self getPlayerWeaponMoveSpeedScale(1);
+    self getPlayerWeaponRaiseTime(1);
+    self getPlayerWeaponReloadEmptyTime(1);
+    self getPlayerWeaponReloadTime(1);
     self getProtocol();
     self getProtocolString();
     self getServerCommandQueueSize();
@@ -209,7 +275,7 @@ main()
     self isMantling();
     self isMeleeing();
     self isOnLadder();
-    self isRechambering(1);
+    self isRechambering();
     self isReloading();
     self isShellShocked();
     self isThrowingGrenade();
@@ -220,7 +286,7 @@ main()
     self leanRightButtonPressed();
     self leftButtonPressed();
     self lookAtKiller(1, 1);
-    self noclip(1);
+    self noClip(1);
     self overrideContents(1);
     self processClientCommand();
     self processClientUserinfoChange();
@@ -255,6 +321,16 @@ main()
     self setNorthYawForPlayer(1);
     self setOriginAndAngles(1, 1);
     self setPing(1);
+    self setPlayerNameMode(1);
+    self setPlayerWeaponDamage(1, 1);
+    self setPlayerWeaponFireTime(1, 1);
+    self setPlayerWeaponFuseTime(1, 1);
+    self setPlayerWeaponMeleeDamage(1, 1);
+    self setPlayerWeaponMeleeTime(1, 1);
+    self setPlayerWeaponMoveSpeedScale(1, 1);
+    self setPlayerWeaponRaiseTime(1, 1);
+    self setPlayerWeaponReloadEmptyTime(1, 1);
+    self setPlayerWeaponReloadTime(1, 1);
     self setProneStepSize(1);
     self setRechambering(1);
     self setSpeed(1);
@@ -285,8 +361,29 @@ main()
     self stopSoundFile();
     self unmuteClient(1);
 
-    // ---- System (37 functions) ----
+    // ---- String (20 functions) ----
     chr(1);
+    collapseColors(1);
+    endsWith(1, 1);
+    fromHex(1);
+    getAscii(1);
+    isStringAlpha(1);
+    isStringFloat(1);
+    isStringInt(1);
+    makeClientLocalizedString(1);
+    makeLocalizedString(1);
+    makeString(1);
+    ord(1);
+    sha256(1);
+    startsWith(1, 1);
+    strCompareConstant(1, 1);
+    stripColors(1);
+    strReplace(1, 1, 1);
+    toHex(1);
+    toUpper(1);
+    trim(1);
+
+    // ---- System (28 functions) ----
     error(1);
     executeCommand(1);
     file_exists(1);
@@ -294,8 +391,6 @@ main()
     file_unlink(1);
     findConfigStringIndex(1, 1, 1);
     findConfigStringIndexOriginal(1, 1, 1, 1);
-    fromHex(1);
-    getAscii(1);
     getConfigString(1);
     getCvarFlags(1);
     getLastTestClientNumber();
@@ -309,20 +404,14 @@ main()
     kick(1);
     loadDir(1, 1);
     logPrintConsole(1);
-    makeClientLocalizedString(1);
-    makeLocalizedString(1);
-    makeString(1);
-    ord(1);
-    printf(1, 1);
+    printf(1);
     processRemoteCommand();
     sendCommandToClient(1, 1);
     sendPacket(1, 1);
     setConfigString(1, 1);
     setConsolePrefix(1);
-    sprintf(1, 1);
+    sprintf(1);
     system(1);
-    toHex(1);
-    toUpper(1);
 
     // ---- Trace (3 functions) ----
     bulletTrace(1, 1, 1, 1);
@@ -337,7 +426,7 @@ main()
     self stopUseTurret();
     self useTurret(1);
 
-    // ---- Weapons (37 functions) ----
+    // ---- Weapons (39 functions) ----
     self addGrenadeFuseTime(1);
     self getGrenadeFuseTime();
     getLoadedWeapons();
@@ -353,6 +442,7 @@ main()
     getWeaponMaxAmmo(1);
     getWeaponMeleeDamage(1);
     getWeaponMeleeTime(1);
+    getWeaponMoveSpeedScale(1);
     getWeaponRaiseTime(1);
     getWeaponReloadEmptyTime(1);
     getWeaponReloadTime(1);
@@ -371,8 +461,10 @@ main()
     setWeaponMaxAmmo(1, 1);
     setWeaponMeleeDamage(1, 1);
     setWeaponMeleeTime(1, 1);
+    setWeaponMoveSpeedScale(1, 1);
     setWeaponRaiseTime(1, 1);
     setWeaponReloadEmptyTime(1, 1);
     setWeaponReloadTime(1, 1);
     self spawnGrenade(1, 1);
+
 }
