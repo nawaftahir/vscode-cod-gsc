@@ -245,9 +245,9 @@ export class GscWorkspaceFileData {
         if (excludePaths.length === 0) {
             return false;
         }
-        const normalized = relativePath.replace(/\\/g, '/').replace(/^\.?\//, '');
+        const normalized = this.normalizePath(relativePath);
         for (const rawPattern of excludePaths) {
-            const pattern = rawPattern.trim().replace(/\\/g, '/').replace(/^\.?\//, '');
+            const pattern = this.normalizePath(rawPattern.trim());
             if (pattern.length === 0) {
                 continue;
             }
@@ -271,6 +271,23 @@ export class GscWorkspaceFileData {
             }
         }
         return false;
+    }
+
+    private static normalizePath(p: string): string {
+        return p.replace(/\\/g, '/').replace(/^\.?\//, '');
+    }
+
+    // True for patterns that cover everything below a folder: "a/**", "a/" or a bare "a"
+    public static isRecursivePattern(rawPattern: string): boolean {
+        const pattern = this.normalizePath(rawPattern.trim());
+        return !pattern.startsWith('!') &&
+            (/(^|\/)(\*\*)?$/.test(pattern) || (!/[*?[{]/.test(pattern) && !pattern.toLowerCase().endsWith('.gsc')));
+    }
+
+    // True if the first folder in the pattern (after any "**/") is exactly this name
+    public static patternStartsWithFolder(rawPattern: string, folderName: string): boolean {
+        const first = this.normalizePath(rawPattern.trim()).replace(/^(\*\*\/)+/, '').split('/')[0];
+        return first.toLowerCase() === folderName.toLowerCase();
     }
 
 

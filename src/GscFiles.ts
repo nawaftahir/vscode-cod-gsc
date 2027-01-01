@@ -80,28 +80,19 @@ export class GscFiles {
 
 
 
-    /**
-     * Get parsed file data from cache, opened document or file on disk.
-     * If the file is in cache memory, the cached data is returned unless forceParsing is true.
-     * If the file is not cached or forceParsing is true, the file is parsed and saved into cache.
-     * If the file is not part of workspace, it is just parsed and not cached.
-     * @param fileUri Uri of the file to get.
-     * @param forceParsing If true, the file is parsed even if it is already in cache.
-     * @param doParseNotify
-     * @returns 
-     */
     /*
      * Check whether a URI is excluded by gsc.excludePaths.
-     * Tests the folder-relative path as well as paths prefixed with the workspace
-     * folder's name and directory basename so workspace-level rules still match
-     * files inside multi-root folders.
+     * In a multi-root workspace a pattern may also start with the folder's own name.
      */
-    public static isUriExcluded(fileUri: vscode.Uri, workspaceFolder?: vscode.WorkspaceFolder): boolean {
+    public static isUriExcluded(fileUri: vscode.Uri, workspaceFolder?: vscode.WorkspaceFolder, recursivePatternsOnly = false): boolean {
         const ws = workspaceFolder ?? vscode.workspace.getWorkspaceFolder(fileUri);
         if (!ws) {
             return false;
         }
-        const excludePaths = GscConfig.getExcludePaths(ws.uri);
+        let excludePaths = GscConfig.getExcludePaths(ws.uri);
+        if (recursivePatternsOnly) {
+            excludePaths = excludePaths.filter(p => GscWorkspaceFileData.isRecursivePattern(p));
+        }
         if (excludePaths.length === 0) {
             return false;
         }
@@ -114,23 +105,29 @@ export class GscFiles {
         if (GscWorkspaceFileData.isFileExcluded(relativePath, excludePaths)) {
             return true;
         }
-        if (GscWorkspaceFileData.isFileExcluded(`${ws.name}/${relativePath}`, excludePaths)) {
-            return true;
+        if ((vscode.workspace.workspaceFolders?.length ?? 0) < 2) {
+            return false;
         }
-        const folderBase = path.basename(ws.uri.fsPath);
-        if (folderBase && folderBase !== ws.name && GscWorkspaceFileData.isFileExcluded(`${folderBase}/${relativePath}`, excludePaths)) {
-            return true;
-        }
-        return false;
+        return [ws.name, path.basename(ws.uri.fsPath)].some(name =>
+            GscWorkspaceFileData.isFileExcluded(`${name}/${relativePath}`, excludePaths.filter(p => GscWorkspaceFileData.patternStartsWithFolder(p, name)))
+        );
     }
 
-    // Only skip a whole directory when files at multiple nesting depths are all excluded
+    // A directory can be skipped only by a pattern that covers everything below it
     public static isDirectoryExcluded(dirUri: vscode.Uri, workspaceFolder?: vscode.WorkspaceFolder): boolean {
-        return this.isUriExcluded(vscode.Uri.joinPath(dirUri, '__gsc_exclude_probe__.gsc'), workspaceFolder) &&
-            this.isUriExcluded(vscode.Uri.joinPath(dirUri, '__gsc_probe_a__', '__gsc_exclude_probe__.gsc'), workspaceFolder) &&
-            this.isUriExcluded(vscode.Uri.joinPath(dirUri, '__gsc_probe_a__', '__gsc_probe_b__', '__gsc_exclude_probe__.gsc'), workspaceFolder);
+        return this.isUriExcluded(vscode.Uri.joinPath(dirUri, 'x.gsc'), workspaceFolder, true);
     }
 
+    /**
+     * Get parsed file data from cache, opened document or file on disk.
+     * If the file is in cache memory, the cached data is returned unless forceParsing is true.
+     * If the file is not cached or forceParsing is true, the file is parsed and saved into cache.
+     * If the file is not part of workspace, it is just parsed and not cached.
+     * @param fileUri Uri of the file to get.
+     * @param forceParsing If true, the file is parsed even if it is already in cache.
+     * @param doParseNotify
+     * @returns
+     */
     public static async getFileData(fileUri: vscode.Uri, forceParsing: boolean = false, reason: string): Promise<GscFile>  {
         
         const workspaceFolder = vscode.workspace.getWorkspaceFolder(fileUri);

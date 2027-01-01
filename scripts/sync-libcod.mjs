@@ -437,14 +437,9 @@ function resolveZkRepo(args) {
     if (idx >= 0 && args[idx + 1]) {
         return path.resolve(args[idx + 1]);
     }
-    const candidates = [
-        '/tmp/mcp-wsl/repos/ibuddieat__zk_libcod',
-        path.resolve(REPO_ROOT, '../../Refrences/zk_libcod'),
-    ];
-    for (const c of candidates) {
-        if (fs.existsSync(path.join(c, 'doc/script_reference/libcod'))) {
-            return c;
-        }
+    const local = path.resolve(REPO_ROOT, '../../Refrences/zk_libcod');
+    if (fs.existsSync(path.join(local, 'doc/script_reference/libcod'))) {
+        return local;
     }
     throw new Error('zk_libcod repo not found; pass --repo <path>');
 }

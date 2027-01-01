@@ -86,6 +86,33 @@ suite('GscExcludePaths', () => {
 
             GscConfig.getExcludePaths = () => ['scripts/**'];
             assert.strictEqual(GscFiles.isDirectoryExcluded(scriptsDir, wsFolder), true);
+
+            // File patterns must never skip a whole folder
+            GscConfig.getExcludePaths = () => ['**/_*.gsc', '**/*_*.gsc', '**/_*'];
+            assert.strictEqual(GscFiles.isDirectoryExcluded(wsFolder.uri, wsFolder), false);
+        } finally {
+            GscConfig.getExcludePaths = origGetExcludePaths;
+        }
+    });
+
+
+    test('isUriExcluded - only patterns naming the workspace folder match its name', () => {
+        const wsUri = tests.filePathToUri('GscExcludePaths');
+        const wsFolder = vscode.workspace.getWorkspaceFolder(wsUri);
+        assert.ok(wsFolder, 'Expected GscExcludePaths workspace folder');
+        const file = vscode.Uri.joinPath(wsFolder.uri, 'maps', 'main.gsc');
+        const rootFile = vscode.Uri.joinPath(wsFolder.uri, '_x.gsc');
+
+        const origGetExcludePaths = GscConfig.getExcludePaths;
+        try {
+            for (const pattern of ['**/GscExcludePaths/**', 'GscExcludePaths', 'GscExcludePaths/maps/**']) {
+                GscConfig.getExcludePaths = () => [pattern];
+                assert.strictEqual(GscFiles.isUriExcluded(file, wsFolder), true, pattern);
+            }
+            GscConfig.getExcludePaths = () => ['!maps/**'];
+            assert.strictEqual(GscFiles.isUriExcluded(file, wsFolder), false);
+            GscConfig.getExcludePaths = () => ['*/_x.gsc'];
+            assert.strictEqual(GscFiles.isUriExcluded(rootFile, wsFolder), false);
         } finally {
             GscConfig.getExcludePaths = origGetExcludePaths;
         }
