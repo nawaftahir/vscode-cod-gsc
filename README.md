@@ -439,7 +439,7 @@ In future version it will allow to change settings more interactively.
     - Function definitions
       - CoD2 SP
       - CoD2 MP
-      - CoD2 MP + zk_libcod (up to commit 58b8b07 from 2026-05-03)
+      - CoD2 MP + zk_libcod (up to commit 69113b7 from 2026-12-25)
       - CoD2 MP + CoD2x (up to commit d8c5469 from 2026-04-07)
 - Diagnostics (errors and warnings)
   - Syntax error

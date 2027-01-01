@@ -4,15 +4,19 @@ All notable changes to the "gsc" extension will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
-## [Unreleased]
-- Added a document formatter for GSC files — **Format Document** (`Shift+Alt+F`) and **Format Selection** (`Ctrl+K Ctrl+F`): fixes indentation (incl. braceless bodies, switch/case, multi-line continuations and developer blocks), normalizes spacing around operators, keywords and commas, and removes blank lines at block edges. Brace style is configurable via `gsc.formatting.braceStyle` (`Allman` default / `K&R` / `Preserve`). Only whitespace is ever changed — comments (including stacked `//` and commented-out code), string contents, localized strings (`&"..."`) and manual column alignment are preserved.
-- Updated `CoD2 MP + zk_libcod` definitions to 409 functions across 23 modules (adding `Graph`, `JSON`, `Network`, `String`, plus additions to `Player`, `Weapons`, `Entity`, and CoD2x-compatible network aliases), deduplicated overridden stock definitions in completions, and added `scripts/sync-libcod.mjs` for repeatable upstream syncing.
-- Added `SignatureHelpProvider` (triggered on `(` and `,` for built-in, `zk_libcod`, `CoD2x`, and user-defined functions), `DocumentSymbolProvider` (Outline, Breadcrumbs, `Ctrl+Shift+O`), `WorkspaceSymbolProvider` (`Ctrl+T`), and `FoldingRangeProvider` (braced blocks, `/# ... #/` developer blocks, `//#region`, comment blocks, and `#include` groups).
-- Fixed `gsc.excludePaths` matching in multi-root workspaces (including workspace folder names and basenames), skipped whole excluded folders during startup scans, normalized backslash/bare-folder patterns, cleared diagnostics on eviction, avoided semantic-token stalls on excluded files, and filtered excluded files out of completion and quick-fix file searches.
-- Optimized extension startup and diagnostics: indexed built-in functions for O(1) lookups, replaced quadratic duplicate `#include` checks with a `Map`, skipped re-parsing unchanged files via content hashing, prioritized open editors on startup, skipped `stat()` on non-GSC change events, and added dependency-aware incremental diagnostics for `#include` and external `path::func` callers.
-- Fixed `#include` / `#using_animtree` TextMate grammar typos in `syntaxes/gsc.tmLanguage.json`, reused a single `TextEditorDecorationType` in `GscSemanticTokensProvider` (preventing decoration leaks on replaced files), and registered `GscCodeActionProvider` in `context.subscriptions`.
-- Updated dependencies and CI to Node 24 LTS, added `test:stable` and `package` scripts, and added a GitHub Actions workflow to build and attach `.vsix` packages on `v*` releases.
+## [1.1.0] - 2027-01-01
+- Added a document formatter for GSC files: **Format Document** (`Shift+Alt+F`) and **Format Selection** (`Ctrl+K Ctrl+F`). It fixes indentation, spacing and extra blank lines, and only ever changes whitespace. Comments, strings and manual column alignment are kept.
+- Added `gsc.formatting.braceStyle` setting for the formatter: `Allman` (default), `K&R` or `Preserve`.
+- Added signature help: parameters are shown while typing a call, for built-in, zk_libcod, CoD2x and your own functions.
+- Added symbols: Outline, Breadcrumbs, go to symbol in file (`Ctrl+Shift+O`) and in workspace (`Ctrl+T`).
+- Added code folding for braces, developer blocks `/# #/`, comments, `#include` groups and `//#region`.
+- Updated `CoD2 MP + zk_libcod` to 409 functions across 23 modules, including the new Graph, JSON, Network and String modules. Tracks zk_libcod up to commit `69113b7` (2026-12-25).
+- Improved speed of startup, function lookups and error diagnostics. Unchanged files are no longer parsed again.
+- Improved `gsc.excludePaths`: accepts backslashes and plain folder names, a whole workspace folder can be excluded by its name, and excluded files no longer appear in completion and quick fixes.
 - Fixed `<<=` and `>>=` being reported as syntax errors.
+- Fixed zk_libcod and CoD2x functions being suggested twice when they replace a stock function.
+- Fixed syntax highlighting of `#include` and `#using_animtree`.
+- Fixed semi-transparent code staying after a file is no longer replaced by another file.
 
 ## [1.0.0] - 2026-05-22
 - Added new game variant `CoD2 MP + zk_libcod` for projects targeting servers running [zk_libcod](https://github.com/ibuddieat/zk_libcod). The variant inherits all stock CoD2 MP functions and adds 326 libcod-specific functions across 19 modules (Animation, Bots, Damage, Debug, Effects, Entity, Exec, HUD, Level, Math, Memory, MySQL, Objective, Player, Sound, System, Trace, Turret, Weapons). Tracks zk_libcod up to commit `58b8b07` (2026-05-03). (by [@nawaftahir](https://github.com/nawaftahir))

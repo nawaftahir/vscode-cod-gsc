@@ -90,6 +90,37 @@
         </ul>
     </div>
 
+    <div ${VERSION_1.1.0}>
+        <h2>Version [1.1.0] - 2027-01-01</h2>
+
+        <h3>GSC formatter</h3>
+        <p>
+            Run <b>Format Document</b> (<code>Shift+Alt+F</code>) or <b>Format Selection</b> (<code>Ctrl+K Ctrl+F</code>) to clean up indentation and spacing.<br>
+            Only whitespace is changed. The brace style can be set with <code>gsc.formatting.braceStyle</code> (Allman, K&amp;R or Preserve).
+        </p>
+
+        <h3>Signature help, symbols and folding</h3>
+        <p>
+            Function parameters are shown while typing a call.<br>
+            Functions are listed in Outline and can be searched with <code>Ctrl+Shift+O</code> (file) and <code>Ctrl+T</code> (workspace).
+        </p>
+
+        <h3>All changes:</h3>
+        <p class="lines">
+            - Added document formatter with configurable brace style
+            - Added signature help for built-in, zk_libcod, CoD2x and your own functions
+            - Added Outline, Breadcrumbs, and symbol search in file and workspace
+            - Added code folding for braces, developer blocks, comments, #include groups and //#region
+            - Updated CoD2 MP + zk_libcod to 409 functions across 23 modules (commit 69113b7 from 2026-12-25)
+            - Improved speed of startup, function lookups and error diagnostics
+            - Improved gsc.excludePaths: backslashes, plain folder names and whole workspace folders
+            - Fixed &lt;&lt;= and &gt;&gt;= being reported as syntax errors
+            - Fixed zk_libcod and CoD2x functions being suggested twice when they replace a stock function
+            - Fixed syntax highlighting of #include and #using_animtree
+            - Fixed semi-transparent code staying after a file is no longer replaced by another file
+        </p>
+    </div>
+
     <div ${VERSION_1.0.0}>
         <h2>Version [1.0.0] - 2026-05-22</h2>
 

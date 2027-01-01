@@ -50,5 +50,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$VSIX" --clobber
           else
-            gh release create "$TAG" "$VSIX" --title "$TAG" --generate-notes
+            # Release notes are this version's section of the changelog
+            awk -v h="## [${TAG#v}]" '/^## \[/ { p = index($0, h) == 1; next } p' CHANGELOG.md > notes.md
+            gh release create "$TAG" "$VSIX" --title "$TAG" --notes-file notes.md
           fi
