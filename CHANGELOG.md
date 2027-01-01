@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - Optimized extension startup and diagnostics: indexed built-in functions for O(1) lookups, replaced quadratic duplicate `#include` checks with a `Map`, skipped re-parsing unchanged files via content hashing, prioritized open editors on startup, skipped `stat()` on non-GSC change events, and added dependency-aware incremental diagnostics for `#include` and external `path::func` callers.
 - Fixed `#include` / `#using_animtree` TextMate grammar typos in `syntaxes/gsc.tmLanguage.json`, reused a single `TextEditorDecorationType` in `GscSemanticTokensProvider` (preventing decoration leaks on replaced files), and registered `GscCodeActionProvider` in `context.subscriptions`.
 - Updated dependencies and CI to Node 24 LTS, added `test:stable` and `package` scripts, and added a GitHub Actions workflow to build and attach `.vsix` packages on `v*` releases.
+- Fixed `<<=` and `>>=` being reported as syntax errors.
 
 ## [1.0.0] - 2026-05-22
 - Added new game variant `CoD2 MP + zk_libcod` for projects targeting servers running [zk_libcod](https://github.com/ibuddieat/zk_libcod). The variant inherits all stock CoD2 MP functions and adds 326 libcod-specific functions across 19 modules (Animation, Bots, Damage, Debug, Effects, Entity, Exec, HUD, Level, Math, Memory, MySQL, Objective, Player, Sound, System, Trace, Turret, Weapons). Tracks zk_libcod up to commit `58b8b07` (2026-05-03). (by [@nawaftahir](https://github.com/nawaftahir))

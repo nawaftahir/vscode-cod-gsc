@@ -505,14 +505,18 @@ export class GscFileParser {
                 case '<':
                     switch (c_next) {
                         case '=': addToken(TokenType.Operator, i, i + 2); skip = 1; continue;   // <=
-                        case '<': addToken(TokenType.Operator, i, i + 2); skip = 1; continue;   // <<
+                        case '<':
+                            if (content[i + 2] === '=') { addToken(TokenType.Assignment2, i, i + 3); skip = 2; continue; } // <<=
+                            addToken(TokenType.Operator, i, i + 2); skip = 1; continue;         // <<
                         default: addToken(TokenType.Operator, i, i + 1); continue;              // <
                     }
 
                 case '>':
                     switch (c_next) {
                         case '=': addToken(TokenType.Operator, i, i + 2); skip = 1; continue;   // >=
-                        case '>': addToken(TokenType.Operator, i, i + 2); skip = 1; continue;   // >>
+                        case '>':
+                            if (content[i + 2] === '=') { addToken(TokenType.Assignment2, i, i + 3); skip = 2; continue; } // >>=
+                            addToken(TokenType.Operator, i, i + 2); skip = 1; continue;         // >>
                         default: addToken(TokenType.Operator, i, i + 1); continue;              // >
                     }
 
