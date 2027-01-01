@@ -41,18 +41,24 @@ suite('GscFoldingRangeProvider', () => {
             '/#',                   // 2
             'debugPrint();',        // 3
             'debugStep();',         // 4
-            '#/ // end dev',        // 5
+            '#/ /* end dev */',     // 5
             '/#',                   // 6
             'inlineDebug();',       // 7
             '#/ keepMe();',         // 8
-            '}',                // 9
+            '/#',                   // 9
+            'moreDebug();',         // 10
+            '#/ /* multi',          // 11
+            'comment */',           // 12
+            '}',                // 13
         ].join('\n');
 
         const ranges = toSpecs(GscFoldingRangeProvider.getFoldingRanges(gsc));
         assert.deepStrictEqual(ranges, [
-            { start: 1, end: 8 },
+            { start: 1, end: 12 },
             { start: 2, end: 5, kind: vscode.FoldingRangeKind.Region },
             { start: 6, end: 7, kind: vscode.FoldingRangeKind.Region },
+            { start: 9, end: 10, kind: vscode.FoldingRangeKind.Region },
+            { start: 11, end: 12, kind: vscode.FoldingRangeKind.Comment },
         ]);
     });
 
@@ -82,9 +88,9 @@ suite('GscFoldingRangeProvider', () => {
             '/*',                           // 0
             ' * File header',               // 1
             ' */',                          // 2
-            '#include maps\\mp\\_utility;', // 3
-            '#include common_scripts\\x;',  // 4
-            '#include scripts\\y;',         // 5
+            '#include maps\\mp\\_utility; /* inline */', // 3
+            '#include common_scripts\\x; // note',       // 4
+            '#include scripts\\y;',                      // 5
             '',                             // 6
             '// Line 1',                    // 7
             '// Line 2',                    // 8

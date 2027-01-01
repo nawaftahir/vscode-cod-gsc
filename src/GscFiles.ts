@@ -71,6 +71,7 @@ export class GscFiles {
             clearTimeout(timer);
         }
         this.debounceTimersParse.clear();
+        this.pendingAllDiagnosticUpdateUris.clear();
         for (const timer of this.foldersWaitingForFileNotifications.values()) {
             clearTimeout(timer);
         }
@@ -178,8 +179,9 @@ export class GscFiles {
 
             if (newHash === fileData.contentHash && preloaded.content === fileData.data.content) {
                 // Keep document version in sync so semantic tokens do not stall after undo/redo
+                const versionChanged = fileData.version !== preloaded.version;
                 fileData.version = preloaded.version;
-                bParsed = true;
+                bParsed = versionChanged;
                 LoggerOutput.log("[GscFiles] Content unchanged, skipped parse", vscode.workspace.asRelativePath(fileUri));
             } else {
                 const gsc = await this.parseFile(fileUri, preloaded);
@@ -275,10 +277,10 @@ export class GscFiles {
         const openUriSet = new Set(
             vscode.workspace.textDocuments
                 .filter(d => this.isValidGscFile(d.uri.fsPath))
-                .map(d => d.uri.toString())
+                .map(d => GscFileCache.getUriId(d.uri))
         );
-        const priorityFiles = files.filter(f => openUriSet.has(f.toString()));
-        const backgroundFiles = files.filter(f => !openUriSet.has(f.toString()));
+        const priorityFiles = files.filter(f => openUriSet.has(GscFileCache.getUriId(f)));
+        const backgroundFiles = files.filter(f => !openUriSet.has(GscFileCache.getUriId(f)));
 
         if (priorityFiles.length > 0) {
             LoggerOutput.log("[GscFiles] Parsing " + priorityFiles.length + " open files first");
@@ -758,6 +760,7 @@ export class GscFiles {
 
 
     private static debounceTimersParse: Map<string, NodeJS.Timeout> = new Map();
+    private static pendingAllDiagnosticUpdateUris: Set<string> = new Set();
 
     /** Parse single file or all files, will happen after 250ms if not other call happens */
     private static parseFileAndDiagnoseDebounced(uri: vscode.Uri | undefined, doAllDiagnosticUpdate: boolean, debugText: string, debounceTime: number = 250) {
@@ -779,7 +782,11 @@ export class GscFiles {
                 }
                 this.debounceTimersParse.clear();
             }
+            this.pendingAllDiagnosticUpdateUris.clear();
         } else {
+            if (doAllDiagnosticUpdate) {
+                this.pendingAllDiagnosticUpdateUris.add(uriString);
+            }
             // Cancel previous timer, if any
             const existingTimer = this.debounceTimersParse.get(uriString);
             if (existingTimer) {
@@ -796,10 +803,11 @@ export class GscFiles {
             this.debounceTimersParse.set(uriString, setTimeout(async () => {
                 LoggerOutput.log("Debouncing done (" + debounceTime + "ms elapsed) - parse file (" + debugText + ")", vscode.workspace.asRelativePath(uri!));
                 this.debounceTimersParse.delete(uriString);
+                const shouldUpdateDependents = this.pendingAllDiagnosticUpdateUris.delete(uriString) || doAllDiagnosticUpdate;
 
                 await this.getFileData(uri, true, debugText);
 
-                if (doAllDiagnosticUpdate) {
+                if (shouldUpdateDependents) {
                     this.updateDiagnosticsForChangedFileDebounced(uri!, debugText);
                 } else {
                     const isAllDiagnosticsUpdatePlanned = this.debounceTimersDiagnostics.has("");
@@ -853,10 +861,13 @@ export class GscFiles {
                 return;
             }
 
-            // Skip excluded files early (allow deletes so cache stays clean)
-            if (type !== "delete" && this.isUriExcluded(uri)) {
-                LoggerOutput.logFile("[GscFiles] File excluded via excludePaths, ignoring " + type, vscode.workspace.asRelativePath(uri));
-                return;
+            // Skip excluded files/directories early (allow deletes so cache stays clean)
+            if (type !== "delete") {
+                const isGscPath = uri.fsPath.toLowerCase().endsWith('.gsc');
+                if (isGscPath ? this.isUriExcluded(uri) : this.isDirectoryExcluded(uri)) {
+                    LoggerOutput.logFile("[GscFiles] File excluded via excludePaths, ignoring " + type, vscode.workspace.asRelativePath(uri));
+                    return;
+                }
             }
 
             // Delete of file / directory

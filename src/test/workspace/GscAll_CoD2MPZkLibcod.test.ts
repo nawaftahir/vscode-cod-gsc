@@ -23,10 +23,21 @@ suite('GscAll.CoD2MPZkLibcod', () => {
 
 
     test('GscAll.CoD2MPZkLibcod.inheritsStockCoD2MP', () => {
-        // The variant must include both stock CoD2 MP functions and libcod additions.
+        // The variant must include both stock CoD2 MP functions and libcod additions,
+        // without duplicating stock entries overridden by zk_libcod.
         const stock = CodFunctions.getDefinitions(GscGame.CoD2MP).length;
-        const libcod = CodFunctions.getDefinitions(GscGame.CoD2MPZkLibcod).length;
-        assert.ok(libcod > stock, `libcod variant (${libcod}) should include strictly more functions than stock CoD2 MP (${stock})`);
+        const libcodDefs = CodFunctions.getDefinitions(GscGame.CoD2MPZkLibcod);
+        assert.ok(libcodDefs.length > stock, `libcod variant (${libcodDefs.length}) should include strictly more functions than stock CoD2 MP (${stock})`);
+
+        const seen = new Set<string>();
+        for (const d of libcodDefs) {
+            const key = d.name.toLowerCase() + '|' + (d.callOn !== '' ? '1' : '0');
+            assert.ok(!seen.has(key), `Duplicate definition in CoD2 MP + zk_libcod: ${d.name} (callOn=${Boolean(d.callOn)})`);
+            seen.add(key);
+        }
+        const bulletTraces = libcodDefs.filter(d => d.name.toLowerCase() === 'bullettrace');
+        assert.strictEqual(bulletTraces.length, 1);
+        assert.ok(bulletTraces[0].games.includes(GscGame.CoD2MPZkLibcod));
     });
 
 

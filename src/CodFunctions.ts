@@ -51,7 +51,27 @@ export class CodFunctions {
         this.ensureIndex();
         let cached = this.byGame.get(game);
         if (!cached) {
-            cached = defs.filter(d => CodFunctions.matchesGame(d.games, game));
+            if (game === GscGame.CoD2MPZkLibcod || game === GscGame.CoD2MPCod2x) {
+                // Deduplicate inherited CoD2 MP entries overridden by the active variant
+                const overridden = new Set<string>();
+                for (const d of defs) {
+                    if (d.games.includes(game)) {
+                        overridden.add(d.name.toLowerCase() + "|" + (d.callOn !== "" ? "1" : "0"));
+                    }
+                }
+                cached = defs.filter(d => {
+                    if (d.games.includes(game)) {
+                        return true;
+                    }
+                    if (!CodFunctions.matchesGame(d.games, game)) {
+                        return false;
+                    }
+                    const key = d.name.toLowerCase() + "|" + (d.callOn !== "" ? "1" : "0");
+                    return !overridden.has(key);
+                });
+            } else {
+                cached = defs.filter(d => CodFunctions.matchesGame(d.games, game));
+            }
             this.byGame.set(game, cached);
         }
         return cached;

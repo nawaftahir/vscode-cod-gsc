@@ -6,6 +6,7 @@ import { GscWorkspaceFileData } from '../../GscFileCache';
 import { LoggerOutput } from '../../LoggerOutput';
 import { Issues } from '../../Issues';
 import { GscConfig } from '../../GscConfig';
+import { GscSemanticTokensProvider } from '../../GscSemanticTokensProvider';
 
 
 suite('GscExcludePaths', () => {
@@ -253,5 +254,18 @@ suite('GscExcludePaths', () => {
         } catch (error) {
             tests.printDebugInfoForError(error);
         }
+    });
+
+
+    test('semantic tokens return immediately for excluded file', async () => {
+        const excludedUri = tests.filePathToUri('GscExcludePaths', 'excluded_folder', 'should_be_excluded.gsc');
+        const doc = await vscode.workspace.openTextDocument(excludedUri);
+        const provider = new GscSemanticTokensProvider();
+        const start = performance.now();
+        const tokens = await provider.provideDocumentSemanticTokens(doc);
+        const elapsed = performance.now() - start;
+
+        assert.strictEqual(tokens, undefined, "Expected undefined semantic tokens for excluded file");
+        assert.ok(elapsed < 500, `Expected fast short-circuit for excluded file, took ${Math.round(elapsed)}ms`);
     });
 });

@@ -69,6 +69,10 @@ export class GscSemanticTokensProvider implements vscode.DocumentSemanticTokensP
 		//vscode.window.showWarningMessage("SemanticTokensBuilder: " + document.uri.toString());
         LoggerOutput.log("[GscSemanticTokensProvider] Providing semantics...", vscode.workspace.asRelativePath(document.uri) + ", version: " + document.version);
 
+        if (GscFiles.isUriExcluded(document.uri)) {
+            return undefined;
+        }
+
         const builder = new vscode.SemanticTokensBuilder(GscSemanticTokensProvider.legend);
 
         // Get the parsed file

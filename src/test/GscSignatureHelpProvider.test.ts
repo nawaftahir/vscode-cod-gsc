@@ -113,6 +113,11 @@ suite('GscSignatureHelpProvider', () => {
         assert.ok(afterIf);
         assert.ok(afterIf.signatures[0].label.startsWith('iPrintLn('));
 
+        // CoD1 cast `(int)iPrintLn(` is NOT a callOn
+        const afterCast = getHelpAtCursor('main() { x = (int)iPrintLn(|"hi"); }', GscGame.CoD2MP);
+        assert.ok(afterCast);
+        assert.ok(afterCast.signatures[0].label.startsWith('iPrintLn('));
+
         // Chained call, array element, and struct field ARE callOn
         const chained = getHelpAtCursor('main() { getEnt("a", "b") iPrintLn(|"hi"); }', GscGame.CoD2MP);
         assert.ok(chained);
@@ -152,6 +157,19 @@ main()
         assert.ok(paramDoc && paramDoc.value.includes('second'));
         const fnDoc = h.signatures[0].documentation as vscode.MarkdownString;
         assert.ok(fnDoc && fnDoc.value.includes('Adds three values'));
+
+        // Multiple definitions select the signature matching activeParameter
+        const multiDef = getHelpAtCursor('dup() {} dup(x, y, z) {} main() { dup(1, |2); }', GscGame.UniversalGame);
+        assert.ok(multiDef);
+        assert.strictEqual(multiDef.signatures.length, 2);
+        assert.strictEqual(multiDef.activeSignature, 1);
+        assert.strictEqual(multiDef.activeParameter, 1);
+
+        // Top-level global variable initializer call still triggers signature help
+        const globalInit = getHelpAtCursor('CONST_DIST = distance(a, |b);', GscGame.UniversalGame);
+        assert.ok(globalInit);
+        assert.strictEqual(globalInit.signatures[0].label, 'distance(point1, point2)');
+        assert.strictEqual(globalInit.activeParameter, 1);
     });
 
     test('Nested calls, vectors, arrays, strings, and incomplete typing', () => {
@@ -220,8 +238,10 @@ main()
     });
 
     test('Does not trigger on non-calls, definitions, keywords, comments, or strings', () => {
-        // Top-level function definition
+        // Top-level function definition and definitions below an unclosed brace
         assert.strictEqual(getHelpAtCursor('myFunc(a, |b) { return a; }'), undefined);
+        assert.strictEqual(getHelpAtCursor('broken() {\n  x = 1;\n\ndistance(a, |b)\n{\n  return a;\n}'), undefined);
+        assert.strictEqual(getHelpAtCursor('broken() {\n  x = 1;\n\ndistance(a, |b) {\n  return a;\n}'), undefined);
         // Developer block top-level function definition
         assert.strictEqual(getHelpAtCursor('/#\ndebugFn(a, |b) {}\n#/'), undefined);
         // Control flow statements

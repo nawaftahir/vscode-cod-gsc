@@ -27,6 +27,10 @@ const CONTROL_HEADER_KEYWORDS = new Set([
     'if', 'for', 'foreach', 'while', 'switch'
 ]);
 
+const CAST_TYPE_KEYWORDS = new Set([
+    'int', 'float', 'bool', 'string'
+]);
+
 export class GscSignatureHelpProvider implements vscode.SignatureHelpProvider {
 
     static async activate(context: vscode.ExtensionContext) {
@@ -95,10 +99,19 @@ export class GscSignatureHelpProvider implements vscode.SignatureHelpProvider {
 
         const help = new vscode.SignatureHelp();
         help.signatures = signatures;
-        help.activeSignature = 0;
 
-        const paramCount = signatures[0].parameters.length;
-        if (paramCount === 0) {
+        // When multiple definitions exist, prefer the first signature that accepts the active parameter
+        let activeSig = 0;
+        if (signatures.length > 1) {
+            const matchingIdx = signatures.findIndex(s => call.paramIndex < s.parameters.length);
+            if (matchingIdx >= 0) {
+                activeSig = matchingIdx;
+            }
+        }
+        help.activeSignature = activeSig;
+
+        const paramCount = signatures[activeSig].parameters.length;
+        if (paramCount === 0 && signatures.length === 1) {
             help.activeParameter = 0;
         } else if (isVariadic && call.paramIndex >= paramCount) {
             help.activeParameter = paramCount - 1;
@@ -164,8 +177,9 @@ export class GscSignatureHelpProvider implements vscode.SignatureHelpProvider {
 
                     const target = GscSignatureHelpProvider.parseCallTarget(tokens, i);
                     if (target) {
-                        // Exclude top-level function definitions (brace depth 0)
-                        if (GscSignatureHelpProvider.getBraceDepth(tokens, target.targetStartIdx) === 0) {
+                        // Exclude top-level function definitions and definitions followed by `{`
+                        if (GscSignatureHelpProvider.isTopLevelDefinitionHeader(tokens, target.targetStartIdx) ||
+                            GscSignatureHelpProvider.isFollowedByScopeStart(tokens, i)) {
                             return undefined;
                         }
                         return {
@@ -314,12 +328,17 @@ export class GscSignatureHelpProvider implements vscode.SignatureHelpProvider {
             return true;
         }
         if (prev.type === TokenType.ExpressionEnd) {
-            // Distinguish control-flow headers like `if (cond) func()` from chained calls like `getEnt(...) func()`
+            // Distinguish control-flow headers (`if (cond) func()`) and CoD1 casts (`(int)func()`) from chained calls
             const matchIdx = GscSignatureHelpProvider.findMatchingOpenParen(tokens, prevIdx);
             if (matchIdx > 0 && tokens[matchIdx - 1].type === TokenType.Keyword) {
                 if (CONTROL_HEADER_KEYWORDS.has(tokens[matchIdx - 1].name.toLowerCase())) {
                     return false;
                 }
+            }
+            if (matchIdx >= 0 && prevIdx - matchIdx === 2 &&
+                tokens[matchIdx + 1].type === TokenType.Keyword &&
+                CAST_TYPE_KEYWORDS.has(tokens[matchIdx + 1].name.toLowerCase())) {
+                return false;
             }
             return true;
         }
@@ -341,6 +360,20 @@ export class GscSignatureHelpProvider implements vscode.SignatureHelpProvider {
         return -1;
     }
 
+    private static isTopLevelDefinitionHeader(tokens: GscToken[], targetStartIdx: number): boolean {
+        if (GscSignatureHelpProvider.getBraceDepth(tokens, targetStartIdx) !== 0) {
+            return false;
+        }
+        if (targetStartIdx === 0) {
+            return true;
+        }
+        const prevType = tokens[targetStartIdx - 1].type;
+        return prevType === TokenType.ScopeEnd ||
+            prevType === TokenType.Semicolon ||
+            prevType === TokenType.DeveloperStart ||
+            prevType === TokenType.DeveloperEnd;
+    }
+
     private static getBraceDepth(tokens: GscToken[], beforeIdx: number): number {
         let depth = 0;
         for (let i = 0; i < beforeIdx; i++) {
@@ -351,6 +384,24 @@ export class GscSignatureHelpProvider implements vscode.SignatureHelpProvider {
             }
         }
         return depth;
+    }
+
+    private static isFollowedByScopeStart(tokens: GscToken[], openParenIdx: number): boolean {
+        let depth = 0;
+        for (let i = openParenIdx; i < tokens.length; i++) {
+            const t = tokens[i].type;
+            if (t === TokenType.ExpressionStart) {
+                depth++;
+            } else if (t === TokenType.ExpressionEnd) {
+                depth--;
+                if (depth === 0) {
+                    return i + 1 < tokens.length && tokens[i + 1].type === TokenType.ScopeStart;
+                }
+            } else if (t === TokenType.ScopeStart || t === TokenType.ScopeEnd || t === TokenType.Semicolon) {
+                return false;
+            }
+        }
+        return false;
     }
 
     private static buildCodSignature(func: CodFunction, showSupportedGames: boolean): vscode.SignatureInformation {

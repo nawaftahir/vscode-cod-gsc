@@ -110,8 +110,27 @@ export class GscFoldingRangeProvider implements vscode.FoldingRangeProvider {
                 if (c === CH_LF || c === CH_CR) {
                     return false;
                 }
-                if (c === CH_SLASH && k + 1 < len && content.charCodeAt(k + 1) === CH_SLASH) {
-                    return false;
+                if (c === CH_SLASH && k + 1 < len) {
+                    const nc = content.charCodeAt(k + 1);
+                    if (nc === CH_SLASH) {
+                        return false;
+                    }
+                    if (nc === CH_STAR) {
+                        k += 2;
+                        while (k < len) {
+                            const bc = content.charCodeAt(k);
+                            if (bc === CH_LF || bc === CH_CR) {
+                                // Unclosed block comment continues onto the next line, so keep this line visible
+                                return true;
+                            }
+                            if (bc === CH_STAR && k + 1 < len && content.charCodeAt(k + 1) === CH_SLASH) {
+                                k += 2;
+                                break;
+                            }
+                            k++;
+                        }
+                        continue;
+                    }
                 }
                 if (c !== CH_SPACE && c !== CH_TAB) {
                     return true;
@@ -203,8 +222,10 @@ export class GscFoldingRangeProvider implements vscode.FoldingRangeProvider {
 
             // Block comment /* ... */
             if (c === CH_SLASH && next === CH_STAR) {
-                flushLineComments();
-                flushIncludes();
+                if (!lineHasContent) {
+                    flushLineComments();
+                    flushIncludes();
+                }
                 inBlockComment = true;
                 blockCommentStartLine = line;
                 lineHasContent = true;
